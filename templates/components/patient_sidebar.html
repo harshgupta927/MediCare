@@ -1,0 +1,75 @@
+<aside id="patient-sidebar" class="hidden lg:flex flex-col gap-6 w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant/60 p-4 lg:sticky lg:top-0 lg:self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <!-- Brand -->
+        <a href="{% url 'core:home' %}" class="flex items-center gap-2.5 px-2 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="w-9 h-9 rounded bg-brand-blue text-light-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_hospital</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-dark-navy leading-none" data-design-text-token="title-lg">MediCare</span>
+            <span class="font-label text-label-sm text-brand-blue" data-design-text-token="label-sm">Patient Portal</span>
+          </div>
+        </a>
+
+        <!-- Navigation -->
+        <nav aria-label="Patient Navigation" class="flex flex-col gap-1">
+          <a href="{% url 'appointments:patient_dashboard' %}" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-blue text-brand-blue font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">stethoscope</span>
+            <span data-design-text-token="label-md">Find Doctors</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-md">Book Appointment</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}#appointments" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-md">My Appointments</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md">Calendar</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_shared</span>
+            <span data-design-text-token="label-md">Medical Records</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}?tab=prescriptions" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">prescriptions</span>
+            <span data-design-text-token="label-md">Prescriptions</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}?role=patient" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md">Messages</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-brand-blue text-light-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}?role=patient&amp;tab=notifications" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-md">Notifications</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Profile & Logout -->
+      <div class="flex flex-col gap-2 pt-4 border-t border-light-outline-variant/50">
+        <a href="{% url 'core:coming_soon' %}?tab=profile" class="flex items-center gap-3 px-2 py-2 rounded hover:bg-light-surface-container-low">
+          <div class="w-9 h-9 rounded-full bg-brand-blue text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">AM</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-dark-navy truncate" data-design-text-token="label-md">Aarav Mehta</p>
+            <p class="font-mono text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">PAT-2026-0418</p>
+          </div>
+        </a>
+        <a href="{% url 'core:home' %}" class="flex items-center gap-3 px-3 py-2 rounded text-light-error hover:bg-light-error-container/30 font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </a>
+      </div>
+    </aside>

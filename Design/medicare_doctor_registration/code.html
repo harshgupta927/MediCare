@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare — Doctor Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#2563EB',
+        'dark-navy': '#163B65',
+        'light-blue': '#EFF6FF',
+        'brand-success': '#16A34A',
+        'brand-warning': '#F59E0B',
+        'brand-error': '#DC2626',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#3F608C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AACBFD',
+        'light-on-secondary-container': '#345581',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#7FFC97',
+        'light-on-success-container': '#002109',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB8',
+        'light-on-warning-container': '#2A1700',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#A8C8FA',
+        'dark-on-secondary': '#07315B',
+        'dark-secondary-container': '#284A75',
+        'dark-on-secondary-container': '#9ABAEC',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+        'dark-warning': '#FFB95F',
+        'dark-on-warning': '#472A00',
+        'dark-warning-container': '#653E00',
+        'dark-on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Auth Header (Matches MediCarePatientRegistration shell) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-4 md:px-6 py-3.5 flex items-center justify-between gap-4">
+        <a href="../landing-page/MediCareLandingPage.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-9 h-9 rounded bg-brand-blue text-light-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_hospital</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-dark-navy leading-none" data-design-text-token="title-lg">MediCare</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Your Health, Our Priority</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-3">
+          <a href="../login/MediCareLogin.html?role=doctor" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-blue hover:text-brand-blue transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Doctor Sign In</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Doctor Registration Layout -->
+    <main class="flex-1 flex items-center justify-center px-4 md:px-6 py-10 md:py-12">
+      <div class="w-full max-w-6xl bg-light-surface-container-lowest rounded-xl shadow-lg border border-light-outline-variant/50 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Left Brand & Clinician Benefits Panel -->
+        <section class="lg:col-span-4 relative bg-dark-navy text-light-on-primary p-8 md:p-9 flex flex-col justify-between gap-8 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrALqZ1HVMZymNoUd4dBEzEYB4QofqNm-az1Q6XCtniGDDSWnbUXufPiyrXahNkPKvGk6yG6QhpCoEIrcYwSZQaYFPepwYwMxm4uIFXmOx8VFrcTvraAP4UpHPDzgNdsBaDzDW9YgwG843JnD93e4qR71YFdFTaZ3SlOlwU2TUKPfifJsdBhY2C33Rp7AGGmmng_HRfV2_2atkqwieeCPBvDKbf-J7rjtAhlerK6lV726ckNQ78dR3dgeDdotJfj-D4" alt="MediCare hospital atrium" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-dark-navy/85"></div>
+
+          <div class="relative z-10 flex flex-col gap-4">
+            <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-container-lowest/15 border border-light-surface-container-lowest/25">
+              <span class="w-2 h-2 rounded-full bg-brand-success" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-primary" data-design-text-token="label-md">NMC Credentialed Network</span>
+            </span>
+
+            <h1 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">
+              Join MediCare as a Verified Specialist
+            </h1>
+
+            <p class="font-body text-body-md text-light-on-primary/85 text-pretty" data-design-text-token="body-md">
+              Connect with patients across 28 Indian cities, manage clinic slots, conduct video &amp; in-person consultations, and issue signed digital prescriptions.
+            </p>
+          </div>
+
+          <ul class="relative z-10 flex flex-col gap-4 pt-6 border-t border-light-on-primary/15">
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-light-inverse-primary shrink-0" aria-hidden="true">verified_user</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Fast NMC Verification</p>
+                <p class="font-body text-body-md text-light-on-primary/75 text-balance" data-design-text-token="body-md">Credentials reviewed by our medical board within 24 hours.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-light-inverse-primary shrink-0" aria-hidden="true">calendar_clock</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Smart Slot Control</p>
+                <p class="font-body text-body-md text-light-on-primary/75 text-balance" data-design-text-token="body-md">Set OPD hours, teleconsult windows, and leave days effortlessly.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-light-inverse-primary shrink-0" aria-hidden="true">prescriptions</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">ABDM Clinical Desk</p>
+                <p class="font-body text-body-md text-light-on-primary/75 text-balance" data-design-text-token="body-md">Unified patient vitals, lab history, and e-prescriptions.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Right Registration Form / Pending Verification Panel -->
+        <section class="lg:col-span-8 p-6 sm:p-8 md:p-10 flex flex-col justify-center gap-6">
+          <div id="doc-reg-form-wrap" class="flex flex-col gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-headline-md text-dark-navy" data-design-text-token="headline-md">Doctor Registration</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Submit your medical council credentials for verification.
+                </p>
+              </div>
+
+              <!-- Role Switcher: Patient vs Doctor Registration -->
+              <div role="tablist" aria-label="Registration type" class="inline-flex p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/50 shrink-0 self-start">
+                <a href="../patient-registration/MediCarePatientRegistration.html" role="tab" aria-selected="false" class="px-3.5 py-1.5 rounded text-light-on-surface-variant hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Patient</span>
+                </a>
+                <button type="button" role="tab" aria-selected="true" class="px-3.5 py-1.5 rounded bg-light-surface-container-lowest text-brand-blue shadow-sm font-label text-label-md">
+                  <span data-design-text-token="label-md">Doctor</span>
+                </button>
+              </div>
+            </div>
+
+            <form onsubmit="handleDocRegSubmit(event)" class="flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface">Full Name (with Dr. prefix)</span>
+                  <input id="doc-name" type="text" required placeholder="e.g. Dr. Siddharth Menon" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface">Email Address</span>
+                  <input id="doc-email" type="email" required placeholder="siddharth.menon@medicare.in" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface">NMC / State Council Reg. No.</span>
+                  <input id="doc-nmc" type="text" required placeholder="e.g. KMC-91042-IND" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface">Primary Specialization</span>
+                  <select id="doc-spec" required class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Dermatology">Dermatology</option>
+                    <option value="General Medicine">General Medicine</option>
+                    <option value="Gynecology">Gynecology</option>
+                    <option value="Ophthalmology">Ophthalmology</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface">Qualification</span>
+                  <input type="text" required placeholder="MBBS, MD" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface">Experience (Years)</span>
+                  <input type="number" min="1" max="60" required placeholder="9" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface">Practice City</span>
+                  <select required class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="New Delhi">New Delhi</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Pune">Pune</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface">Create Password</span>
+                  <input type="password" required placeholder="Minimum 8 characters" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface">NMC Certificate (PDF/JPG)</span>
+                  <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-body text-body-md">
+                </label>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Already verified? <a href="../login/MediCareLogin.html?role=doctor" class="font-label text-label-md text-brand-blue hover:underline">Sign in to Doctor Workspace</a>
+                </p>
+                <button type="submit" class="px-6 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-lg shadow-sm">
+                  Submit for Verification
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Registration Success & Pending Verification Screen -->
+          <div id="doc-reg-success" class="hidden flex flex-col items-center text-center gap-5 py-6">
+            <div class="w-16 h-16 rounded-full bg-light-warning-container text-light-on-warning-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">hourglass_top</span>
+            </div>
+            <div class="flex flex-col gap-2 max-w-lg">
+              <span class="self-center px-3 py-1 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-md">Pending Admin Verification</span>
+              <h2 class="font-headline text-headline-md text-dark-navy">Application Submitted Successfully</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" id="pending-doc-msg">
+                Thank you for registering with MediCare. Our Admin credentialing team is reviewing your NMC certificate. You will receive an approval email within 24 hours.
+              </p>
+            </div>
+            <div class="w-full max-w-md bg-light-surface-container-low rounded-md p-4 border border-light-outline-variant/60 text-left flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant">Verification Status</span>
+                <span class="font-label text-label-md text-light-warning">Under Review</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant">Application ID</span>
+                <span class="font-mono text-label-md text-dark-navy">DOC-APP-2026-8841</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <a href="../login/MediCareLogin.html?role=doctor" class="px-5 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md shadow-sm">
+                Proceed to Doctor Login
+              </a>
+              <a href="../landing-page/MediCareLandingPage.html" class="px-5 py-2.5 rounded border border-light-outline-variant text-dark-navy hover:bg-light-blue font-label text-label-md">
+                Back to Home
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function handleDocRegSubmit(e) {
+      e.preventDefault();
+      var name = document.getElementById('doc-name').value.trim();
+      var nmc = document.getElementById('doc-nmc').value.trim();
+      if (name) {
+        document.getElementById('pending-doc-msg').textContent =
+          'Thank you, ' + name + '. Your NMC registration (' + (nmc || 'submitted') + ') is queued for Admin verification. Once approved, you can sign in to your Doctor Workspace.';
+      }
+      document.getElementById('doc-reg-form-wrap').classList.add('hidden');
+      document.getElementById('doc-reg-success').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

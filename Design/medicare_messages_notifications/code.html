@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare — Messages &amp; Notifications</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#2563EB',
+        'dark-navy': '#163B65',
+        'light-blue': '#EFF6FF',
+        'brand-success': '#16A34A',
+        'brand-warning': '#F59E0B',
+        'brand-error': '#DC2626',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#3F608C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AACBFD',
+        'light-on-secondary-container': '#345581',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#7FFC97',
+        'light-on-success-container': '#002109',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB8',
+        'light-on-warning-container': '#2A1700',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#A8C8FA',
+        'dark-on-secondary': '#07315B',
+        'dark-secondary-container': '#284A75',
+        'dark-on-secondary-container': '#9ABAEC',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+        'dark-warning': '#FFB95F',
+        'dark-on-warning': '#472A00',
+        'dark-warning-container': '#653E00',
+        'dark-on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Role-Aware Sidebar (Hydrated cleanly for Patient / Doctor / Admin) -->
+    <aside id="role-sidebar" class="hidden lg:flex flex-col gap-6 w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant/60 p-4 lg:sticky lg:top-0 lg:self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <a href="../landing-page/MediCareLandingPage.html" class="flex items-center gap-2.5 px-2 py-1 rounded">
+          <div class="w-9 h-9 rounded bg-brand-blue text-light-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_hospital</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-dark-navy leading-none">MediCare</span>
+            <span id="sidebar-role-label" class="font-label text-label-sm text-brand-blue">Patient Portal</span>
+          </div>
+        </a>
+
+        <nav id="role-nav" aria-label="Workspace Navigation" class="flex flex-col gap-1">
+          <!-- Populated for role -->
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-4 border-t border-light-outline-variant/50">
+        <a id="sidebar-logout" href="../landing-page/MediCareLandingPage.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-error hover:bg-light-error-container/30 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+        <h1 class="font-headline text-title-lg text-dark-navy">Messages &amp; Notifications</h1>
+        <a id="back-to-dash" href="../patient-dashboard/PatientDashboard.html" class="font-label text-label-md text-brand-blue hover:text-light-primary">Back to Dashboard</a>
+      </header>
+
+      <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <!-- Breadcrumbs -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label text-label-md text-light-on-surface-variant">
+          <a id="crumb-dash" href="../patient-dashboard/PatientDashboard.html" class="hover:text-brand-blue">Dashboard</a>
+          <span>/</span>
+          <span id="crumb-current" class="text-dark-navy">Messages</span>
+        </nav>
+
+        <!-- View Switcher -->
+        <div class="inline-flex gap-2 p-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 self-start">
+          <button type="button" id="msg-tab-btn" onclick="switchMsgTab(&#39;messages&#39;)" class="px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md">Live Chat &amp; Messages</button>
+          <button type="button" id="notif-tab-btn" onclick="switchMsgTab(&#39;notifications&#39;)" class="px-4 py-2 rounded text-light-on-surface-variant hover:text-dark-navy font-label text-label-md">Notification Center (5)</button>
+        </div>
+
+        <!-- Messages Panel -->
+        <section id="panel-messages" class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 shadow-sm overflow-hidden">
+          <!-- Thread List -->
+          <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-light-outline-variant/60 p-4 flex flex-col gap-2">
+            <h2 class="font-title text-title-md text-dark-navy px-2 pb-1">Active Conversations</h2>
+            <button type="button" onclick="selectThread(&#39;Dr. Ananya Sharma&#39;, &#39;Cardiology • Indiranagar&#39;, &#39;Your latest lipid profile looks stable. Continue Telmisartan 40mg daily.&#39;)" class="p-3 rounded bg-light-blue text-left flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-dark-navy truncate">Dr. Ananya Sharma</p>
+                <p class="font-body text-body-md text-light-on-surface-variant truncate">Your latest lipid profile looks stable...</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-brand-blue text-light-on-primary font-label text-label-sm">1</span>
+            </button>
+            <button type="button" onclick="selectThread(&#39;MediCare Care Support&#39;, &#39;24/7 Clinical Coordination Desk&#39;, &#39;Your appointment #APT-8412 for 07 Dec at 10:30 AM is confirmed.&#39;)" class="p-3 rounded hover:bg-light-surface-container-low text-left flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-dark-navy truncate">MediCare Care Support</p>
+                <p class="font-body text-body-md text-light-on-surface-variant truncate">Appointment #APT-8412 confirmed</p>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">10:15 AM</span>
+            </button>
+            <button type="button" onclick="selectThread(&#39;Dr. Rajesh Kulkarni&#39;, &#39;Neurology • Mumbai&#39;, &#39;Please log any migraine triggers before Friday teleconsult.&#39;)" class="p-3 rounded hover:bg-light-surface-container-low text-left flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-dark-navy truncate">Dr. Rajesh Kulkarni</p>
+                <p class="font-body text-body-md text-light-on-surface-variant truncate">Please log any migraine triggers...</p>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Yesterday</span>
+            </button>
+          </div>
+
+          <!-- Active Chat -->
+          <div class="lg:col-span-8 flex flex-col justify-between p-5 gap-4 min-h-96">
+            <div class="border-b border-light-outline-variant/50 pb-3 flex items-center justify-between">
+              <div>
+                <h3 id="chat-peer-name" class="font-headline text-title-lg text-dark-navy">Dr. Ananya Sharma</h3>
+                <p id="chat-peer-sub" class="font-body text-body-md text-light-on-surface-variant">Cardiology • Indiranagar</p>
+              </div>
+              <a href="../book-appointment/BookAppointment.html?doctor=ananya" class="px-3.5 py-1.5 rounded border border-light-outline-variant text-brand-blue hover:bg-light-blue font-label text-label-md">Book Follow-up</a>
+            </div>
+
+            <div id="chat-messages" class="flex-1 flex flex-col gap-3 py-2">
+              <div class="self-start max-w-lg bg-light-surface-container-low p-3.5 rounded-md border border-light-outline-variant/50">
+                <p id="chat-peer-msg" class="font-body text-body-md text-dark-navy">Your latest lipid profile looks stable. Continue Telmisartan 40mg daily and check BP twice this week.</p>
+                <span class="font-label text-label-sm text-light-on-surface-variant">09:42 AM</span>
+              </div>
+              <div class="self-end max-w-lg bg-brand-blue text-light-on-primary p-3.5 rounded-md">
+                <p class="font-body text-body-md">Thank you Doctor! My morning BP reading was 122/78 mmHg today.</p>
+                <span class="font-label text-label-sm text-light-on-primary">09:45 AM</span>
+              </div>
+            </div>
+
+            <form onsubmit="sendChatMessage(event)" class="pt-3 border-t border-light-outline-variant/50 flex items-center gap-3">
+              <input id="chat-input" type="text" required placeholder="Type a message..." class="flex-1 px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+              <button type="submit" class="px-5 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md">Send</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Notifications Panel -->
+        <section id="panel-notifications" class="hidden bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+          <h2 class="font-headline text-title-lg text-dark-navy">All Clinical &amp; Account Notifications</h2>
+          <div class="flex flex-col gap-3">
+            <a href="../patient-calendar/PatientCalendar.html#appointments" class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant/50 hover:border-brand-blue flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-title-lg text-light-success" aria-hidden="true">check_circle</span>
+                <div>
+                  <p class="font-title text-title-md text-dark-navy">Appointment Confirmed — Dr. Ananya Sharma</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">07 Dec 2026 at 10:30 AM • Click to view appointment details</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-brand-blue shrink-0">View Details</span>
+            </a>
+
+            <a href="../patient-records/PatientRecords.html?tab=prescriptions" class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant/50 hover:border-brand-blue flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-title-lg text-brand-blue" aria-hidden="true">prescriptions</span>
+                <div>
+                  <p class="font-title text-title-md text-dark-navy">New Digital Prescription Uploaded (RX-2026-1192)</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Signed by Dr. Ananya Sharma • Click to open prescription details</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-brand-blue shrink-0">Open Rx</span>
+            </a>
+
+            <a href="../patient-calendar/PatientCalendar.html#appointments" class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant/50 hover:border-brand-blue flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-title-lg text-light-error" aria-hidden="true">cancel</span>
+                <div>
+                  <p class="font-title text-title-md text-dark-navy">Appointment Cancellation Processed (#APT-8104)</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Refund of ₹850 initiated • Click for appointment details</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-brand-blue shrink-0">View Details</span>
+            </a>
+
+            <button type="button" onclick="switchMsgTab(&#39;messages&#39;)" class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant/50 hover:border-brand-blue flex items-center justify-between gap-4 text-left">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-title-lg text-brand-blue" aria-hidden="true">chat</span>
+                <div>
+                  <p class="font-title text-title-md text-dark-navy">New Message from Dr. Ananya Sharma</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">&#34;Your latest lipid profile looks stable...&#34; • Open chat</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-brand-blue shrink-0">Reply</span>
+            </button>
+
+            <a href="../doctor-dashboard/DoctorDashboard.html" class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant/50 hover:border-brand-blue flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-title-lg text-light-success" aria-hidden="true">verified_user</span>
+                <div>
+                  <p class="font-title text-title-md text-dark-navy">Doctor NMC Verification Approved</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Clinician workspace active • Open Doctor Dashboard</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-brand-blue shrink-0">Open Workspace</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function switchMsgTab(tab) {
+      var isMsg = tab !== 'notifications';
+      document.getElementById('panel-messages').classList.toggle('hidden', !isMsg);
+      document.getElementById('panel-notifications').classList.toggle('hidden', isMsg);
+      document.getElementById('crumb-current').textContent = isMsg ? 'Messages' : 'Notifications';
+      document.getElementById('msg-tab-btn').className = isMsg
+        ? 'px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md'
+        : 'px-4 py-2 rounded text-light-on-surface-variant hover:text-dark-navy font-label text-label-md';
+      document.getElementById('notif-tab-btn').className = !isMsg
+        ? 'px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md'
+        : 'px-4 py-2 rounded text-light-on-surface-variant hover:text-dark-navy font-label text-label-md';
+    }
+
+    function selectThread(name, sub, msg) {
+      document.getElementById('chat-peer-name').textContent = name;
+      document.getElementById('chat-peer-sub').textContent = sub;
+      document.getElementById('chat-peer-msg').textContent = msg;
+    }
+
+    function sendChatMessage(e) {
+      e.preventDefault();
+      var input = document.getElementById('chat-input');
+      var text = input.value.trim();
+      if (!text) return;
+      var bubble = document.createElement('div');
+      bubble.className = 'self-end max-w-lg bg-brand-blue text-light-on-primary p-3.5 rounded-md';
+      bubble.innerHTML = '<p class="font-body text-body-md"></p><span class="font-label text-label-sm text-light-on-primary">Just now</span>';
+      bubble.querySelector('p').textContent = text;
+      document.getElementById('chat-messages').appendChild(bubble);
+      input.value = '';
+    }
+
+    (function initRoleShell() {
+      var params = new URLSearchParams(window.location.search);
+      var role = params.get('role') || 'patient';
+      var tab = params.get('tab') || 'messages';
+      var nav = document.getElementById('role-nav');
+      var roleLabel = document.getElementById('sidebar-role-label');
+      var backDash = document.getElementById('back-to-dash');
+      var crumbDash = document.getElementById('crumb-dash');
+
+      if (role === 'doctor') {
+        roleLabel.textContent = 'Doctor Workspace';
+        backDash.href = '../doctor-dashboard/DoctorDashboard.html';
+        crumbDash.href = '../doctor-dashboard/DoctorDashboard.html';
+        crumbDash.textContent = 'Doctor Workspace';
+        nav.innerHTML =
+          '<a href="../doctor-dashboard/DoctorDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-title-md">dashboard</span><span>Dashboard</span></a>' +
+          '<a href="../doctor-availability/DoctorAvailability.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-title-md">schedule</span><span>Availability</span></a>' +
+          '<a href="../doctor-calendar/DoctorCalendar.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-title-md">calendar_month</span><span>Doctor Calendar</span></a>' +
+          '<a href="../doctor-appointments/DoctorAppointments.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-title-md">pending_actions</span><span>Requests</span></a>' +
+          '<a href="../messages/MessagesCenter.html?role=doctor" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-blue text-brand-blue font-label text-label-md"><span class="material-symbols-outlined text-title-md">chat</span><span>Messages</span></a>';
+      } else if (role === 'admin') {
+        roleLabel.textContent = 'Admin Console';
+        backDash.href = '../admin-dashboard/AdminDashboard.html';
+        crumbDash.href = '../admin-dashboard/AdminDashboard.html';
+        crumbDash.textContent = 'Admin Console';
+        nav.innerHTML =
+          '<a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-title-md">dashboard</span><span>Dashboard</span></a>' +
+          '<a href="../admin-verification/AdminDoctorVerification.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-title-md">verified_user</span><span>Verification</span></a>' +
+          '<a href="../messages/MessagesCenter.html?role=admin" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-blue text-brand-blue font-label text-label-md"><span class="material-symbols-outlined text-title-md">support_agent</span><span>Support Desk</span></a>';
+      } else {
+        nav.innerHTML =
+          '<a href="../patient-dashboard/PatientDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-title-md">dashboard</span><span>Dashboard</span></a>' +
+          '<a href="../find-doctors/FindDoctors.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-title-md">stethoscope</span><span>Find Doctors</span></a>' +
+          '<a href="../book-appointment/BookAppointment.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-title-md">add_circle</span><span>Book Appointment</span></a>' +
+          '<a href="../patient-calendar/PatientCalendar.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-title-md">calendar_month</span><span>Calendar</span></a>' +
+          '<a href="../patient-records/PatientRecords.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-title-md">folder_shared</span><span>Medical Records</span></a>' +
+          '<a href="../messages/MessagesCenter.html?role=patient" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-blue text-brand-blue font-label text-label-md"><span class="material-symbols-outlined text-title-md">chat</span><span>Messages &amp; Alerts</span></a>';
+      }
+
+      if (tab === 'notifications') switchMsgTab('notifications');
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare — Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#2563EB',
+        'dark-navy': '#163B65',
+        'light-blue': '#EFF6FF',
+        'brand-success': '#16A34A',
+        'brand-warning': '#F59E0B',
+        'brand-error': '#DC2626',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#3F608C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AACBFD',
+        'light-on-secondary-container': '#345581',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#7FFC97',
+        'light-on-success-container': '#002109',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB8',
+        'light-on-warning-container': '#2A1700',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#A8C8FA',
+        'dark-on-secondary': '#07315B',
+        'dark-secondary-container': '#284A75',
+        'dark-on-secondary-container': '#9ABAEC',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+        'dark-warning': '#FFB95F',
+        'dark-on-warning': '#472A00',
+        'dark-warning-container': '#653E00',
+        'dark-on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Auth Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-4 md:px-6 py-3.5 flex items-center justify-between gap-4">
+        <a href="../landing-page/MediCareLandingPage.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-9 h-9 rounded bg-brand-blue text-light-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_hospital</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-dark-navy leading-none" data-design-text-token="title-lg">MediCare</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Your Health, Our Priority</span>
+          </div>
+        </a>
+
+        <a href="../landing-page/MediCareLandingPage.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-blue hover:text-brand-blue transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Back to Home</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Split Auth Layout -->
+    <main class="flex-1 flex items-center justify-center px-4 md:px-6 py-10 md:py-14">
+      <div class="w-full max-w-5xl bg-light-surface-container-lowest rounded-xl shadow-lg border border-light-outline-variant/50 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Left Brand & Trust Panel -->
+        <section class="lg:col-span-5 relative bg-dark-navy text-light-on-primary p-8 md:p-10 flex flex-col justify-between gap-8 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrALqZ1HVMZymNoUd4dBEzEYB4QofqNm-az1Q6XCtniGDDSWnbUXufPiyrXahNkPKvGk6yG6QhpCoEIrcYwSZQaYFPepwYwMxm4uIFXmOx8VFrcTvraAP4UpHPDzgNdsBaDzDW9YgwG843JnD93e4qR71YFdFTaZ3SlOlwU2TUKPfifJsdBhY2C33Rp7AGGmmng_HRfV2_2atkqwieeCPBvDKbf-J7rjtAhlerK6lV726ckNQ78dR3dgeDdotJfj-D4" alt="MediCare hospital atrium" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-dark-navy/85"></div>
+
+          <div class="relative z-10 flex flex-col gap-4">
+            <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-container-lowest/15 border border-light-surface-container-lowest/25">
+              <span class="w-2 h-2 rounded-full bg-brand-success" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-primary" data-design-text-token="label-md">ABDM-Ready Clinical Portal</span>
+            </span>
+
+            <h1 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">
+              Welcome back to MediCare
+            </h1>
+
+            <p class="font-body text-body-md text-light-on-primary/85 text-pretty" data-design-text-token="body-md">
+              Access your appointments, verified specialist consultations, lab reports, and digital prescriptions in one secure place.
+            </p>
+          </div>
+
+          <ul class="relative z-10 flex flex-col gap-4 pt-6 border-t border-light-on-primary/15">
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-light-inverse-primary shrink-0" aria-hidden="true">verified_user</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Verified Healthcare Network</p>
+                <p class="font-body text-body-md text-light-on-primary/75 text-balance" data-design-text-token="body-md">2,400+ NMC-verified doctors across 28 Indian cities.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-light-inverse-primary shrink-0" aria-hidden="true">lock</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Role-Based Clinical Access</p>
+                <p class="font-body text-body-md text-light-on-primary/75" data-design-text-token="body-md">Dedicated portals for Patients, Doctors, and Administrators.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Right Login Form Panel -->
+        <section class="lg:col-span-7 p-6 sm:p-8 md:p-10 flex flex-col justify-center gap-6">
+          <div class="flex flex-col gap-1.5">
+            <h2 class="font-headline text-headline-md text-dark-navy" data-design-text-token="headline-md">Sign In to Your Account</h2>
+            <p id="role-subtitle" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Continue as a Patient to book appointments and view medical records.
+            </p>
+          </div>
+
+          <!-- Role Selector (Continue as Patient / Doctor / Admin) -->
+          <div role="tablist" aria-label="Select user role" class="grid grid-cols-3 gap-2 p-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant/50">
+            <button type="button" role="tab" id="role-tab-patient" aria-selected="true" onclick="selectRole(&#39;patient&#39;)" class="px-3 py-2 rounded bg-light-surface-container-lowest text-brand-blue shadow-sm font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Patient</span>
+            </button>
+            <button type="button" role="tab" id="role-tab-doctor" aria-selected="false" onclick="selectRole(&#39;doctor&#39;)" class="px-3 py-2 rounded text-light-on-surface-variant hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Doctor</span>
+            </button>
+            <button type="button" role="tab" id="role-tab-admin" aria-selected="false" onclick="selectRole(&#39;admin&#39;)" class="px-3 py-2 rounded text-light-on-surface-variant hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Administrator</span>
+            </button>
+          </div>
+
+          <!-- Role-specific contextual note (updates when switching Patient / Doctor / Administrator) -->
+          <div id="role-notice" class="hidden rounded-md px-3.5 py-2.5 bg-light-blue border border-light-outline-variant/50 flex items-center gap-2.5">
+            <span id="role-notice-icon" class="material-symbols-outlined text-title-md text-brand-blue shrink-0" aria-hidden="true">info</span>
+            <span id="role-notice-text" class="font-body text-body-md text-dark-navy" data-design-text-token="body-md"></span>
+          </div>
+
+          <!-- Login Form -->
+          <form onsubmit="handleLoginSubmit(event)" class="flex flex-col gap-4">
+            <!-- Email or Username -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email or Username</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+                <input id="login-email" type="text" required autocomplete="username" placeholder="aarav.mehta@medicare.in" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change">
+              </div>
+            </label>
+
+            <!-- Password with Show/Hide Toggle -->
+            <div class="flex flex-col gap-1.5">
+              <label for="login-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">lock</span>
+                <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full pl-10 pr-11 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change">
+                <button type="button" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility" class="absolute right-2.5 p-1 rounded text-light-on-surface-variant hover:text-dark-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span id="password-eye-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between gap-4">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="remember-me" type="checkbox" class="w-4 h-4 rounded border-light-outline-variant text-brand-blue focus:ring-brand-blue/30">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Remember me</span>
+              </label>
+
+              <a href="#forgot-password" onclick="handleForgotClick(event)" class="font-label text-label-md text-brand-blue hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-md">
+                Forgot password?
+              </a>
+            </div>
+
+            <!-- Primary Login Button -->
+            <button id="login-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary-container text-light-on-primary hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change shadow-sm">
+              <span id="login-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Sign In as Patient</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <!-- Prototype Feedback Banner -->
+            <div id="login-feedback" class="hidden rounded-md px-4 py-3 bg-light-success-container text-light-on-success-container font-body text-body-md flex items-center gap-2" role="status">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+              <span id="login-feedback-text" data-design-text-token="body-md"></span>
+            </div>
+          </form>
+
+          <!-- Divider -->
+          <div class="relative flex items-center justify-center">
+            <div class="w-full border-t border-light-outline-variant/60"></div>
+            <span class="px-3 bg-light-surface-container-lowest font-label text-label-md text-light-on-surface-variant shrink-0" data-design-text-token="label-md">OR</span>
+            <div class="w-full border-t border-light-outline-variant/60"></div>
+          </div>
+
+          <!-- Google Sign-In Visual Option -->
+          <button type="button" onclick="handleGooglePreview()" class="w-full inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"></path>
+              <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"></path>
+              <path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"></path>
+              <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"></path>
+            </svg>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue with Google</span>
+          </button>
+
+          <!-- Registration Links -->
+          <div class="pt-3 border-t border-light-outline-variant/40 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              New to MediCare?
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="../patient-registration/MediCarePatientRegistration.html" class="font-label text-label-md text-brand-blue hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-md">
+                Register as Patient
+              </a>
+              <span class="text-light-outline-variant" aria-hidden="true">•</span>
+              <a href="../doctor-registration/DoctorRegistration.html" class="font-label text-label-md text-dark-navy hover:text-brand-blue transition-colors duration-state-change" data-design-text-token="label-md">
+                Join as Doctor
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="py-4 px-4 md:px-6 text-center border-t border-light-outline-variant/40 bg-light-surface-container-lowest">
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+        © 2026 MediCare Health Technologies Pvt. Ltd. • 24/7 Helpline: 1800-102-4545
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    var currentRole = 'patient';
+
+    var roleConfig = {
+      patient: {
+        subtitle: 'Continue as a Patient to book appointments and view medical records.',
+        placeholder: 'aarav.mehta@medicare.in',
+        btnLabel: 'Sign In as Patient',
+        portal: 'Patient Dashboard',
+        notice: '',
+        noticeIcon: 'info'
+      },
+      doctor: {
+        subtitle: 'Continue as a Doctor to manage your schedule, consultations, and prescriptions.',
+        placeholder: 'dr.ananya.sharma@medicare.in',
+        btnLabel: 'Sign In as Doctor',
+        portal: 'Doctor Workspace',
+        notice: 'Doctor Portal: Accounts awaiting NMC verification show Pending Verification status until approved.',
+        noticeIcon: 'medical_services'
+      },
+      admin: {
+        subtitle: 'Continue as an Administrator to verify doctors and oversee hospital operations.',
+        placeholder: 'admin.ops@medicare.in',
+        btnLabel: 'Sign In as Administrator',
+        portal: 'Admin Dashboard',
+        notice: 'Administrator Console: Restricted to authorized hospital operations and verification staff.',
+        noticeIcon: 'admin_panel_settings'
+      }
+    };
+
+    function selectRole(role) {
+      currentRole = role;
+      var roles = ['patient', 'doctor', 'admin'];
+      roles.forEach(function (r) {
+        var tab = document.getElementById('role-tab-' + r);
+        var active = r === role;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active) {
+          tab.className = 'px-3 py-2 rounded bg-light-surface-container-lowest text-brand-blue shadow-sm font-label text-label-md transition-colors duration-state-change';
+        } else {
+          tab.className = 'px-3 py-2 rounded text-light-on-surface-variant hover:text-dark-navy font-label text-label-md transition-colors duration-state-change';
+        }
+      });
+
+      var cfg = roleConfig[role];
+      document.getElementById('role-subtitle').textContent = cfg.subtitle;
+      document.getElementById('login-email').placeholder = cfg.placeholder;
+      document.getElementById('login-btn-label').textContent = cfg.btnLabel;
+      document.getElementById('login-feedback').classList.add('hidden');
+
+      var noticeEl = document.getElementById('role-notice');
+      if (cfg.notice) {
+        document.getElementById('role-notice-text').textContent = cfg.notice;
+        document.getElementById('role-notice-icon').textContent = cfg.noticeIcon;
+        noticeEl.classList.remove('hidden');
+      } else {
+        noticeEl.classList.add('hidden');
+      }
+    }
+
+    function togglePasswordVisibility() {
+      var input = document.getElementById('login-password');
+      var icon = document.getElementById('password-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function getRoleDashboardUrl(role) {
+      if (role === 'doctor') return '../doctor-dashboard/DoctorDashboard.html';
+      if (role === 'admin') return '../admin-dashboard/AdminDashboard.html';
+      return '../patient-dashboard/PatientDashboard.html';
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      var cfg = roleConfig[currentRole];
+      var feedback = document.getElementById('login-feedback');
+      var text = document.getElementById('login-feedback-text');
+      text.textContent = 'Signed in cleanly — opening ' + cfg.portal + '...';
+      feedback.classList.remove('hidden');
+      window.location.href = getRoleDashboardUrl(currentRole);
+    }
+
+    function handleForgotClick(e) {
+      e.preventDefault();
+      var feedback = document.getElementById('login-feedback');
+      var text = document.getElementById('login-feedback-text');
+      text.textContent = 'Password reset link sent to your registered email address.';
+      feedback.classList.remove('hidden');
+    }
+
+    function handleGooglePreview() {
+      window.location.href = getRoleDashboardUrl(currentRole);
+    }
+
+    (function initLoginRole() {
+      var params = new URLSearchParams(window.location.search);
+      var role = params.get('role');
+      if (role === 'doctor' || role === 'admin' || role === 'patient') {
+        selectRole(role);
+      }
+    })();
+  </script>
+
+
+</body></html>

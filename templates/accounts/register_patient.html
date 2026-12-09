@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+{% block title %}MediCare — Patient Registration · MediCare{% endblock %}
+{% block body_class %}bg-light-surface-container-low text-light-on-surface font-body antialiased{% endblock %}
+{% block content %}
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Auth Header (Matches MediCareLogin shell) -->
+    
+
+    <!-- Main Split Registration Layout -->
+    <main class="flex-1 flex items-center justify-center px-4 md:px-6 py-10 md:py-12">
+      <div class="w-full max-w-6xl bg-light-surface-container-lowest rounded-xl shadow-lg border border-light-outline-variant/50 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Left Brand & Patient Benefits Panel -->
+        <section class="lg:col-span-4 relative bg-dark-navy text-light-on-primary p-8 md:p-9 flex flex-col justify-between gap-8 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrALqZ1HVMZymNoUd4dBEzEYB4QofqNm-az1Q6XCtniGDDSWnbUXufPiyrXahNkPKvGk6yG6QhpCoEIrcYwSZQaYFPepwYwMxm4uIFXmOx8VFrcTvraAP4UpHPDzgNdsBaDzDW9YgwG843JnD93e4qR71YFdFTaZ3SlOlwU2TUKPfifJsdBhY2C33Rp7AGGmmng_HRfV2_2atkqwieeCPBvDKbf-J7rjtAhlerK6lV726ckNQ78dR3dgeDdotJfj-D4" alt="MediCare hospital atrium" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-dark-navy/85"></div>
+
+          <div class="relative z-10 flex flex-col gap-4">
+            <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-container-lowest/15 border border-light-surface-container-lowest/25">
+              <span class="w-2 h-2 rounded-full bg-brand-success" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-primary" data-design-text-token="label-md">Free Patient Account</span>
+            </span>
+
+            <h1 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">
+              Create Your Health Profile
+            </h1>
+
+            <p class="font-body text-body-md text-light-on-primary/85 text-pretty" data-design-text-token="body-md">
+              Register once to book appointments with verified doctors across India, store lab reports, and access signed digital prescriptions.
+            </p>
+          </div>
+
+          <ul class="relative z-10 flex flex-col gap-4 pt-6 border-t border-light-on-primary/15">
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-light-inverse-primary shrink-0" aria-hidden="true">calendar_month</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">24/7 Slot Booking</p>
+                <p class="font-body text-body-md text-light-on-primary/75 text-balance" data-design-text-token="body-md">Instant confirmation and easy rescheduling.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-light-inverse-primary shrink-0" aria-hidden="true">prescriptions</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Digital Health Vault</p>
+                <p class="font-body text-body-md text-light-on-primary/75 text-balance" data-design-text-token="body-md">Prescriptions, diagnoses, and lab PDFs in one place.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-light-inverse-primary shrink-0" aria-hidden="true">support_agent</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">24/7 Care Support</p>
+                <p class="font-body text-body-md text-light-on-primary/75 text-balance" data-design-text-token="body-md">Live chat with our clinical coordination desk.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Right Registration Form Panel -->
+        <section class="lg:col-span-8 p-6 sm:p-8 md:p-10 flex flex-col justify-center gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-md text-dark-navy" data-design-text-token="headline-md">Patient Registration</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Enter your personal details to get started with MediCare.
+              </p>
+            </div>
+
+            <!-- Role Switcher: Patient vs Doctor Registration -->
+            <div role="tablist" aria-label="Registration type" class="inline-flex p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/50 shrink-0 self-start">
+              <button type="button" role="tab" aria-selected="true" class="px-3.5 py-1.5 rounded bg-light-surface-container-lowest text-brand-blue shadow-sm font-label text-label-md">
+                <span data-design-text-token="label-md">Patient</span>
+              </button>
+              <a href="{% url 'accounts:register_doctor' %}" role="tab" aria-selected="false" class="px-3.5 py-1.5 rounded text-light-on-surface-variant hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Doctor</span>
+              </a>
+            </div>
+          </div>
+
+          <form action="{% url 'accounts:register_patient' %}" method="post" class="flex flex-col gap-4">{% csrf_token %}
+            <!-- Row 1: Full Name & Email -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</span>
+                <input id="reg-fullname" name="full_name" type="text" required autocomplete="name" placeholder="e.g. Anjali Deshmukh" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email Address</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+                  <input id="reg-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="anjali.deshmukh@gmail.com" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change">
+                </div>
+              </label>
+            </div>
+
+            <!-- Row 2: Phone Number, Date of Birth, Gender -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone Number</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">call</span>
+                  <input id="reg-phone" name="phone" type="tel" required inputmode="tel" placeholder="+91 98765 43210" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change tabular-nums">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Date of Birth</span>
+                <input id="reg-dob" name="date_of_birth" type="date" required class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Gender</span>
+                <select id="reg-gender" required class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change">
+                  <option value>Select gender</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Row 3: Address -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Residential Address</span>
+              <input id="reg-address" name="address" type="text" required autocomplete="street-address" placeholder="Flat 402, Indiranagar 12th Main, Bengaluru, Karnataka 560038" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change">
+            </label>
+
+            <!-- Row 4: Password & Confirm Password -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="reg-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</label>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">lock</span>
+                  <input id="reg-password" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimum 8 characters" class="w-full pl-10 pr-11 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change">
+                  <button type="button" onclick="toggleFieldVisibility(&#39;reg-password&#39;, &#39;reg-eye-1&#39;)" aria-label="Toggle password visibility" class="absolute right-2.5 p-1 rounded text-light-on-surface-variant hover:text-dark-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span id="reg-eye-1" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="reg-confirm-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Confirm Password</label>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">lock_reset</span>
+                  <input id="reg-confirm-password" name="confirm_password" type="password" required minlength="8" autocomplete="new-password" placeholder="Re-enter your password" class="w-full pl-10 pr-11 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change">
+                  <button type="button" onclick="toggleFieldVisibility(&#39;reg-confirm-password&#39;, &#39;reg-eye-2&#39;)" aria-label="Toggle confirm password visibility" class="absolute right-2.5 p-1 rounded text-light-on-surface-variant hover:text-dark-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span id="reg-eye-2" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Terms Checkbox -->
+            <label class="inline-flex items-start gap-2.5 cursor-pointer pt-1">
+              <input id="reg-terms" type="checkbox" required class="mt-0.5 w-4 h-4 rounded border-light-outline-variant text-brand-blue focus:ring-brand-blue/30">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                I agree to MediCare&#39;s Terms of Service and Privacy Policy for storing my medical records securely.
+              </span>
+            </label>
+
+            <!-- Error Banner -->
+            <div id="reg-error" class="hidden rounded-md px-4 py-3 bg-light-error-container text-light-on-error-container font-body text-body-md flex items-center gap-2" role="alert">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+              <span id="reg-error-text" data-design-text-token="body-md"></span>
+            </div>
+
+            <!-- Success Banner -->
+            <div id="reg-success" class="hidden rounded-md px-4 py-3 bg-light-success-container text-light-on-success-container font-body text-body-md flex items-center gap-2" role="status">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+              <span id="reg-success-text" data-design-text-token="body-md"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary-container text-light-on-primary hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change shadow-sm">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Patient Account</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <!-- Footer Link -->
+          <div class="pt-3 border-t border-light-outline-variant/40 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Already have a MediCare account?
+            </p>
+            <a href="{% url 'accounts:login' %}" class="font-label text-label-md text-brand-blue hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-md">
+              Sign In to Your Account
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="py-4 px-4 md:px-6 text-center border-t border-light-outline-variant/40 bg-light-surface-container-lowest">
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+        © 2026 MediCare Health Technologies Pvt. Ltd. • 24/7 Helpline: 1800-102-4545
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    function toggleFieldVisibility(inputId, iconId) {
+      var input = document.getElementById(inputId);
+      var icon = document.getElementById(iconId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function handleRegistrationSubmit(e) {
+      e.preventDefault();
+      var pwd = document.getElementById('reg-password').value;
+      var confirmPwd = document.getElementById('reg-confirm-password').value;
+      var errBox = document.getElementById('reg-error');
+      var errText = document.getElementById('reg-error-text');
+      var okBox = document.getElementById('reg-success');
+      var okText = document.getElementById('reg-success-text');
+
+      errBox.classList.add('hidden');
+      okBox.classList.add('hidden');
+
+      if (pwd !== confirmPwd) {
+        errText.textContent = 'Passwords do not match. Please re-enter and try again.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      var name = document.getElementById('reg-fullname').value.trim() || 'Patient';
+      okText.textContent = 'Registration preview complete for ' + name + '. Verification email sent.';
+      okBox.classList.remove('hidden');
+    }
+  </script>
+
+
+
+{% endblock %}

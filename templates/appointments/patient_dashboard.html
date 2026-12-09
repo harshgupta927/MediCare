@@ -1,0 +1,387 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}MediCare — Patient Dashboard · MediCare{% endblock %}
+{% block body_class %}bg-light-surface-container-low text-light-on-surface font-body antialiased{% endblock %}
+{% block dashboard_content %}
+
+
+    <!-- Persistent Patient Sidebar -->
+    
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top App Bar -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Patient Dashboard</span>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-blue text-brand-blue font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-success" aria-hidden="true"></span>
+            ABHA Linked
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant/60 w-64">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search records, doctors..." aria-label="Search records or doctors" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
+          </div>
+
+          <a href="{% url 'core:coming_soon' %}" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_add_on</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Quick Book</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Welcome Banner & Patient Profile Summary -->
+        <section class="bg-dark-navy text-light-on-primary rounded-lg p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-sm">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-full bg-brand-blue text-light-on-primary flex items-center justify-center font-headline text-title-lg border-2 border-light-on-primary/30 shrink-0">
+              AM
+            </div>
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Welcome back, Aarav Mehta</h1>
+              <p class="font-body text-body-md text-light-on-primary/80" data-design-text-token="body-md">
+                Age 34 • Blood Group O+ • Bengaluru, Karnataka • Primary Physician: Dr. Ananya Sharma
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="{% url 'core:coming_soon' %}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-md">Book Appointment</span>
+            </a>
+            <a href="{% url 'core:coming_soon' %}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest/15 text-light-on-primary hover:bg-light-surface-container-lowest/25 transition-colors duration-state-change font-label text-label-md">
+              <span data-design-text-token="label-md">Find a Doctor</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 4 Appointment KPI Cards -->
+        <section aria-label="Appointment Summary" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Appointments</span>
+              <span class="w-8 h-8 rounded bg-light-blue text-brand-blue flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+              </span>
+            </div>
+            <span class="font-headline text-headline-lg-mobile text-dark-navy tabular-nums" data-design-text-token="headline-lg">24</span>
+            <span class="font-body text-body-md text-light-success" data-design-text-token="body-md">+3 this quarter</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Upcoming</span>
+              <span class="w-8 h-8 rounded bg-light-blue text-brand-blue flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">upcoming</span>
+              </span>
+            </div>
+            <span class="font-headline text-headline-lg-mobile text-brand-blue tabular-nums" data-design-text-token="headline-lg">3</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Next: 14 Dec, 10:30 AM</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Completed</span>
+              <span class="w-8 h-8 rounded bg-light-success-container text-light-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+              </span>
+            </div>
+            <span class="font-headline text-headline-lg-mobile text-light-success tabular-nums" data-design-text-token="headline-lg">18</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">All prescriptions saved</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Pending Approval</span>
+              <span class="w-8 h-8 rounded bg-light-warning-container text-light-on-warning-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">hourglass_top</span>
+              </span>
+            </div>
+            <span class="font-headline text-headline-lg-mobile text-light-warning tabular-nums" data-design-text-token="headline-lg">2</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">1 cancelled this year</span>
+          </article>
+        </section>
+
+        <!-- Upcoming Appointment Card + Quick Access -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Upcoming Appointment Details -->
+          <article class="lg:col-span-8 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col justify-between gap-5">
+            <div class="flex items-center justify-between gap-4">
+              <h2 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Next Upcoming Appointment</h2>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md" data-design-text-token="label-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-success" aria-hidden="true"></span>
+                Confirmed
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant/40">
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJO33wyRrk7fyVr9a4LzMrXGXLiCcM7YWUw_Ly57WxQOJnwmtsAYX9oETJWb2IbkAL2axXwvD6U3h2BrFP6_vquSbjBotbVTSHNn-ledPy7i0dU0JflWP2QlDYa8wERgVNXruEZWQ18x3cFXy3RM02o17lsqWlE7m4cov9_JxLG92sBpsAX6QN4yPj1OljZmnGKCQKxSOVut4u4vUPFQAx56GOTltbBOUrnzZqWh9utyY4pXgicuxh" alt="Dr. Ananya Sharma" class="w-16 h-16 rounded-md object-cover shrink-0">
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Dr. Ananya Sharma</h3>
+                  <p class="font-body text-body-md text-brand-blue" data-design-text-token="body-md">Senior Cardiologist • Apollo Care Center, Bengaluru</p>
+                  <p class="font-mono text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">ID: APT-2026-8841 • Fee: ₹900</p>
+                </div>
+              </div>
+              <div class="flex sm:flex-col items-start sm:items-end gap-1 shrink-0">
+                <span class="font-title text-title-md text-dark-navy tabular-nums" data-design-text-token="title-md">14 Dec 2026</span>
+                <span class="font-label text-label-md text-brand-blue tabular-nums" data-design-text-token="label-md">10:30 AM – 11:00 AM</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="{% url 'core:coming_soon' %}" class="px-4 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md">
+                <span data-design-text-token="label-md">View Details</span>
+              </a>
+              <a href="{% url 'core:coming_soon' %}" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-blue transition-colors duration-state-change font-label text-label-md">
+                <span data-design-text-token="label-md">Reschedule</span>
+              </a>
+              <button type="button" onclick="alert(&#39;Prototype: Cancellation confirmation modal would open here.&#39;)" class="px-4 py-2 rounded border border-light-outline-variant text-light-error hover:bg-light-error-container/30 transition-colors duration-state-change font-label text-label-md">
+                <span data-design-text-token="label-md">Cancel Appointment</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Quick Access Actions -->
+          <aside class="lg:col-span-4 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Quick Access</h2>
+            <div class="grid grid-cols-1 gap-2.5">
+              <a href="{% url 'core:coming_soon' %}" class="flex items-center justify-between p-3 rounded bg-light-surface-container-low hover:bg-light-blue border border-light-outline-variant/40 transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-title-lg text-brand-blue" aria-hidden="true">person_search</span>
+                  <span class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Find a Doctor</span>
+                </span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </a>
+              <a href="{% url 'core:coming_soon' %}" class="flex items-center justify-between p-3 rounded bg-light-surface-container-low hover:bg-light-blue border border-light-outline-variant/40 transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-title-lg text-brand-blue" aria-hidden="true">calendar_add_on</span>
+                  <span class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Book Appointment</span>
+                </span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </a>
+              <a href="#recent-prescriptions" class="flex items-center justify-between p-3 rounded bg-light-surface-container-low hover:bg-light-blue border border-light-outline-variant/40 transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-title-lg text-brand-blue" aria-hidden="true">prescriptions</span>
+                  <span class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">View Prescriptions</span>
+                </span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </a>
+              <a href="{% url 'core:coming_soon' %}?role=patient" class="flex items-center justify-between p-3 rounded bg-light-surface-container-low hover:bg-light-blue border border-light-outline-variant/40 transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-title-lg text-brand-blue" aria-hidden="true">support_agent</span>
+                  <span class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Contact Support</span>
+                </span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Charts Row: Monthly Appointment Activity LINE CHART + Status DONUT CHART -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Line Chart (Jan - Dec) -->
+          <article class="lg:col-span-8 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Monthly Appointment Activity (2026)</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Consultations booked per month from January to December</p>
+              </div>
+              <span class="inline-flex items-center gap-2 font-label text-label-md text-brand-blue" data-design-text-token="label-md">
+                <span class="w-3 h-0.5 bg-brand-blue inline-block"></span>
+                Appointments
+              </span>
+            </div>
+
+            <!-- Real SVG Line Chart with Axes, Gridlines & Labels -->
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 680 240" class="w-full min-w-[520px] h-auto" role="img" aria-label="Line chart of monthly appointments from January to December">
+                <!-- Horizontal Gridlines & Y-Axis Labels (0 to 5) -->
+                <line x1="48" y1="20" x2="660" y2="20" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
+                <text x="36" y="24" text-anchor="end" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">5</text>
+
+                <line x1="48" y1="56" x2="660" y2="56" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
+                <text x="36" y="60" text-anchor="end" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">4</text>
+
+                <line x1="48" y1="92" x2="660" y2="92" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
+                <text x="36" y="96" text-anchor="end" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">3</text>
+
+                <line x1="48" y1="128" x2="660" y2="128" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
+                <text x="36" y="132" text-anchor="end" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">2</text>
+
+                <line x1="48" y1="164" x2="660" y2="164" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
+                <text x="36" y="168" text-anchor="end" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">1</text>
+
+                <line x1="48" y1="200" x2="660" y2="200" stroke="#C3C6D7"></line>
+                <text x="36" y="204" text-anchor="end" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">0</text>
+
+                <!-- Area Fill -->
+                <polygon points="65,164 118,128 171,128 224,92 277,164 330,92 383,56 436,128 489,92 542,92 595,56 648,92 648,200 65,200" fill="#EFF6FF"></polygon>
+
+                <!-- Line Path -->
+                <polyline fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="65,164 118,128 171,128 224,92 277,164 330,92 383,56 436,128 489,92 542,92 595,56 648,92"></polyline>
+
+                <!-- Data Points & Value Labels -->
+                <circle cx="65" cy="164" r="4" fill="#2563EB"></circle><text x="65" y="154" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">1</text>
+                <circle cx="118" cy="128" r="4" fill="#2563EB"></circle><text x="118" y="118" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">2</text>
+                <circle cx="171" cy="128" r="4" fill="#2563EB"></circle><text x="171" y="118" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">2</text>
+                <circle cx="224" cy="92" r="4" fill="#2563EB"></circle><text x="224" y="82" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">3</text>
+                <circle cx="277" cy="164" r="4" fill="#2563EB"></circle><text x="277" y="154" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">1</text>
+                <circle cx="330" cy="92" r="4" fill="#2563EB"></circle><text x="330" y="82" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">3</text>
+                <circle cx="383" cy="56" r="4" fill="#2563EB"></circle><text x="383" y="46" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">4</text>
+                <circle cx="436" cy="128" r="4" fill="#2563EB"></circle><text x="436" y="118" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">2</text>
+                <circle cx="489" cy="92" r="4" fill="#2563EB"></circle><text x="489" y="82" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">3</text>
+                <circle cx="542" cy="92" r="4" fill="#2563EB"></circle><text x="542" y="82" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">3</text>
+                <circle cx="595" cy="56" r="4" fill="#2563EB"></circle><text x="595" y="46" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">4</text>
+                <circle cx="648" cy="92" r="4" fill="#2563EB"></circle><text x="648" y="82" text-anchor="middle" font-size="10" fill="#163B65" font-weight="600">3</text>
+
+                <!-- X-Axis Month Labels -->
+                <text x="65" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Jan</text>
+                <text x="118" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Feb</text>
+                <text x="171" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Mar</text>
+                <text x="224" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Apr</text>
+                <text x="277" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">May</text>
+                <text x="330" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Jun</text>
+                <text x="383" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Jul</text>
+                <text x="436" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Aug</text>
+                <text x="489" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Sep</text>
+                <text x="542" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Oct</text>
+                <text x="595" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Nov</text>
+                <text x="648" y="220" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Dec</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Donut Chart (Completed / Upcoming / Pending / Cancelled) -->
+          <article class="lg:col-span-4 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Appointment Status</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Distribution across 24 total bookings</p>
+            </div>
+
+            <div class="flex items-center justify-center py-2">
+              <!-- Circumference r=56 => 351.86 -->
+              <svg viewBox="0 0 160 160" class="w-40 h-40" role="img" aria-label="Donut chart of appointment status: 18 Completed, 3 Upcoming, 2 Pending, 1 Cancelled">
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#EDEDF9" stroke-width="20"></circle>
+                <!-- Completed 18/24 = 75% => 263.9 -->
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#16A34A" stroke-width="20" stroke-dasharray="263.9 351.86" transform="rotate(-90 80 80)"></circle>
+                <!-- Upcoming 3/24 = 12.5% => 44.0 -->
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#2563EB" stroke-width="20" stroke-dasharray="44.0 351.86" stroke-dashoffset="-263.9" transform="rotate(-90 80 80)"></circle>
+                <!-- Pending 2/24 = 8.3% => 29.3 -->
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#F59E0B" stroke-width="20" stroke-dasharray="29.3 351.86" stroke-dashoffset="-307.9" transform="rotate(-90 80 80)"></circle>
+                <!-- Cancelled 1/24 = 4.2% => 14.7 -->
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#DC2626" stroke-width="20" stroke-dasharray="14.7 351.86" stroke-dashoffset="-337.2" transform="rotate(-90 80 80)"></circle>
+                <text x="80" y="76" text-anchor="middle" font-size="22" font-weight="700" fill="#163B65" font-family="Instrument Sans">24</text>
+                <text x="80" y="94" text-anchor="middle" font-size="11" fill="#434655" font-family="Plus Jakarta Sans">Total</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-light-outline-variant/40">
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-1.5 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-success"></span>Completed
+                </span>
+                <span class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">18</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-1.5 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>Upcoming
+                </span>
+                <span class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">3</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-1.5 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-warning"></span>Pending
+                </span>
+                <span class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">2</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-1.5 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-error"></span>Cancelled
+                </span>
+                <span class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">1</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Recent Medical Records & Recent Prescriptions -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Recent Medical Records -->
+          <article id="medical-records" class="bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Recent Medical Records</h2>
+              <span class="font-label text-label-md text-brand-blue" data-design-text-token="label-md">Allergies: Penicillin</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant/40">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-title-lg text-brand-blue shrink-0" aria-hidden="true">lab_profile</span>
+                  <div class="min-w-0">
+                    <p class="font-title text-title-md text-dark-navy truncate" data-design-text-token="title-md">Lipid Profile &amp; HbA1c Panel</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">02 Dec 2026 • Apollo Diagnostics</p>
+                  </div>
+                </div>
+                <a href="{% url 'core:coming_soon' %}" class="px-3 py-1.5 rounded border border-light-outline-variant text-brand-blue hover:bg-light-blue font-label text-label-md shrink-0">
+                  <span data-design-text-token="label-md">View PDF</span>
+                </a>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant/40">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-title-lg text-brand-blue shrink-0" aria-hidden="true">ecg_heart</span>
+                  <div class="min-w-0">
+                    <p class="font-title text-title-md text-dark-navy truncate" data-design-text-token="title-md">12-Lead ECG &amp; Echo Report</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">18 Nov 2026 • Dr. Ananya Sharma</p>
+                  </div>
+                </div>
+                <a href="{% url 'core:coming_soon' %}" class="px-3 py-1.5 rounded border border-light-outline-variant text-brand-blue hover:bg-light-blue font-label text-label-md shrink-0">
+                  <span data-design-text-token="label-md">View PDF</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Recent Prescriptions -->
+          <article id="recent-prescriptions" class="bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Recent Digital Prescriptions</h2>
+              <span class="font-label text-label-md text-light-success" data-design-text-token="label-md">2 Active</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant/40">
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-dark-navy truncate" data-design-text-token="title-md">RX-2026-1192 • Mild Hypertension</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Telmisartan 40mg (1-0-0) • Dr. Ananya Sharma</p>
+                </div>
+                <a href="{% url 'core:coming_soon' %}?tab=prescriptions" class="px-3 py-1.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md shrink-0">
+                  <span data-design-text-token="label-md">Download</span>
+                </a>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant/40">
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-dark-navy truncate" data-design-text-token="title-md">RX-2026-0984 • Vitamin D3 Deficiency</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cholecalciferol 60,000 IU Weekly • Dr. Rajesh Kulkarni</p>
+                </div>
+                <a href="{% url 'core:coming_soon' %}?tab=prescriptions" class="px-3 py-1.5 rounded border border-light-outline-variant text-brand-blue hover:bg-light-blue font-label text-label-md shrink-0">
+                  <span data-design-text-token="label-md">Download</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+
+  
+{% endblock %}

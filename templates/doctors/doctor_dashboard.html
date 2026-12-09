@@ -1,0 +1,183 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}MediCare — Doctor Dashboard · MediCare{% endblock %}
+{% block body_class %}bg-light-surface-container-low text-light-on-surface font-body antialiased{% endblock %}
+{% block dashboard_content %}
+
+
+    <!-- Persistent Doctor Sidebar -->
+    
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Doctor Workspace</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">NMC Verified</span>
+        </div>
+        <a href="{% url 'core:coming_soon' %}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          Add Availability
+        </a>
+      </header>
+
+      <main id="top" class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- 5 Doctor KPI Cards -->
+        <section class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+          <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">Today&#39;s Visits</span>
+            <span class="font-headline text-headline-lg-mobile text-brand-blue tabular-nums">8</span>
+            <span class="font-body text-body-md text-light-on-surface-variant">Next at 10:30 AM</span>
+          </article>
+          <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">Total Patients</span>
+            <span class="font-headline text-headline-lg-mobile text-dark-navy tabular-nums">412</span>
+            <span class="font-body text-body-md text-light-success">+18 this month</span>
+          </article>
+          <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">Upcoming</span>
+            <span class="font-headline text-headline-lg-mobile text-dark-navy tabular-nums">19</span>
+            <span class="font-body text-body-md text-light-on-surface-variant">Next 7 days</span>
+          </article>
+          <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">Completed</span>
+            <span class="font-headline text-headline-lg-mobile text-light-success tabular-nums">1,284</span>
+            <span class="font-body text-body-md text-light-on-surface-variant">98.4% fulfillment</span>
+          </article>
+          <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">Pending Requests</span>
+            <span class="font-headline text-headline-lg-mobile text-light-warning tabular-nums">4</span>
+            <span class="font-body text-body-md text-light-on-surface-variant">Awaiting confirmation</span>
+          </article>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Monthly Consultations Line Chart -->
+          <article class="lg:col-span-8 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-title-lg text-dark-navy">Monthly Consultations (2026)</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Patient visits completed per month</p>
+              </div>
+              <span class="font-label text-label-md text-brand-blue">Avg 107 / month</span>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 680 220" class="w-full min-w-[500px] h-auto" role="img" aria-label="Doctor monthly consultations line chart">
+                <line x1="48" y1="20" x2="660" y2="20" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
+                <text x="36" y="24" text-anchor="end" font-size="11" fill="#434655">150</text>
+                <line x1="48" y1="80" x2="660" y2="80" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
+                <text x="36" y="84" text-anchor="end" font-size="11" fill="#434655">100</text>
+                <line x1="48" y1="140" x2="660" y2="140" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
+                <text x="36" y="144" text-anchor="end" font-size="11" fill="#434655">50</text>
+                <line x1="48" y1="185" x2="660" y2="185" stroke="#C3C6D7"></line>
+                <text x="36" y="189" text-anchor="end" font-size="11" fill="#434655">0</text>
+
+                <polygon points="65,98 118,86 171,74 224,90 277,62 330,50 383,68 436,54 489,44 542,60 595,38 648,46 648,185 65,185" fill="#EFF6FF"></polygon>
+                <polyline fill="none" stroke="#2563EB" stroke-width="2.5" points="65,98 118,86 171,74 224,90 277,62 330,50 383,68 436,54 489,44 542,60 595,38 648,46"></polyline>
+                <circle cx="65" cy="98" r="4" fill="#2563EB"></circle><circle cx="171" cy="74" r="4" fill="#2563EB"></circle><circle cx="330" cy="50" r="4" fill="#2563EB"></circle><circle cx="489" cy="44" r="4" fill="#2563EB"></circle><circle cx="595" cy="38" r="4" fill="#2563EB"></circle><circle cx="648" cy="46" r="4" fill="#2563EB"></circle>
+
+                <text x="65" y="205" text-anchor="middle" font-size="11" fill="#434655">Jan</text>
+                <text x="118" y="205" text-anchor="middle" font-size="11" fill="#434655">Feb</text>
+                <text x="171" y="205" text-anchor="middle" font-size="11" fill="#434655">Mar</text>
+                <text x="224" y="205" text-anchor="middle" font-size="11" fill="#434655">Apr</text>
+                <text x="277" y="205" text-anchor="middle" font-size="11" fill="#434655">May</text>
+                <text x="330" y="205" text-anchor="middle" font-size="11" fill="#434655">Jun</text>
+                <text x="383" y="205" text-anchor="middle" font-size="11" fill="#434655">Jul</text>
+                <text x="436" y="205" text-anchor="middle" font-size="11" fill="#434655">Aug</text>
+                <text x="489" y="205" text-anchor="middle" font-size="11" fill="#434655">Sep</text>
+                <text x="542" y="205" text-anchor="middle" font-size="11" fill="#434655">Oct</text>
+                <text x="595" y="205" text-anchor="middle" font-size="11" fill="#434655">Nov</text>
+                <text x="648" y="205" text-anchor="middle" font-size="11" fill="#434655">Dec</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Appointment Status Donut -->
+          <article class="lg:col-span-4 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col justify-between gap-4">
+            <h2 class="font-headline text-title-lg text-dark-navy">Status Breakdown</h2>
+            <div class="flex items-center justify-center">
+              <svg viewBox="0 0 160 160" class="w-36 h-36" role="img" aria-label="Doctor appointment status donut chart">
+                <circle cx="80" cy="80" r="54" fill="none" stroke="#EDEDF9" stroke-width="18"></circle>
+                <circle cx="80" cy="80" r="54" fill="none" stroke="#16A34A" stroke-width="18" stroke-dasharray="270 339.3" transform="rotate(-90 80 80)"></circle>
+                <circle cx="80" cy="80" r="54" fill="none" stroke="#2563EB" stroke-width="18" stroke-dasharray="45 339.3" stroke-dashoffset="-270" transform="rotate(-90 80 80)"></circle>
+                <circle cx="80" cy="80" r="54" fill="none" stroke="#F59E0B" stroke-width="18" stroke-dasharray="24.3 339.3" stroke-dashoffset="-315" transform="rotate(-90 80 80)"></circle>
+                <text x="80" y="76" text-anchor="middle" font-size="20" font-weight="700" fill="#163B65">80%</text>
+                <text x="80" y="94" text-anchor="middle" font-size="11" fill="#434655">Completed</text>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-1.5 text-body-md">
+              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-success"></span>Completed</span><span class="tabular-nums font-label">1,284</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>Confirmed</span><span class="tabular-nums font-label">19</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-warning"></span>Pending</span><span class="tabular-nums font-label">4</span></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Today's Appointments + Quick Availability Generator -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article id="appointments" class="lg:col-span-7 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg text-dark-navy">Today&#39;s Appointments &amp; Requests</h2>
+            <div class="flex flex-col gap-3">
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p class="font-title text-title-md text-dark-navy">Aarav Mehta <span class="font-mono text-label-sm text-light-on-surface-variant">(PAT-0418)</span></p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">10:30 AM • Routine cardiac follow-up</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" class="px-3 py-1.5 rounded bg-brand-blue text-light-on-primary font-label text-label-sm">Start Consultation</button>
+                  <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-success font-label text-label-sm">Complete</button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p class="font-title text-title-md text-dark-navy">Kavya Iyer <span class="font-mono text-label-sm text-light-on-surface-variant">(PAT-0912)</span></p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">11:30 AM • New Request • Palpitations</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" class="px-3 py-1.5 rounded bg-light-success text-light-on-success font-label text-label-sm">Confirm</button>
+                  <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-error font-label text-label-sm">Reject</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Availability & Slot Generator -->
+          <article id="availability" class="lg:col-span-5 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg text-dark-navy">Quick Availability &amp; Slots</h2>
+            <form action="{% url 'doctors:dashboard' %}" method="post" class="flex flex-col gap-3">{% csrf_token %}
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Date</span>
+                  <input type="date" value="2026-12-15" class="px-3 py-2 rounded border border-light-outline-variant font-body text-body-md">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Slot Duration</span>
+                  <select class="px-3 py-2 rounded border border-light-outline-variant font-body text-body-md">
+                    <option>30 Minutes</option>
+                    <option>15 Minutes</option>
+                    <option>45 Minutes</option>
+                  </select>
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Start Time</span>
+                  <input type="time" value="09:00" class="px-3 py-2 rounded border border-light-outline-variant font-body text-body-md">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">End Time</span>
+                  <input type="time" value="13:00" class="px-3 py-2 rounded border border-light-outline-variant font-body text-body-md">
+                </label>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md">Generate 8 Time Slots</button>
+              <p id="slot-msg" class="hidden font-body text-body-md text-light-success">8 consultation slots generated for 15 Dec 2026.</p>
+            </form>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  
+{% endblock %}

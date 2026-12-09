@@ -1,0 +1,27 @@
+<header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant/60 shadow-sm">
+  <nav class="max-w-7xl mx-auto px-4 md:px-6 py-3.5 flex items-center justify-between gap-4" aria-label="Main navigation">
+    <a href="{% url 'core:home' %}" class="flex items-center gap-2.5 shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+      <span class="w-10 h-10 rounded bg-brand-blue text-light-on-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_hospital</span></span>
+      <span class="flex flex-col"><span class="font-headline text-title-lg text-dark-navy">MediCare</span><span class="font-label text-label-sm text-light-on-surface-variant">Your health, supported.</span></span>
+    </a>
+    <div class="flex items-center gap-2 sm:gap-4">
+      <a href="{% url 'core:home' %}#departments" class="hidden md:inline text-light-on-surface-variant hover:text-dark-navy font-label text-label-md">Departments</a>
+      {% if user.is_authenticated %}
+        {% if user.role == 'DOCTOR' %}
+          <a href="{% url 'doctors:dashboard' %}" class="px-4 py-2 rounded bg-brand-blue text-white font-label text-label-md">Dashboard</a>
+        {% elif user.role == 'ADMIN' %}
+          <a href="{% url 'core:admin_dashboard' %}" class="px-4 py-2 rounded bg-brand-blue text-white font-label text-label-md">Dashboard</a>
+        {% else %}
+          <a href="{% url 'appointments:patient_dashboard' %}" class="px-4 py-2 rounded bg-brand-blue text-white font-label text-label-md">Dashboard</a>
+        {% endif %}
+        <form action="{% url 'accounts:logout' %}" method="post" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="px-3 py-2 rounded border border-light-outline-variant text-dark-navy font-label text-label-md">Sign out</button>
+        </form>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="px-3 py-2 rounded text-dark-navy font-label text-label-md">Sign in</a>
+        <a href="{% url 'accounts:register_patient' %}" class="px-4 py-2 rounded bg-brand-blue text-white font-label text-label-md shadow-sm">Create account</a>
+      {% endif %}
+    </div>
+  </nav>
+</header>

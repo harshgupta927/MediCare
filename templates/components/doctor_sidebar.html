@@ -1,0 +1,68 @@
+<aside class="hidden lg:flex flex-col gap-6 w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant/60 p-4 lg:sticky lg:top-0 lg:self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <a href="{% url 'core:home' %}" class="flex items-center gap-2.5 px-2 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="w-9 h-9 rounded bg-dark-navy text-light-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medical_services</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-dark-navy leading-none" data-design-text-token="title-lg">MediCare</span>
+            <span class="font-label text-label-sm text-brand-blue" data-design-text-token="label-sm">Doctor Workspace</span>
+          </div>
+        </a>
+
+        <nav aria-label="Doctor Navigation" class="flex flex-col gap-1">
+          <a href="{% url 'doctors:dashboard' %}" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-blue text-brand-blue font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-md">Availability Management</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md">Doctor Calendar</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">pending_actions</span>
+              <span data-design-text-token="label-md">Requests</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm tabular-nums">4</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">clinical_notes</span>
+            <span data-design-text-token="label-md">Consultations</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">prescriptions</span>
+            <span data-design-text-token="label-md">Prescriptions</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}?role=doctor" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md">Messages</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-brand-blue text-light-on-primary font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="{% url 'core:coming_soon' %}?role=doctor&amp;tab=notifications" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-md">Notifications</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-4 border-t border-light-outline-variant/50">
+        <div class="flex items-center gap-3 px-2 py-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJO33wyRrk7fyVr9a4LzMrXGXLiCcM7YWUw_Ly57WxQOJnwmtsAYX9oETJWb2IbkAL2axXwvD6U3h2BrFP6_vquSbjBotbVTSHNn-ledPy7i0dU0JflWP2QlDYa8wERgVNXruEZWQ18x3cFXy3RM02o17lsqWlE7m4cov9_JxLG92sBpsAX6QN4yPj1OljZmnGKCQKxSOVut4u4vUPFQAx56GOTltbBOUrnzZqWh9utyY4pXgicuxh" alt="Dr. Ananya Sharma" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-dark-navy truncate">Dr. Ananya Sharma</p>
+            <p class="font-mono text-label-sm text-light-success truncate">Verified • Cardiology</p>
+          </div>
+        </div>
+        <a href="{% url 'core:home' %}" class="flex items-center gap-3 px-3 py-2 rounded text-light-error hover:bg-light-error-container/30 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
