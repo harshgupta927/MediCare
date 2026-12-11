@@ -1,4 +1,7 @@
 from functools import wraps
+import logging
+import re
+import uuid
 
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
@@ -9,6 +12,40 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
 
 from .models import Department, Doctor, Patient, User
+
+logger = logging.getLogger(__name__)
+
+
+def username_for_email(email):
+    """Choose an independent, nearly collision-proof username for email sign-in."""
+    base = re.sub(r"[^\w.@+-]", "_", email, flags=re.UNICODE)[:140].strip("._+-") or "member"
+    username = f"{base[:130]}_{uuid.uuid4().hex[:12]}"
+    while User.objects.filter(username__iexact=username).exists():
+        username = f"{base[:130]}_{uuid.uuid4().hex[:12]}"
+    return username
+
+
+def integrity_error_message(email, error, license_number=None, phone=None):
+    """Report duplicate email only when it is actually the conflicting field."""
+    if User.objects.filter(email__iexact=email).exists():
+        return "An account already exists for that email address. Sign in or use a different email."
+    if license_number and Doctor.objects.filter(license_number__iexact=license_number).exists():
+        return "That medical license number is already registered. Check it or contact support if this is unexpected."
+    if phone and Patient.objects.filter(phone=phone).exists():
+        return "A patient profile already uses that phone number. Check it or contact support if this is unexpected."
+
+    cause = getattr(error, "__cause__", None)
+    diagnostic = getattr(cause, "diag", None)
+    constraint = getattr(diagnostic, "constraint_name", None)
+    if constraint and "username" in constraint:
+        logger.error("Signup username constraint conflict: %s", constraint)
+        return "We couldn't assign a sign-in identifier. Please submit the registration again."
+    logger.error(
+        "Signup failed with database constraint %s",
+        constraint or "unknown",
+        exc_info=(type(error), error, error.__traceback__),
+    )
+    return "We couldn't save this registration because some submitted details conflict with an existing record. Check your details and try again."
 
 
 def dashboard_for(user):
@@ -74,7 +111,14 @@ def register_patient(request):
             messages.error(request, "An account already exists for that email address.")
         else:
             first_name, _, last_name = full_name.partition(" ")
-            candidate = User(username=email, email=email, first_name=first_name, last_name=last_name, role=User.Role.PATIENT)
+            candidate = User(
+                username=username_for_email(email),
+                email=email,
+                first_name=first_name,
+                last_name=last_name,
+                role=User.Role.PATIENT,
+                phone=phone,
+            )
             try:
                 validate_password(password, user=candidate)
                 with transaction.atomic():
@@ -86,9 +130,10 @@ def register_patient(request):
                         date_of_birth=date_of_birth,
                         address=address,
                     )
-            except (ValidationError, IntegrityError) as exc:
-                message = "; ".join(exc.messages) if isinstance(exc, ValidationError) else "That email address is already registered."
-                messages.error(request, message)
+            except ValidationError as exc:
+                messages.error(request, "; ".join(exc.messages))
+            except IntegrityError as exc:
+                messages.error(request, integrity_error_message(email, exc, phone=phone))
             else:
                 messages.success(request, "Your patient account is ready. You can now sign in.")
                 return redirect("accounts:login")
@@ -114,7 +159,13 @@ def register_doctor(request):
             messages.error(request, "That medical license number is already registered.")
         else:
             first_name, _, last_name = full_name.partition(" ")
-            candidate = User(username=email, email=email, first_name=first_name, last_name=last_name, role=User.Role.DOCTOR)
+            candidate = User(
+                username=username_for_email(email),
+                email=email,
+                first_name=first_name,
+                last_name=last_name,
+                role=User.Role.DOCTOR,
+            )
             try:
                 validate_password(password, user=candidate)
                 with transaction.atomic():
@@ -127,9 +178,10 @@ def register_doctor(request):
                         qualification=qualification,
                         license_number=license_number,
                     )
-            except (ValidationError, IntegrityError) as exc:
-                message = "; ".join(exc.messages) if isinstance(exc, ValidationError) else "That registration could not be saved. Check the email and license number."
-                messages.error(request, message)
+            except ValidationError as exc:
+                messages.error(request, "; ".join(exc.messages))
+            except IntegrityError as exc:
+                messages.error(request, integrity_error_message(email, exc, license_number=license_number))
             else:
                 messages.success(request, "Your doctor registration is submitted and pending verification.")
                 return redirect("accounts:login")

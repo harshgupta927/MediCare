@@ -16,6 +16,9 @@ class User(AbstractUser):
 
     email = models.EmailField(unique=True)
     role = models.CharField(max_length=12, choices=Role.choices, default=Role.PATIENT)
+    # Kept for compatibility with the original Supabase User table. Patient
+    # contact details are also stored on the Patient profile.
+    phone = models.CharField(max_length=24, blank=True, default="")
     objects = HealthcareUserManager()
 
     def __str__(self):

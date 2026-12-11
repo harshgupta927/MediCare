@@ -46,14 +46,12 @@
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
               <span data-design-text-token="label-md">Messages</span>
             </span>
-            <span class="px-2 py-0.5 rounded-full bg-brand-blue text-light-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
           </a>
           <a href="{% url 'core:coming_soon' %}?role=patient&amp;tab=notifications" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
             <span class="flex items-center gap-3">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
               <span data-design-text-token="label-md">Notifications</span>
             </span>
-            <span class="px-2 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
           </a>
         </nav>
       </div>
@@ -61,10 +59,10 @@
       <!-- Bottom Profile & Logout -->
       <div class="flex flex-col gap-2 pt-4 border-t border-light-outline-variant/50">
         <a href="{% url 'core:coming_soon' %}?tab=profile" class="flex items-center gap-3 px-2 py-2 rounded hover:bg-light-surface-container-low">
-          <div class="w-9 h-9 rounded-full bg-brand-blue text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">AM</div>
+          <div class="w-9 h-9 rounded-full bg-brand-blue text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">{{ patient_initials }}</div>
           <div class="min-w-0">
-            <p class="font-label text-label-md text-dark-navy truncate" data-design-text-token="label-md">Aarav Mehta</p>
-            <p class="font-mono text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">PAT-2026-0418</p>
+            <p class="font-label text-label-md text-dark-navy truncate" data-design-text-token="label-md">{{ patient_name }}</p>
+            <p class="font-mono text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">{{ user.email }}</p>
           </div>
         </a>
         <a href="{% url 'core:home' %}" class="flex items-center gap-3 px-3 py-2 rounded text-light-error hover:bg-light-error-container/30 font-label text-label-md transition-colors duration-state-change">

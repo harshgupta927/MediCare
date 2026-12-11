@@ -12,3 +12,5 @@ def doctor_dashboard(request):
         "pending_approval": not doctor or doctor.verification_status != Doctor.VerificationStatus.APPROVED,
         "sidebar_template": "components/doctor_sidebar.html",
     })
+
+
