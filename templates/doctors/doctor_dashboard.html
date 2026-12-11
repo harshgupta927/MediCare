@@ -26,27 +26,27 @@
         <section class="grid grid-cols-2 lg:grid-cols-5 gap-4">
           <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm flex flex-col gap-1">
             <span class="font-label text-label-md text-light-on-surface-variant">Today&#39;s Visits</span>
-            <span class="font-headline text-headline-lg-mobile text-brand-blue tabular-nums">8</span>
-            <span class="font-body text-body-md text-light-on-surface-variant">Next at 10:30 AM</span>
+            <span class="font-headline text-headline-lg-mobile text-brand-blue tabular-nums">{{ today_visits_count }}</span>
+            <span class="font-body text-body-md text-light-on-surface-variant">Appointments scheduled today</span>
           </article>
           <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm flex flex-col gap-1">
             <span class="font-label text-label-md text-light-on-surface-variant">Total Patients</span>
-            <span class="font-headline text-headline-lg-mobile text-dark-navy tabular-nums">412</span>
-            <span class="font-body text-body-md text-light-success">+18 this month</span>
+            <span class="font-headline text-headline-lg-mobile text-dark-navy tabular-nums">{{ total_patients_count }}</span>
+            <span class="font-body text-body-md text-light-success">Unique patients</span>
           </article>
           <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm flex flex-col gap-1">
             <span class="font-label text-label-md text-light-on-surface-variant">Upcoming</span>
-            <span class="font-headline text-headline-lg-mobile text-dark-navy tabular-nums">19</span>
-            <span class="font-body text-body-md text-light-on-surface-variant">Next 7 days</span>
+            <span class="font-headline text-headline-lg-mobile text-dark-navy tabular-nums">{{ upcoming_count }}</span>
+            <span class="font-body text-body-md text-light-on-surface-variant">Scheduled appointments</span>
           </article>
           <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm flex flex-col gap-1">
             <span class="font-label text-label-md text-light-on-surface-variant">Completed</span>
-            <span class="font-headline text-headline-lg-mobile text-light-success tabular-nums">1,284</span>
-            <span class="font-body text-body-md text-light-on-surface-variant">98.4% fulfillment</span>
+            <span class="font-headline text-headline-lg-mobile text-light-success tabular-nums">{{ completed_count }}</span>
+            <span class="font-body text-body-md text-light-on-surface-variant">Completed appointments</span>
           </article>
           <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm flex flex-col gap-1">
             <span class="font-label text-label-md text-light-on-surface-variant">Pending Requests</span>
-            <span class="font-headline text-headline-lg-mobile text-light-warning tabular-nums">4</span>
+            <span class="font-headline text-headline-lg-mobile text-light-warning tabular-nums">{{ pending_count }}</span>
             <span class="font-body text-body-md text-light-on-surface-variant">Awaiting confirmation</span>
           </article>
         </section>
@@ -107,9 +107,9 @@
               </svg>
             </div>
             <div class="flex flex-col gap-1.5 text-body-md">
-              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-success"></span>Completed</span><span class="tabular-nums font-label">1,284</span></div>
-              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>Confirmed</span><span class="tabular-nums font-label">19</span></div>
-              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-warning"></span>Pending</span><span class="tabular-nums font-label">4</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-success"></span>Completed</span><span class="tabular-nums font-label">{{ completed_count }}</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>Confirmed</span><span class="tabular-nums font-label">{{ upcoming_count }}</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-warning"></span>Pending</span><span class="tabular-nums font-label">{{ pending_count }}</span></div>
             </div>
           </article>
         </section>
@@ -119,27 +119,15 @@
           <article id="appointments" class="lg:col-span-7 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
             <h2 class="font-headline text-title-lg text-dark-navy">Today&#39;s Appointments &amp; Requests</h2>
             <div class="flex flex-col gap-3">
-              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <p class="font-title text-title-md text-dark-navy">Aarav Mehta <span class="font-mono text-label-sm text-light-on-surface-variant">(PAT-0418)</span></p>
-                  <p class="font-body text-body-md text-light-on-surface-variant">10:30 AM • Routine cardiac follow-up</p>
+              {% for appointment in today_appointments %}
+                <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant/50">
+                  <p class="font-title text-title-md text-dark-navy">{{ appointment.patient.get_full_name|default:appointment.patient.email }}</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">{{ appointment.scheduled_at|date:"g:i A" }}{% if appointment.reason %} · {{ appointment.reason }}{% endif %}</p>
+                  <p class="font-label text-label-sm text-light-on-surface-variant">{{ appointment.get_status_display }}</p>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" class="px-3 py-1.5 rounded bg-brand-blue text-light-on-primary font-label text-label-sm">Start Consultation</button>
-                  <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-success font-label text-label-sm">Complete</button>
-                </div>
-              </div>
-
-              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <p class="font-title text-title-md text-dark-navy">Kavya Iyer <span class="font-mono text-label-sm text-light-on-surface-variant">(PAT-0912)</span></p>
-                  <p class="font-body text-body-md text-light-on-surface-variant">11:30 AM • New Request • Palpitations</p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" class="px-3 py-1.5 rounded bg-light-success text-light-on-success font-label text-label-sm">Confirm</button>
-                  <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-error font-label text-label-sm">Reject</button>
-                </div>
-              </div>
+              {% empty %}
+                <p class="p-4 rounded bg-light-surface-container-low text-light-on-surface-variant">No appointments scheduled for today.</p>
+              {% endfor %}
             </div>
           </article>
 
