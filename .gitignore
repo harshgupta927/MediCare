@@ -1,14 +1,19 @@
 
 # Python
 venv/
+.venv/
 __pycache__/
 *.py[cod]
 
 # Environment variables
 .env
+.env.*
+!.env.example
 
 # Django
 db.sqlite3
+*.sqlite3
+*.sqlite3-*
 staticfiles/
 media/
 

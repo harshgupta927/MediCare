@@ -14,11 +14,11 @@ from .models import Appointment
 def patient_dashboard(request):
     patient = Patient.objects.filter(user=request.user).first()
     now = timezone.now()
-    appointments = Appointment.objects.filter(patient=patient) if patient else Appointment.objects.none()
+    appointments = Appointment.objects.filter(patient=request.user)
     upcoming = appointments.filter(
         scheduled_at__gte=now,
         status__in=(Appointment.Status.PENDING, Appointment.Status.CONFIRMED),
-    ).select_related("doctor__user", "doctor__department").order_by("scheduled_at")
+    ).select_related("doctor").order_by("scheduled_at")
     next_appointment = upcoming.first()
 
     status_counts = {
@@ -102,7 +102,7 @@ def patient_dashboard(request):
         "pending_count": pending_count,
         "cancelled_count": cancelled_count,
         "next_appointment": next_appointment,
-        "recent_appointments": appointments.select_related("doctor__user", "doctor__department").order_by("-scheduled_at")[:5],
+        "recent_appointments": appointments.select_related("doctor").order_by("-scheduled_at")[:5],
         "monthly_appointments": monthly_appointments,
         "status_segments": status_segments,
         "chart_circumference": circumference,
