@@ -1,0 +1,194 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Book an Appointment | MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+    <h1 class="font-headline text-title-lg text-dark-navy">Book an Appointment</h1>
+    <a href="{% url 'appointments:patient_dashboard' %}" class="font-label text-label-md text-brand-blue hover:text-light-primary">Back to Dashboard</a>
+  </header>
+
+  <main class="flex-1 p-4 md:p-6 max-w-5xl w-full mx-auto flex flex-col gap-6">
+    {% if doctors %}
+      <section class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm">
+        <div class="grid grid-cols-5 gap-2 text-center" id="step-indicator" aria-label="Booking progress"></div>
+      </section>
+
+      <form id="booking-form" method="post" class="bg-light-surface-container-lowest rounded-lg p-6 md:p-8 border border-light-outline-variant/60 shadow-sm flex flex-col gap-6">
+        {% csrf_token %}
+        <input type="hidden" name="doctor" id="selected-doctor" value="{{ selected_doctor }}">
+
+        <section id="step-panel-1" class="flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-dark-navy">Step 1: Choose Medical Department</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="department-options">
+            {% for department in departments %}
+              <button type="button" data-department="{{ department.pk }}" onclick="chooseDepartment('{{ department.pk }}', this)" class="department-option p-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-brand-blue text-left flex flex-col gap-1 {% if selected_department == department.pk|stringformat:'s' %}border-2 border-brand-blue bg-light-blue{% endif %}">
+                <span class="font-title text-title-md text-dark-navy">{{ department.name }}</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">{{ department.description|default:'Medical care and consultation' }}</span>
+              </button>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section id="step-panel-2" class="hidden flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-dark-navy">Step 2: Select an Approved Doctor</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="doctor-options">
+            {% for doctor in doctors %}
+              <button type="button" data-doctor="{{ doctor.pk }}" data-department="{{ doctor.department_id }}" onclick="chooseDoctor('{{ doctor.pk }}', this)" class="doctor-option p-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-brand-blue text-left flex items-center gap-3.5 {% if selected_doctor == doctor.pk|stringformat:'s' %}border-2 border-brand-blue bg-light-blue{% endif %}">
+                <span class="w-14 h-14 rounded-md bg-light-blue text-brand-blue flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-3xl" aria-hidden="true">medical_services</span></span>
+                <span class="min-w-0">
+                  <span class="block font-title text-title-md text-dark-navy">Dr. {{ doctor.user.get_full_name|default:doctor.user.email }}</span>
+                  <span class="block font-body text-body-md text-light-on-surface-variant">{{ doctor.qualification }}</span>
+                  <span class="block font-label text-label-sm text-brand-blue">{{ doctor.department.name }} · Verified</span>
+                </span>
+              </button>
+            {% endfor %}
+          </div>
+          <p id="no-doctors-for-department" class="hidden p-4 rounded bg-light-surface-container-low text-light-on-surface-variant">No approved doctors are listed for this department yet.</p>
+        </section>
+
+        <section id="step-panel-3" class="hidden flex-col gap-5">
+          <h2 class="font-headline text-headline-md text-dark-navy">Step 3: Select Appointment Date &amp; Time</h2>
+          <label class="flex flex-col gap-2 max-w-md">
+            <span class="font-label text-label-md text-dark-navy">Requested date and time</span>
+            <select id="booking-date-time" name="scheduled_at" required class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+              <option value="">Choose an open appointment slot</option>
+              {% for slot in available_slots %}
+                <option value="{{ slot.form_value }}" data-doctor="{{ slot.doctor_id }}" {% if selected_at == slot.form_value %}selected{% endif %}>{{ slot.starts_at|date:'D, d M Y · g:i A' }} — Dr. {{ slot.doctor.user.get_full_name|default:slot.doctor.user.email }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <p id="no-doctor-slots" class="hidden text-body-md text-light-on-surface-variant">This doctor has no open slots yet. Choose another doctor or check back later.</p>
+        </section>
+
+        <section id="step-panel-4" class="hidden flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-dark-navy">Step 4: Reason for Consultation</h2>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-dark-navy">Reason for visit <span class="font-body text-light-on-surface-variant">(optional)</span></span>
+            <textarea id="booking-reason" name="reason" rows="4" maxlength="255" placeholder="Briefly describe what you would like to discuss with the doctor" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">{{ reason }}</textarea>
+          </label>
+        </section>
+
+        <section id="step-panel-5" class="hidden flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-dark-navy">Step 5: Review Appointment Request</h2>
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant/60 p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><p class="font-label text-label-sm text-light-on-surface-variant">Department</p><p id="review-department" class="font-title text-title-md text-dark-navy">—</p></div>
+            <div><p class="font-label text-label-sm text-light-on-surface-variant">Doctor</p><p id="review-doctor" class="font-title text-title-md text-dark-navy">—</p></div>
+            <div><p class="font-label text-label-sm text-light-on-surface-variant">Date &amp; Time</p><p id="review-date-time" class="font-title text-title-md text-brand-blue">—</p></div>
+            <div><p class="font-label text-label-sm text-light-on-surface-variant">Status after request</p><p class="font-label text-label-md text-light-warning">Pending doctor confirmation</p></div>
+            <div class="sm:col-span-2"><p class="font-label text-label-sm text-light-on-surface-variant">Reason</p><p id="review-reason" class="font-body text-body-md text-dark-navy">Not specified</p></div>
+          </div>
+        </section>
+
+        <div class="flex items-center justify-between pt-4 border-t border-light-outline-variant/40">
+          <button type="button" id="previous-step" onclick="previousStep()" class="hidden px-4 py-2.5 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-blue font-label text-label-md">Previous Step</button>
+          <div class="ml-auto">
+            <button type="button" id="next-step" onclick="nextStep()" class="px-6 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-lg shadow-sm">Continue</button>
+            <button type="submit" id="confirm-booking" class="hidden px-6 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-lg shadow-sm">Request Appointment</button>
+          </div>
+        </div>
+      </form>
+    {% else %}
+      <section class="bg-light-surface-container-lowest rounded-lg p-8 border border-light-outline-variant/60 shadow-sm text-center">
+        <span class="material-symbols-outlined text-5xl text-light-on-surface-variant" aria-hidden="true">event_busy</span>
+        <h2 class="mt-3 font-headline text-headline-md text-dark-navy">No verified doctors are available yet</h2>
+        <p class="mt-2 font-body text-body-md text-light-on-surface-variant">Appointment booking will be available after a doctor has been approved.</p>
+        <a href="{% url 'doctors:find' %}" class="inline-flex mt-4 px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md">Browse Doctors</a>
+      </section>
+    {% endif %}
+  </main>
+</div>
+{% if doctors %}
+<script>
+  const stepNames = ['Department', 'Doctor', 'Date & Time', 'Reason', 'Review'];
+  let currentStep = {{ initial_step }};
+  let selectedDepartment = '{{ selected_department|escapejs }}';
+  let selectedDoctor = '{{ selected_doctor|escapejs }}';
+
+  function renderProgress() {
+    document.getElementById('step-indicator').innerHTML = stepNames.map((name, index) => {
+      const number = index + 1;
+      const style = number === currentStep ? 'bg-brand-blue text-light-on-primary' : (number < currentStep ? 'bg-light-success text-light-on-success' : 'bg-light-surface-container-high text-light-on-surface-variant');
+      return `<div class="flex flex-col items-center gap-1"><span class="w-7 h-7 rounded-full flex items-center justify-center font-label text-label-md ${style}">${number}</span><span class="hidden sm:inline font-label text-label-sm text-light-on-surface-variant">${name}</span></div>`;
+    }).join('');
+  }
+
+  function showStep(step) {
+    currentStep = step;
+    for (let panel = 1; panel <= 5; panel++) {
+      const element = document.getElementById(`step-panel-${panel}`);
+      element.classList.toggle('hidden', panel !== step);
+      element.classList.toggle('flex', panel === step);
+    }
+    document.getElementById('previous-step').classList.toggle('hidden', step === 1);
+    document.getElementById('next-step').classList.toggle('hidden', step === 5);
+    document.getElementById('confirm-booking').classList.toggle('hidden', step !== 5);
+    if (step === 5) updateReview();
+    renderProgress();
+  }
+
+  function chooseDepartment(id, button) {
+    selectedDepartment = id;
+    selectedDoctor = '';
+    document.getElementById('selected-doctor').value = '';
+    filterAppointmentSlots();
+    document.querySelectorAll('.department-option').forEach(item => item.classList.remove('border-2', 'border-brand-blue', 'bg-light-blue'));
+    button.classList.add('border-2', 'border-brand-blue', 'bg-light-blue');
+    document.querySelectorAll('.doctor-option').forEach(item => {
+      const visible = item.dataset.department === id;
+      item.classList.toggle('hidden', !visible);
+      if (!visible) item.classList.remove('border-2', 'border-brand-blue', 'bg-light-blue');
+    });
+    document.getElementById('no-doctors-for-department').classList.toggle('hidden', document.querySelectorAll(`.doctor-option[data-department="${id}"]`).length > 0);
+  }
+
+  function chooseDoctor(id, button) {
+    selectedDoctor = id;
+    document.getElementById('selected-doctor').value = id;
+    document.querySelectorAll('.doctor-option').forEach(item => item.classList.remove('border-2', 'border-brand-blue', 'bg-light-blue'));
+    button.classList.add('border-2', 'border-brand-blue', 'bg-light-blue');
+    filterAppointmentSlots();
+  }
+
+  function filterAppointmentSlots() {
+    const select = document.getElementById('booking-date-time');
+    const options = Array.from(select.options).slice(1);
+    let available = 0;
+    options.forEach(option => {
+      option.hidden = option.dataset.doctor !== selectedDoctor;
+      if (!option.hidden) available += 1;
+      if (option.hidden && option.selected) select.value = '';
+    });
+    document.getElementById('no-doctor-slots').classList.toggle('hidden', available > 0 || !selectedDoctor);
+  }
+
+  function nextStep() {
+    if (currentStep === 1 && !selectedDepartment) return alert('Choose a department to continue.');
+    if (currentStep === 2 && !selectedDoctor) return alert('Choose a doctor to continue.');
+    if (currentStep === 3) {
+      const value = document.getElementById('booking-date-time').value;
+      if (!value) return alert('Choose an open appointment slot.');
+    }
+    showStep(Math.min(currentStep + 1, 5));
+  }
+
+  function previousStep() { showStep(Math.max(currentStep - 1, 1)); }
+
+  function updateReview() {
+    const doctorButton = document.querySelector(`.doctor-option[data-doctor="${selectedDoctor}"]`);
+    const departmentButton = document.querySelector(`.department-option[data-department="${selectedDepartment}"]`);
+    document.getElementById('review-doctor').textContent = doctorButton ? doctorButton.querySelector('.font-title').textContent : 'Choose a doctor';
+    document.getElementById('review-department').textContent = departmentButton ? departmentButton.querySelector('.font-title').textContent : 'Choose a department';
+    document.getElementById('review-date-time').textContent = document.getElementById('booking-date-time').value || 'Choose a date and time';
+    document.getElementById('review-reason').textContent = document.getElementById('booking-reason').value || 'Not specified';
+  }
+
+  document.querySelectorAll('.doctor-option').forEach(item => item.classList.toggle('hidden', item.dataset.department !== selectedDepartment));
+  if (selectedDoctor) {
+    const chosen = document.querySelector(`.doctor-option[data-doctor="${selectedDoctor}"]`);
+    if (chosen) chosen.classList.add('border-2', 'border-brand-blue', 'bg-light-blue');
+  }
+  filterAppointmentSlots();
+  showStep(currentStep);
+</script>
+{% endif %}
+{% endblock %}

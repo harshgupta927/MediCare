@@ -30,6 +30,7 @@ class Patient(models.Model):
     phone = models.CharField(max_length=24)
     date_of_birth = models.DateField()
     address = models.TextField()
+    profile_photo = models.ImageField(upload_to="patient_profiles/%Y/%m/", blank=True)
 
     def __str__(self):
         return f"Patient: {self.user}"
@@ -56,6 +57,8 @@ class Doctor(models.Model):
     department = models.ForeignKey(Department, on_delete=models.PROTECT, related_name="doctors")
     qualification = models.CharField(max_length=255)
     license_number = models.CharField(max_length=100, unique=True)
+    profile_photo = models.ImageField(upload_to="doctor_profiles/%Y/%m/", blank=True)
+    license_document = models.FileField(upload_to="doctor_verification/%Y/%m/", blank=True)
     verification_status = models.CharField(
         max_length=10,
         choices=VerificationStatus.choices,

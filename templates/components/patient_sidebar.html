@@ -13,41 +13,41 @@
 
         <!-- Navigation -->
         <nav aria-label="Patient Navigation" class="flex flex-col gap-1">
-          <a href="{% url 'appointments:patient_dashboard' %}" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-blue text-brand-blue font-label text-label-md">
+          <a href="{% url 'appointments:patient_dashboard' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if page_key == 'dashboard' %}bg-light-blue text-brand-blue{% else %}text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy{% endif %} font-label text-label-md">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
             <span data-design-text-token="label-md">Dashboard</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+          <a href="{% url 'doctors:find' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if page_key == 'find_doctors' %}bg-light-blue text-brand-blue{% else %}text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy{% endif %} font-label text-label-md transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">stethoscope</span>
             <span data-design-text-token="label-md">Find Doctors</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+          <a href="{% url 'appointments:book' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if page_key == 'book_appointment' %}bg-light-blue text-brand-blue{% else %}text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy{% endif %} font-label text-label-md transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
             <span data-design-text-token="label-md">Book Appointment</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}#appointments" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+          <a href="{% url 'appointments:list' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if page_key == 'my_appointments' %}bg-light-blue text-brand-blue{% else %}text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy{% endif %} font-label text-label-md transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>
             <span data-design-text-token="label-md">My Appointments</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+          <a href="{% url 'appointments:calendar' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if page_key == 'calendar' %}bg-light-blue text-brand-blue{% else %}text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy{% endif %} font-label text-label-md transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
             <span data-design-text-token="label-md">Calendar</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+          <a href="{% url 'records:index' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if page_key == 'medical_records' %}bg-light-blue text-brand-blue{% else %}text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy{% endif %} font-label text-label-md transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_shared</span>
             <span data-design-text-token="label-md">Medical Records</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}?tab=prescriptions" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+          <a href="{% url 'records:prescriptions' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if page_key == 'prescriptions' %}bg-light-blue text-brand-blue{% else %}text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy{% endif %} font-label text-label-md transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">prescriptions</span>
             <span data-design-text-token="label-md">Prescriptions</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}?role=patient" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+          <a href="{% url 'records:messages' %}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded {% if page_key == 'messages' %}bg-light-blue text-brand-blue{% else %}text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy{% endif %} font-label text-label-md transition-colors duration-state-change">
             <span class="flex items-center gap-3">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
               <span data-design-text-token="label-md">Messages</span>
             </span>
           </a>
-          <a href="{% url 'core:coming_soon' %}?role=patient&amp;tab=notifications" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy font-label text-label-md transition-colors duration-state-change">
+          <a href="{% url 'records:notifications' %}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded {% if page_key == 'notifications' %}bg-light-blue text-brand-blue{% else %}text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-dark-navy{% endif %} font-label text-label-md transition-colors duration-state-change">
             <span class="flex items-center gap-3">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
               <span data-design-text-token="label-md">Notifications</span>
@@ -58,8 +58,8 @@
 
       <!-- Bottom Profile & Logout -->
       <div class="flex flex-col gap-2 pt-4 border-t border-light-outline-variant/50">
-        <a href="{% url 'core:coming_soon' %}?tab=profile" class="flex items-center gap-3 px-2 py-2 rounded hover:bg-light-surface-container-low">
-          <div class="w-9 h-9 rounded-full bg-brand-blue text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">{{ patient_initials }}</div>
+        <a href="{% url 'records:index' %}?tab=profile" class="flex items-center gap-3 px-2 py-2 rounded hover:bg-light-surface-container-low">
+          {% if patient_profile and patient_profile.profile_photo %}<img src="{{ patient_profile.profile_photo.url }}" alt="Profile photo of {{ patient_name }}" class="w-9 h-9 rounded-full object-cover shrink-0">{% else %}<div class="w-9 h-9 rounded-full bg-brand-blue text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">{{ patient_initials }}</div>{% endif %}
           <div class="min-w-0">
             <p class="font-label text-label-md text-dark-navy truncate" data-design-text-token="label-md">{{ patient_name }}</p>
             <p class="font-mono text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">{{ user.email }}</p>

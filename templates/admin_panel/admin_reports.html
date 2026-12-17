@@ -1,0 +1,58 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Reports &amp; Analytics · MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="bg-white border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="font-headline text-title-lg text-dark-navy">Platform Reports &amp; Analytics</h1>
+    <div class="flex items-center gap-2">
+      <form method="get" class="flex items-center gap-2">
+        <label for="period" class="sr-only">Report period</label>
+        <select id="period" name="period" onchange="this.form.submit()" class="rounded border border-light-outline-variant bg-white px-3 py-2 text-sm text-dark-navy">
+          <option value="6m" {% if period == '6m' %}selected{% endif %}>Last 6 Months ({{ period_label }})</option>
+          <option value="year" {% if period == 'year' %}selected{% endif %}>Full Year {{ period_label }}</option>
+        </select>
+      </form>
+      <a href="{% url 'core:admin_reports_export' %}?period={{ period }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-brand-blue text-white font-label text-label-md"><span class="material-symbols-outlined">download</span>Export CSV</a>
+    </div>
+  </header>
+  <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+    <section class="grid grid-cols-2 xl:grid-cols-4 gap-3" aria-label="Report summary">
+      <article class="bg-white rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="text-sm text-light-on-surface-variant">Registered Patients</p><p class="text-2xl font-bold text-dark-navy">{{ total_patients }}</p><p class="text-xs text-light-on-surface-variant">All time</p></article>
+      <article class="bg-white rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="text-sm text-light-on-surface-variant">Appointments</p><p class="text-2xl font-bold text-brand-blue">{{ total_appointments }}</p><p class="text-xs text-light-on-surface-variant">In selected period</p></article>
+      <article class="bg-white rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="text-sm text-light-on-surface-variant">Completion Rate</p><p class="text-2xl font-bold text-light-success">{{ completion_rate }}%</p><p class="text-xs text-light-on-surface-variant">Completed of all period appointments</p></article>
+      <article class="bg-white rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="text-sm text-light-on-surface-variant">Patient Growth (YoY)</p><p class="text-2xl font-bold text-dark-navy">{% if patient_growth != None %}{% if patient_growth > 0 %}+{% endif %}{{ patient_growth }}%{% else %}—{% endif %}</p><p class="text-xs text-light-on-surface-variant">Compared with the same dates last year</p></article>
+    </section>
+    <section class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+      <article class="xl:col-span-2 bg-white rounded-md p-5 md:p-6 border border-light-outline-variant/60 shadow-sm">
+        <div class="flex flex-wrap justify-between gap-2 mb-4"><div><h2 class="text-lg font-semibold text-dark-navy">Monthly Registrations &amp; Appointments</h2><p class="text-sm text-light-on-surface-variant">New patient and doctor accounts, plus scheduled visits</p></div><span class="text-sm text-light-on-surface-variant">{{ period_label }}</span></div>
+        <div class="flex items-center justify-between text-xs text-light-on-surface-variant"><span>Monthly totals</span><span>Bars scaled to {{ chart_max }}</span></div>
+        <div class="flex flex-col gap-2">
+          {% for row in chart_data %}
+          <div class="grid grid-cols-[2.5rem_1fr] items-center gap-3 rounded px-1 py-1.5 {% if forloop.counter|divisibleby:2 %}bg-light-surface-container-low/60{% endif %}" aria-label="{{ row.label }}: {{ row.patients }} patients, {{ row.doctors }} doctors, {{ row.appointments }} appointments">
+            <span class="text-sm font-medium text-dark-navy">{{ row.label }}</span>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-2"><div class="h-2.5 flex-1 overflow-hidden rounded-full bg-light-surface-container-high"><div class="h-full rounded-full bg-brand-blue transition-all" style="width:{% widthratio row.patients chart_max 100 %}%"></div></div><span class="w-6 text-right text-xs font-semibold tabular-nums text-brand-blue">{{ row.patients }}</span></div>
+              <div class="flex items-center gap-2"><div class="h-2.5 flex-1 overflow-hidden rounded-full bg-light-surface-container-high"><div class="h-full rounded-full bg-light-success transition-all" style="width:{% widthratio row.doctors chart_max 100 %}%"></div></div><span class="w-6 text-right text-xs font-semibold tabular-nums text-light-success">{{ row.doctors }}</span></div>
+              <div class="flex items-center gap-2"><div class="h-2.5 flex-1 overflow-hidden rounded-full bg-light-surface-container-high"><div class="h-full rounded-full bg-light-warning transition-all" style="width:{% widthratio row.appointments chart_max 100 %}%"></div></div><span class="w-6 text-right text-xs font-semibold tabular-nums text-light-warning">{{ row.appointments }}</span></div>
+            </div>
+          </div>
+          {% empty %}<p class="py-10 text-center text-light-on-surface-variant">No data for this period.</p>{% endfor %}
+        </div>
+        <div class="flex flex-wrap gap-4 mt-5 text-xs text-light-on-surface-variant"><span><i class="inline-block w-2 h-2 rounded-full bg-brand-blue mr-1"></i>Patients</span><span><i class="inline-block w-2 h-2 rounded-full bg-light-success mr-1"></i>Doctors</span><span><i class="inline-block w-2 h-2 rounded-full bg-light-warning mr-1"></i>Appointments</span></div>
+      </article>
+      <article class="bg-white rounded-md p-5 md:p-6 border border-light-outline-variant/60 shadow-sm">
+        <h2 class="text-lg font-semibold text-dark-navy">Appointment Outcomes</h2><p class="text-sm text-light-on-surface-variant">{{ total_appointments }} total in selected period</p>
+        {% if total_appointments %}<div class="flex justify-center py-6"><div class="w-36 h-36 rounded-full flex items-center justify-center" style="background:conic-gradient(#16a34a 0 {% widthratio completed total_appointments 100 %}%, #2563eb {% widthratio completed total_appointments 100 %}% {% widthratio completed|add:upcoming total_appointments 100 %}%, #f59e0b {% widthratio completed|add:upcoming total_appointments 100 %}% {% widthratio completed|add:upcoming|add:cancelled total_appointments 100 %}%, #d1d5db {% widthratio completed|add:upcoming|add:cancelled total_appointments 100 %}% 100%)"><div class="w-24 h-24 rounded-full bg-white flex flex-col items-center justify-center"><strong class="text-2xl text-dark-navy">{{ completion_rate }}%</strong><span class="text-xs text-light-on-surface-variant">Completed</span></div></div></div>{% else %}<p class="py-8 text-center text-light-on-surface-variant">No appointments in this period.</p>{% endif %}
+        <dl class="flex flex-col gap-2 text-sm"><div class="flex justify-between"><dt><i class="inline-block w-2 h-2 rounded-full bg-light-success mr-1"></i>Completed</dt><dd>{{ completed }}</dd></div><div class="flex justify-between"><dt><i class="inline-block w-2 h-2 rounded-full bg-brand-blue mr-1"></i>Upcoming / pending</dt><dd>{{ upcoming }}</dd></div><div class="flex justify-between"><dt><i class="inline-block w-2 h-2 rounded-full bg-light-warning mr-1"></i>Cancelled</dt><dd>{{ cancelled }}</dd></div><div class="flex justify-between"><dt><i class="inline-block w-2 h-2 rounded-full bg-gray-300 mr-1"></i>No-show</dt><dd>{{ no_show }}</dd></div></dl>
+      </article>
+    </section>
+    <section class="bg-white rounded-md p-5 md:p-6 border border-light-outline-variant/60 shadow-sm">
+      <div class="mb-4"><h2 class="text-lg font-semibold text-dark-navy">Doctor Activity</h2><p class="text-sm text-light-on-surface-variant">Doctors ordered by completed visits in the selected period</p></div>
+      <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead><tr class="border-b border-light-outline-variant text-light-on-surface-variant"><th class="py-3 pr-4 font-medium">Doctor</th><th class="py-3 pr-4 font-medium">Specialization</th><th class="py-3 pr-4 font-medium">Appointments</th><th class="py-3 pr-4 font-medium">Completed visits</th><th class="py-3 font-medium">Completion rate</th></tr></thead><tbody>
+        {% for doctor in doctors %}<tr class="border-b border-light-outline-variant/60"><td class="py-3 pr-4 font-medium text-dark-navy">{{ doctor.user.get_full_name|default:doctor.user.email }}</td><td class="py-3 pr-4">{{ doctor.department.name|default:'Not specified' }}</td><td class="py-3 pr-4">{{ doctor.visits }}</td><td class="py-3 pr-4">{{ doctor.completed_visits }}</td><td class="py-3">{{ doctor.completion_rate }}%</td></tr>{% empty %}<tr><td colspan="5" class="py-8 text-center text-light-on-surface-variant">No doctor appointment activity in this period.</td></tr>{% endfor %}
+      </tbody></table></div>
+      <p class="mt-4 text-xs text-light-on-surface-variant">Metrics are calculated from recorded registrations and appointments. Patient ratings are not available in the current data.</p>
+    </section>
+  </main>
+</div>
+{% endblock %}

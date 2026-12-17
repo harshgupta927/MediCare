@@ -85,7 +85,7 @@
               <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email or Username</span>
               <div class="relative flex items-center">
                 <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
-                <input id="login-email" name="email" type="text" required autocomplete="username" placeholder="aarav.mehta@medicare.in" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change">
+                <input id="login-email" name="email" type="text" required autocomplete="username" placeholder="Email address or username" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-colors duration-state-change">
               </div>
             </label>
 
@@ -179,7 +179,7 @@
     var roleConfig = {
       patient: {
         subtitle: 'Continue as a Patient to book appointments and view medical records.',
-        placeholder: 'aarav.mehta@medicare.in',
+        placeholder: 'Email address or username',
         btnLabel: 'Sign In as Patient',
         portal: 'Patient Dashboard',
         notice: '',
@@ -187,7 +187,7 @@
       },
       doctor: {
         subtitle: 'Continue as a Doctor to manage your schedule, consultations, and prescriptions.',
-        placeholder: 'dr.ananya.sharma@medicare.in',
+        placeholder: 'Email address or username',
         btnLabel: 'Sign In as Doctor',
         portal: 'Doctor Workspace',
         notice: 'Doctor Portal: Accounts awaiting NMC verification show Pending Verification status until approved.',
@@ -195,7 +195,7 @@
       },
       admin: {
         subtitle: 'Continue as an Administrator to verify doctors and oversee hospital operations.',
-        placeholder: 'admin.ops@medicare.in',
+        placeholder: 'Admin email address or username',
         btnLabel: 'Sign In as Administrator',
         portal: 'Admin Dashboard',
         notice: 'Administrator Console: Restricted to authorized hospital operations and verification staff.',

@@ -1,0 +1,58 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Department Management · MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="sticky top-0 z-20 bg-white border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+    <h1 class="font-headline text-title-lg text-dark-navy">Department Management</h1>
+    <button type="button" onclick="document.getElementById('department-modal').showModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-brand-blue text-white font-label text-label-md"><span class="material-symbols-outlined">add</span>Add Department</button>
+  </header>
+  <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+    {% if messages %}<div class="flex flex-col gap-2" aria-live="polite">{% for message in messages %}<p class="rounded border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-300 bg-red-50 text-red-800{% else %}border-green-300 bg-green-50 text-green-800{% endif %}">{{ message }}</p>{% endfor %}</div>{% endif %}
+    <div class="bg-white rounded-md p-4 border border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-4">
+      <label class="sr-only" for="department-search">Search departments</label><input id="department-search" type="search" oninput="filterDepartments()" placeholder="Search departments..." class="w-full sm:w-96 px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/60 text-sm">
+      <span class="text-sm font-semibold text-light-on-surface-variant"><span id="department-count">{{ department_count }}</span> Department{{ department_count|pluralize }}</span>
+    </div>
+    <section id="department-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5" aria-label="Departments">
+      {% for department in departments %}
+      <article class="department-card bg-white rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4" data-search="{{ department.name|lower }} {{ department.description|lower }} {% if department.head_doctor %}{{ department.head_doctor.user.get_full_name|lower }}{% endif %}">
+        <div class="flex items-start justify-between gap-2"><div><h2 class="font-headline text-title-lg text-dark-navy">{{ department.name }}</h2><p class="mt-1 text-sm text-light-on-surface-variant">{{ department.description|default:'No department description provided.' }}</p></div><span class="material-symbols-outlined text-brand-blue" aria-hidden="true">medical_services</span></div>
+        <p class="text-sm text-light-on-surface-variant">Department lead: <span class="text-dark-navy">{% if department.head_doctor %}{{ department.head_doctor.user.get_full_name|default:department.head_doctor.user.email }}{% else %}Not assigned{% endif %}</span></p>
+        <div class="grid grid-cols-2 gap-3 p-3 rounded bg-light-surface-container-low">
+          <div><p class="text-xs text-light-on-surface-variant">Doctors</p><p class="font-semibold text-brand-blue tabular-nums">{{ department.doctor_count }}</p></div>
+          <div><p class="text-xs text-light-on-surface-variant">Appointments</p><p class="font-semibold text-dark-navy tabular-nums">{{ department.appointment_count }}</p></div>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="document.getElementById('edit-{{ department.pk }}').classList.toggle('hidden')" class="px-3 py-1.5 rounded border border-light-outline-variant text-dark-navy text-sm">Edit</button>
+          <form action="{% url 'core:admin_department_delete' department.pk %}" method="post" onsubmit="return confirm('Delete the {{ department.name|escapejs }} department?')">{% csrf_token %}<button type="submit" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-error text-sm">Delete</button></form>
+        </div>
+        <form id="edit-{{ department.pk }}" class="hidden border-t border-light-outline-variant pt-4 flex flex-col gap-3" action="{% url 'core:admin_department_update' department.pk %}" method="post">{% csrf_token %}
+          <label class="text-xs font-semibold text-light-on-surface-variant">Department name<input name="name" value="{{ department.name }}" required maxlength="100" class="mt-1 w-full rounded border border-light-outline-variant px-3 py-2 text-sm"></label>
+          <label class="text-xs font-semibold text-light-on-surface-variant">Description<textarea name="description" rows="2" class="mt-1 w-full rounded border border-light-outline-variant px-3 py-2 text-sm">{{ department.description }}</textarea></label>
+          <button type="submit" class="self-end px-3 py-1.5 rounded bg-brand-blue text-white text-sm">Save changes</button>
+        </form>
+      </article>
+      {% empty %}<div class="col-span-full rounded-md border border-dashed border-light-outline-variant bg-white p-10 text-center"><span class="material-symbols-outlined text-4xl text-light-on-surface-variant">domain_disabled</span><h2 class="mt-2 font-semibold text-dark-navy">No departments yet</h2><p class="mt-1 text-sm text-light-on-surface-variant">Create a department to organize doctor profiles.</p></div>{% endfor %}
+    </section>
+    <p id="no-departments-match" class="hidden rounded-md bg-white p-8 text-center text-sm text-light-on-surface-variant">No departments match your search.</p>
+  </main>
+</div>
+<dialog id="department-modal" class="w-[min(100%-2rem,32rem)] rounded-lg p-0 shadow-xl backdrop:bg-black/50">
+  <div class="p-6"><div class="flex items-center justify-between"><h2 class="font-headline text-title-lg text-dark-navy">Add Clinical Department</h2><button type="button" aria-label="Close" onclick="document.getElementById('department-modal').close()" class="text-2xl text-light-on-surface-variant">&times;</button></div>
+    <form class="mt-5 flex flex-col gap-4" action="{% url 'core:admin_department_create' %}" method="post">{% csrf_token %}
+      <label class="text-sm font-semibold text-dark-navy">Department name<input name="name" type="text" required maxlength="100" placeholder="e.g. Endocrinology" class="mt-1 w-full rounded border border-light-outline-variant px-3 py-2 text-sm"></label>
+      <label class="text-sm font-semibold text-dark-navy">Description<textarea name="description" rows="3" placeholder="Describe the department's services" class="mt-1 w-full rounded border border-light-outline-variant px-3 py-2 text-sm"></textarea></label>
+      <div class="flex justify-end gap-2"><button type="button" onclick="document.getElementById('department-modal').close()" class="px-4 py-2 rounded border border-light-outline-variant text-sm">Cancel</button><button type="submit" class="px-4 py-2 rounded bg-brand-blue text-white text-sm">Create Department</button></div>
+    </form>
+  </div>
+</dialog>
+<script>
+function filterDepartments() {
+  const query = document.getElementById('department-search').value.trim().toLowerCase();
+  const cards = [...document.querySelectorAll('.department-card')];
+  let visible = 0;
+  cards.forEach(card => { const show = card.dataset.search.includes(query); card.classList.toggle('hidden', !show); if (show) visible++; });
+  document.getElementById('department-count').textContent = visible;
+  document.getElementById('no-departments-match').classList.toggle('hidden', visible !== 0 || cards.length === 0);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Find Verified Doctors | MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+    <div>
+      <h1 class="font-headline text-title-lg text-dark-navy">Find Verified Doctors</h1>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Search doctors approved by MediCare.</p>
+    </div>
+    <a href="{% url 'appointments:book' %}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary shadow-sm font-label text-label-md">
+      <span class="material-symbols-outlined" aria-hidden="true">calendar_add_on</span>Quick Book
+    </a>
+  </header>
+
+  <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+    <form method="get" action="{% url 'doctors:find' %}" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <label class="md:col-span-8 relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input name="q" value="{{ query }}" type="search" placeholder="Search doctor name, department, or qualification" aria-label="Search doctors" class="w-full pl-10 pr-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-md focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+        </label>
+        <label class="md:col-span-3">
+          <span class="sr-only">Filter by department</span>
+          <select name="department" class="w-full px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-md focus:border-brand-blue">
+            <option value="">All Departments</option>
+            {% for department in departments %}
+              <option value="{{ department.id }}" {% if selected_department == department.id|stringformat:'s' %}selected{% endif %}>{{ department.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button type="submit" class="md:col-span-1 px-4 py-2.5 rounded bg-brand-blue text-light-on-primary font-label text-label-md">Search</button>
+      </div>
+      <p class="mt-3 text-body-md text-light-on-surface-variant" role="status">{{ doctor_count }} approved doctor{{ doctor_count|pluralize }} found</p>
+    </form>
+
+    <section aria-label="Doctor results" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+      {% for doctor in doctors %}
+        <article class="bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col justify-between gap-5">
+          <div class="flex items-start gap-4">
+            <div class="w-16 h-16 rounded-md bg-light-blue text-brand-blue flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-4xl" aria-hidden="true">medical_services</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-title text-title-lg text-dark-navy">Dr. {{ doctor.user.get_full_name|default:doctor.user.email }}</h2>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm shrink-0">Verified</span>
+              </div>
+              <p class="mt-1 font-label text-label-md text-brand-blue">{{ doctor.department.name }}</p>
+              <p class="mt-1 font-body text-body-md text-light-on-surface-variant">{{ doctor.qualification }}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-4 pt-4 border-t border-light-outline-variant/40">
+            <p class="font-body text-body-sm text-light-on-surface-variant">Credentials verified by MediCare</p>
+            <a href="{% url 'appointments:book' %}?doctor={{ doctor.pk }}" class="inline-flex items-center gap-1 px-4 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md">Book Appointment<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+          </div>
+        </article>
+      {% empty %}
+        <div class="md:col-span-2 bg-light-surface-container-lowest rounded-md p-10 border border-light-outline-variant/60 text-center">
+          <span class="material-symbols-outlined text-5xl text-light-on-surface-variant" aria-hidden="true">person_search</span>
+          <h2 class="mt-3 font-headline text-title-lg text-dark-navy">No verified doctors found</h2>
+          <p class="mt-2 font-body text-body-md text-light-on-surface-variant">Try a different name or department. Only approved doctors are listed here.</p>
+          {% if query or selected_department %}<a href="{% url 'doctors:find' %}" class="inline-flex mt-4 px-4 py-2 rounded border border-light-outline-variant text-dark-navy font-label text-label-md">Clear filters</a>{% endif %}
+        </div>
+      {% endfor %}
+    </section>
+  </main>
+</div>
+{% endblock %}

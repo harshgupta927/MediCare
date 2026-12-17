@@ -1,0 +1,79 @@
+{% extends 'base_dashboard.html' %}
+{% load tz %}
+{% block title %}Medical Records | MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+    <div><h1 class="font-headline text-title-lg text-dark-navy">Medical Records</h1><p class="font-body text-body-sm text-light-on-surface-variant">Private health documents linked to your account</p></div>
+    <div class="flex items-center gap-2.5">
+      <a href="{% url 'records:prescriptions' %}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-blue font-label text-label-md"><span class="material-symbols-outlined text-brand-blue" aria-hidden="true">prescriptions</span>Digital Prescriptions</a>
+      <a href="{% url 'appointments:book' %}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md shadow-sm"><span class="material-symbols-outlined" aria-hidden="true">calendar_add_on</span>Book Appointment</a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label text-label-md text-light-on-surface-variant"><a href="{% url 'appointments:patient_dashboard' %}" class="hover:text-brand-blue">Patient Dashboard</a><span>/</span><span class="text-dark-navy">{% if profile_tab %}My Profile{% else %}Medical Records{% endif %}</span></nav>
+
+    <div class="inline-flex flex-wrap gap-2 p-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 self-start">
+      <a href="{% url 'records:index' %}" class="px-4 py-2 rounded {% if not profile_tab %}bg-brand-blue text-light-on-primary{% else %}text-light-on-surface-variant hover:text-dark-navy{% endif %} font-label text-label-md">Medical Records &amp; Labs</a>
+      <a href="{% url 'records:index' %}?tab=profile" class="px-4 py-2 rounded {% if profile_tab %}bg-brand-blue text-light-on-primary{% else %}text-light-on-surface-variant hover:text-dark-navy{% endif %} font-label text-label-md">My Profile</a>
+    </div>
+
+    {% if profile_tab %}
+      <section class="bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-5">
+        <div><h2 class="font-headline text-title-lg text-dark-navy">Patient Profile</h2><p class="mt-1 font-body text-body-md text-light-on-surface-variant">Your registered account and contact details.</p></div>
+        {% if messages %}<div aria-live="polite" class="flex flex-col gap-2">{% for message in messages %}<p class="rounded border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-300 bg-red-50 text-red-800{% else %}border-green-300 bg-green-50 text-green-800{% endif %}">{{ message }}</p>{% endfor %}</div>{% endif %}
+        <div class="flex flex-wrap items-center gap-5 rounded bg-light-surface-container-low p-4">
+          {% if profile and profile.profile_photo %}<img src="{{ profile.profile_photo.url }}" alt="Profile photo of {{ patient_name }}" class="w-20 h-20 rounded-full object-cover border border-light-outline-variant">{% else %}<span class="w-20 h-20 rounded-full bg-brand-blue text-white flex items-center justify-center text-xl font-semibold">{{ patient_initials }}</span>{% endif %}
+          <form method="post" action="{% url 'records:index' %}?tab=profile" enctype="multipart/form-data" class="flex min-w-[16rem] flex-1 flex-col gap-2">{% csrf_token %}
+            <label for="patient-profile-photo" class="text-sm font-semibold text-dark-navy">Profile photo</label><input id="patient-profile-photo" name="profile_photo" type="file" accept="image/*" class="w-full rounded border border-light-outline-variant bg-white px-3 py-2 text-sm"><p class="text-xs text-light-on-surface-variant">JPG, PNG, or WebP up to 5 MB. The photo appears in your patient sidebar.</p>
+            {% if profile_photo_form.profile_photo.errors %}<ul class="text-sm text-red-700">{% for error in profile_photo_form.profile_photo.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+            <div class="flex flex-wrap items-center justify-between gap-3">{% if profile and profile.profile_photo %}<label class="flex items-center gap-2 text-sm text-light-on-surface-variant"><input type="checkbox" name="clear_photo" value="on" class="rounded border-light-outline-variant text-brand-blue">Remove current photo</label>{% endif %}<button type="submit" class="ml-auto rounded bg-brand-blue px-4 py-2 text-sm font-semibold text-white">Save Photo</button></div>
+          </form>
+        </div>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded bg-light-surface-container-low"><dt class="font-label text-label-sm text-light-on-surface-variant">Full Name</dt><dd class="mt-1 font-title text-title-md text-dark-navy">{{ user.get_full_name|default:user.email }}</dd></div>
+          <div class="p-4 rounded bg-light-surface-container-low"><dt class="font-label text-label-sm text-light-on-surface-variant">Email</dt><dd class="mt-1 font-body text-body-md text-dark-navy">{{ user.email }}</dd></div>
+          <div class="p-4 rounded bg-light-surface-container-low"><dt class="font-label text-label-sm text-light-on-surface-variant">Phone Number</dt><dd class="mt-1 font-body text-body-md text-dark-navy">{% if profile %}{{ profile.phone }}{% else %}Not provided{% endif %}</dd></div>
+          <div class="p-4 rounded bg-light-surface-container-low"><dt class="font-label text-label-sm text-light-on-surface-variant">Date of Birth</dt><dd class="mt-1 font-body text-body-md text-dark-navy">{% if profile %}{{ profile.date_of_birth|date:'j F Y' }}{% else %}Not provided{% endif %}</dd></div>
+          <div class="sm:col-span-2 p-4 rounded bg-light-surface-container-low"><dt class="font-label text-label-sm text-light-on-surface-variant">Address</dt><dd class="mt-1 font-body text-body-md text-dark-navy">{% if profile %}{{ profile.address }}{% else %}Not provided{% endif %}</dd></div>
+        </dl>
+        <p class="rounded border border-light-outline-variant/60 p-4 text-body-md text-light-on-surface-variant">ABHA Health ID has not been added to this account.</p>
+      </section>
+    {% else %}
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="font-label text-label-md text-light-on-surface-variant">Total Documents</p><p class="mt-1 font-headline text-headline-md text-dark-navy">{{ record_count }}</p></article>
+        <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="font-label text-label-md text-light-on-surface-variant">Lab Reports</p><p class="mt-1 font-headline text-headline-md text-brand-blue">{{ category_counts.LAB }}</p></article>
+        <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="font-label text-label-md text-light-on-surface-variant">Imaging &amp; Diagnostics</p><p class="mt-1 font-headline text-headline-md text-brand-blue">{{ category_counts.IMAGING }}</p></article>
+        <article class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="font-label text-label-md text-light-on-surface-variant">Visit Summaries</p><p class="mt-1 font-headline text-headline-md text-brand-blue">{{ category_counts.SUMMARY }}</p></article>
+      </section>
+
+      <section class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="font-headline text-title-lg text-dark-navy">Diagnostic Reports &amp; Lab History</h2><p class="font-body text-body-md text-light-on-surface-variant">{{ record_count }} record{{ record_count|pluralize }} in your account</p></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="filterMedicalRecords('all', this)" class="record-filter px-3 py-1.5 rounded bg-brand-blue text-light-on-primary font-label text-label-md">All</button>
+            <button type="button" onclick="filterMedicalRecords('LAB', this)" class="record-filter px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">Lab Reports</button>
+            <button type="button" onclick="filterMedicalRecords('IMAGING', this)" class="record-filter px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">ECG &amp; Imaging</button>
+            <button type="button" onclick="filterMedicalRecords('SUMMARY', this)" class="record-filter px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">Visit Summaries</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% for record in records %}
+            <article class="medical-record-card p-4 rounded bg-light-surface-container-low border border-light-outline-variant/50 flex items-center justify-between gap-3" data-category="{{ record.category }}">
+              <div class="flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-headline-md text-brand-blue shrink-0" aria-hidden="true">{% if record.category == 'LAB' %}lab_profile{% elif record.category == 'IMAGING' %}ecg_heart{% elif record.category == 'SUMMARY' %}clinical_notes{% else %}description{% endif %}</span><div class="min-w-0"><p class="font-title text-title-md text-dark-navy truncate">{{ record.title }}</p><p class="font-body text-body-md text-light-on-surface-variant">{{ record.recorded_at|localtime|date:'d M Y' }}{% if record.doctor %} · Dr. {{ record.doctor.get_full_name|default:record.doctor.email }}{% endif %}</p><p class="font-label text-label-sm text-brand-blue">{{ record.get_category_display }}</p></div></div>
+              {% if record.document %}<a href="{% url 'records:document' record.pk %}" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-brand-blue hover:bg-light-blue font-label text-label-md shrink-0">Download</a>{% elif record.description %}<details class="shrink-0"><summary class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-brand-blue hover:bg-light-blue font-label text-label-md cursor-pointer">View</summary><p class="absolute z-10 mt-2 max-w-sm rounded border border-light-outline-variant bg-white p-4 shadow-lg font-body text-body-md">{{ record.description }}</p></details>{% endif %}
+            </article>
+          {% empty %}<p class="md:col-span-2 rounded bg-light-surface-container-low p-8 text-center text-light-on-surface-variant">No medical records have been added to your account yet.</p>{% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </main>
+</div>
+<script>
+  function filterMedicalRecords(category, button) {
+    document.querySelectorAll('.record-filter').forEach(tab => tab.className = 'record-filter px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md');
+    button.className = 'record-filter px-3 py-1.5 rounded bg-brand-blue text-light-on-primary font-label text-label-md';
+    document.querySelectorAll('.medical-record-card').forEach(card => card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category));
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Consultation &amp; E-Prescription · MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="font-headline text-title-lg text-dark-navy">Consultation &amp; E-Prescription</h1>
+    {% if appointment %}<span class="font-mono text-label-md text-brand-blue">Appointment #{{ appointment.pk }} · {{ appointment.get_status_display }}</span>{% endif %}
+  </header>
+  <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-5">
+    <form method="get" class="flex flex-wrap items-end gap-3 bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60">
+      <label class="flex flex-col gap-1 flex-1 min-w-64"><span class="font-label text-label-sm text-light-on-surface-variant">Select a confirmed appointment</span>
+        <select name="appointment" required class="px-3 py-2 rounded border border-light-outline-variant">
+          {% for item in appointments %}<option value="{{ item.pk }}" {% if appointment.pk == item.pk %}selected{% endif %}>{{ item.patient.get_full_name|default:item.patient.email }} · {{ item.scheduled_at|date:'d M Y, g:i A' }} · {{ item.get_status_display }}</option>{% endfor %}
+        </select>
+      </label>
+      <button class="px-4 py-2 rounded border border-light-outline-variant font-label text-label-md">Open Appointment</button>
+      {% if not appointments %}<p class="text-light-on-surface-variant">You have no confirmed appointments ready for consultation.</p>{% endif %}
+    </form>
+
+    {% if appointment %}
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <aside class="lg:col-span-4 bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center gap-3.5 pb-4 border-b border-light-outline-variant/40">
+            <div class="w-12 h-12 rounded-full bg-brand-blue text-white flex items-center justify-center font-headline text-title-md">{{ appointment.patient.first_name|first|upper }}{{ appointment.patient.last_name|first|upper }}</div>
+            <div><h2 class="font-title text-title-lg text-dark-navy">{{ appointment.patient.get_full_name|default:appointment.patient.email }}</h2><p class="font-mono text-label-sm text-light-on-surface-variant">{{ appointment.patient.email }}</p></div>
+          </div>
+          <div><p class="font-label text-label-md text-dark-navy">Appointment</p><p class="font-body text-body-md text-light-on-surface-variant">{{ appointment.scheduled_at|date:'l, d F Y · g:i A' }}</p><p class="font-body text-body-md text-light-on-surface-variant">{{ appointment.reason|default:'No visit reason provided' }}</p></div>
+          <div><p class="font-label text-label-md text-dark-navy">Patient profile</p>
+            {% if patient_profile %}<p class="font-body text-body-md text-light-on-surface-variant">Age: {% if patient_age != None %}{{ patient_age }}{% else %}Not provided{% endif %}</p><p class="font-body text-body-md text-light-on-surface-variant">Phone: {{ patient_profile.phone|default:'Not provided' }}</p>
+            {% else %}<p class="font-body text-body-md text-light-on-surface-variant">No additional profile details are available.</p>{% endif %}
+            <p class="mt-1 font-body text-body-sm text-light-on-surface-variant">Allergy details are not recorded in this profile.</p>
+          </div>
+          <div class="pt-3 border-t border-light-outline-variant/40"><p class="font-label text-label-md text-dark-navy">Uploaded Reports</p>
+            {% for record in patient_records %}<div class="mt-2 p-2.5 rounded bg-light-surface-container-low"><p class="font-body text-body-md text-dark-navy">{{ record.title }}</p><p class="font-label text-label-sm text-light-on-surface-variant">{{ record.get_category_display }} · {{ record.recorded_at|date:'d M Y' }}</p></div>
+            {% empty %}<p class="mt-2 font-body text-body-md text-light-on-surface-variant">No reports have been uploaded.</p>{% endfor %}
+          </div>
+          <a href="{% url 'doctors:appointments' %}" class="font-label text-label-md text-brand-blue">Back to appointment requests</a>
+        </aside>
+
+        <section class="lg:col-span-8 bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-5">
+          <h2 class="font-headline text-title-lg text-dark-navy">Clinical Assessment &amp; Prescription</h2>
+          <form method="post" class="flex flex-col gap-4">{% csrf_token %}
+            <input type="hidden" name="appointment_id" value="{{ appointment.pk }}">
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-md text-dark-navy">Primary Diagnosis</span><input name="diagnosis" type="text" maxlength="200" required value="{{ diagnosis }}" class="px-3.5 py-2.5 rounded border border-light-outline-variant font-body text-body-md"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-md text-dark-navy">Consultation Notes</span><textarea name="notes" rows="4" class="px-3.5 py-2.5 rounded border border-light-outline-variant font-body text-body-md">{{ notes }}</textarea></label>
+            <div class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant/40">
+              <div class="flex items-center justify-between gap-3"><h3 class="font-title text-title-md text-dark-navy">Prescribed Medicines</h3><button type="button" onclick="addMedicineRow()" class="px-3 py-1.5 rounded bg-light-blue text-brand-blue font-label text-label-md">Add Medicine</button></div>
+              <div id="medicine-rows" class="flex flex-col gap-2">
+                {% for medicine in medicine_rows %}<div class="medicine-row grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <input name="medicine_name" type="text" required value="{{ medicine.name }}" placeholder="Medicine name" class="sm:col-span-4 px-2.5 py-2 rounded border border-light-outline-variant">
+                  <input name="dosage" type="text" required value="{{ medicine.dosage }}" placeholder="Dosage" class="sm:col-span-2 px-2.5 py-2 rounded border border-light-outline-variant">
+                  <input name="frequency" type="text" required value="{{ medicine.frequency }}" placeholder="Frequency" class="sm:col-span-3 px-2.5 py-2 rounded border border-light-outline-variant">
+                  <input name="duration" type="text" required value="{{ medicine.duration }}" placeholder="Duration" class="sm:col-span-2 px-2.5 py-2 rounded border border-light-outline-variant">
+                  <button type="button" onclick="this.closest('.medicine-row').remove()" aria-label="Remove medicine" class="sm:col-span-1 rounded border border-light-outline-variant text-light-error">×</button>
+                </div>{% endfor %}
+              </div>
+            </div>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-md text-dark-navy">Follow-up &amp; Advice</span><textarea name="follow_up_advice" rows="3" class="px-3.5 py-2.5 rounded border border-light-outline-variant font-body text-body-md">{{ follow_up_advice }}</textarea></label>
+            <button type="submit" class="self-start px-5 py-2.5 rounded bg-brand-blue text-light-on-primary font-label text-label-lg">Save Consultation &amp; Generate Prescription</button>
+          </form>
+        </section>
+      </div>
+    {% endif %}
+  </main>
+</div>
+<script>
+function addMedicineRow() {
+  const row = document.createElement('div');
+  row.className = 'medicine-row grid grid-cols-1 sm:grid-cols-12 gap-2';
+  row.innerHTML = '<input name="medicine_name" type="text" required placeholder="Medicine name" class="sm:col-span-4 px-2.5 py-2 rounded border border-light-outline-variant">' +
+    '<input name="dosage" type="text" required placeholder="Dosage" class="sm:col-span-2 px-2.5 py-2 rounded border border-light-outline-variant">' +
+    '<input name="frequency" type="text" required placeholder="Frequency" class="sm:col-span-3 px-2.5 py-2 rounded border border-light-outline-variant">' +
+    '<input name="duration" type="text" required placeholder="Duration" class="sm:col-span-2 px-2.5 py-2 rounded border border-light-outline-variant">' +
+    '<button type="button" onclick="this.closest(\'.medicine-row\').remove()" aria-label="Remove medicine" class="sm:col-span-1 rounded border border-light-outline-variant text-light-error">×</button>';
+  document.getElementById('medicine-rows').appendChild(row);
+}
+</script>
+{% endblock %}

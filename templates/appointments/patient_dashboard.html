@@ -26,7 +26,7 @@
             <input type="search" placeholder="Search records, doctors..." aria-label="Search records or doctors" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
           </div>
 
-          <a href="{% url 'core:coming_soon' %}" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change shadow-sm">
+          <a href="{% url 'appointments:book' %}" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change shadow-sm">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_add_on</span>
             <span class="font-label text-label-md" data-design-text-token="label-md">Quick Book</span>
           </a>
@@ -51,11 +51,11 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a href="{% url 'core:coming_soon' %}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md">
+            <a href="{% url 'appointments:book' %}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
               <span data-design-text-token="label-md">Book Appointment</span>
             </a>
-            <a href="{% url 'core:coming_soon' %}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest/15 text-light-on-primary hover:bg-light-surface-container-lowest/25 transition-colors duration-state-change font-label text-label-md">
+            <a href="{% url 'doctors:find' %}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest/15 text-light-on-primary hover:bg-light-surface-container-lowest/25 transition-colors duration-state-change font-label text-label-md">
               <span data-design-text-token="label-md">Find a Doctor</span>
             </a>
           </div>
@@ -135,7 +135,7 @@
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-3">
-              <a href="{% url 'core:coming_soon' %}" class="px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md">View Details</a>
+              <a href="{% url 'appointments:list' %}" class="px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md">View Details</a>
               <a href="{% url 'core:coming_soon' %}" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface font-label text-label-md">Reschedule</a>
             </div>
           </article>
@@ -143,21 +143,21 @@
           <article class="lg:col-span-8 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col justify-center gap-3">
             <h2 class="font-headline text-title-lg text-dark-navy">No upcoming appointments</h2>
             <p class="font-body text-body-md text-light-on-surface-variant">Your next appointment will appear here after it has been scheduled.</p>
-            <a href="{% url 'core:coming_soon' %}" class="self-start inline-flex px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md">Find a Doctor</a>
+            <a href="{% url 'doctors:find' %}" class="self-start inline-flex px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md">Find a Doctor</a>
           </article>
           {% endif %}
           <!-- Quick Access Actions -->
           <aside class="lg:col-span-4 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
             <h2 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Quick Access</h2>
             <div class="grid grid-cols-1 gap-2.5">
-              <a href="{% url 'core:coming_soon' %}" class="flex items-center justify-between p-3 rounded bg-light-surface-container-low hover:bg-light-blue border border-light-outline-variant/40 transition-colors duration-state-change">
+              <a href="{% url 'doctors:find' %}" class="flex items-center justify-between p-3 rounded bg-light-surface-container-low hover:bg-light-blue border border-light-outline-variant/40 transition-colors duration-state-change">
                 <span class="flex items-center gap-3">
                   <span class="material-symbols-outlined text-title-lg text-brand-blue" aria-hidden="true">person_search</span>
                   <span class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Find a Doctor</span>
                 </span>
                 <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
               </a>
-              <a href="{% url 'core:coming_soon' %}" class="flex items-center justify-between p-3 rounded bg-light-surface-container-low hover:bg-light-blue border border-light-outline-variant/40 transition-colors duration-state-change">
+              <a href="{% url 'appointments:book' %}" class="flex items-center justify-between p-3 rounded bg-light-surface-container-low hover:bg-light-blue border border-light-outline-variant/40 transition-colors duration-state-change">
                 <span class="flex items-center gap-3">
                   <span class="material-symbols-outlined text-title-lg text-brand-blue" aria-hidden="true">calendar_add_on</span>
                   <span class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Book Appointment</span>

@@ -1,180 +1,60 @@
 {% extends 'base_dashboard.html' %}
-{% block title %}MediCare — Admin Dashboard &amp; Analytics · MediCare{% endblock %}
-{% block body_class %}bg-light-surface-container-low text-light-on-surface font-body antialiased{% endblock %}
+{% block title %}Hospital Administration · MediCare{% endblock %}
 {% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+    <h1 class="font-headline text-title-lg text-dark-navy">Hospital Administration &amp; Analytics</h1>
+    <a href="{% url 'core:admin_export_csv' %}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-outline-variant text-dark-navy hover:bg-light-blue font-label text-label-md"><span class="material-symbols-outlined">download</span>Export CSV Report</a>
+  </header>
 
+  <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+    <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3" aria-label="Current totals">
+      <article class="bg-white rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="font-label text-label-sm text-light-on-surface-variant">Total Patients</p><p class="font-headline text-headline-md text-dark-navy tabular-nums">{{ total_patients }}</p></article>
+      <article class="bg-white rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="font-label text-label-sm text-light-on-surface-variant">Total Doctors</p><p class="font-headline text-headline-md text-dark-navy tabular-nums">{{ total_doctors }}</p></article>
+      <article class="bg-white rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="font-label text-label-sm text-light-on-surface-variant">Approved</p><p class="font-headline text-headline-md text-light-success tabular-nums">{{ approved_doctors }}</p></article>
+      <a href="#verification" class="bg-white rounded-md p-4 border border-light-outline-variant/60 hover:border-brand-warning shadow-sm"><p class="font-label text-label-sm text-light-on-surface-variant">Pending Verify</p><p class="font-headline text-headline-md text-light-warning tabular-nums">{{ pending_doctors }}</p></a>
+      <article class="bg-white rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="font-label text-label-sm text-light-on-surface-variant">Appointments</p><p class="font-headline text-headline-md text-brand-blue tabular-nums">{{ total_appointments }}</p></article>
+      <article class="bg-white rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="font-label text-label-sm text-light-on-surface-variant">Completed</p><p class="font-headline text-headline-md text-light-success tabular-nums">{{ completed_appointments }}</p></article>
+      <article class="bg-white rounded-md p-4 border border-light-outline-variant/60 shadow-sm"><p class="font-label text-label-sm text-light-on-surface-variant">Cancelled</p><p class="font-headline text-headline-md text-light-error tabular-nums">{{ cancelled_appointments }}</p></article>
+    </section>
 
-    <!-- Persistent Admin Sidebar -->
-    
+    <section id="analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <article class="lg:col-span-7 bg-white rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-headline text-title-lg text-dark-navy">Monthly Appointments &amp; Patient Growth ({{ chart_year }})</h2><div class="flex items-center gap-4 font-label text-label-sm"><span class="text-brand-blue">● Appointments</span><span class="text-light-success">● New Patients</span></div></div>
+        <div class="overflow-x-auto"><svg viewBox="0 0 600 205" class="w-full min-w-[500px] h-auto" role="img" aria-label="Monthly appointment and new patient counts for {{ chart_year }}">
+          <line x1="42" y1="20" x2="585" y2="20" stroke="#E1E2ED" stroke-dasharray="3 3"></line><text x="34" y="24" text-anchor="end" font-size="10" fill="#434655">{{ chart_max }}</text>
+          <line x1="42" y1="92" x2="585" y2="92" stroke="#E1E2ED" stroke-dasharray="3 3"></line><text x="34" y="96" text-anchor="end" font-size="10" fill="#434655">{{ chart_mid }}</text>
+          <line x1="42" y1="165" x2="585" y2="165" stroke="#C3C6D7"></line><text x="34" y="169" text-anchor="end" font-size="10" fill="#434655">0</text>
+          <polyline fill="none" stroke="#2563EB" stroke-width="2.5" points="{{ appointment_points }}"></polyline>
+          <polyline fill="none" stroke="#16A34A" stroke-width="2.5" points="{{ patient_points }}"></polyline>
+          {% for row in monthly_data %}<circle cx="{{ row.x }}" cy="{{ row.appointments_y }}" r="3" fill="#2563EB"></circle><circle cx="{{ row.x }}" cy="{{ row.patients_y }}" r="3" fill="#16A34A"></circle><text x="{{ row.x }}" y="190" text-anchor="middle" font-size="10" fill="#434655">{{ row.label }}</text>{% endfor %}
+        </svg></div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Counts are based on appointments by scheduled date and patient account creation date.</p>
+      </article>
 
-    <!-- Main Workspace -->
-    <div class="flex-1 flex flex-col min-w-0">
-      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
-        <h1 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Hospital Administration &amp; Analytics</h1>
-        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-outline-variant text-dark-navy hover:bg-light-blue font-label text-label-md">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
-          Export CSV Report
-        </button>
-      </header>
+      <article id="departments" class="lg:col-span-5 bg-white rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+        <h2 class="font-headline text-title-lg text-dark-navy">Appointments by Department</h2>
+        <div class="flex flex-col gap-4">
+          {% for department in departments %}<div><div class="flex justify-between gap-3 mb-1"><span class="font-label text-label-md text-dark-navy">{{ department.name }}</span><span class="font-mono text-label-sm text-light-on-surface-variant">{{ department.appointment_count }}</span></div><div class="h-3 rounded-full bg-light-surface-container"><div class="h-3 rounded-full bg-brand-blue" style="width: {{ department.bar_percent }}%"></div></div></div>
+          {% empty %}<p class="text-light-on-surface-variant">No department appointment data is available.</p>{% endfor %}
+        </div>
+      </article>
+    </section>
 
-      <main id="top" class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
-
-        <!-- 7 Clickable Admin KPI Metrics -->
-        <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-          <a href="{% url 'core:coming_soon' %}?tab=patients" class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 hover:border-brand-blue shadow-sm block">
-            <p class="font-label text-label-sm text-light-on-surface-variant">Total Patients</p>
-            <p class="font-headline text-headline-md text-dark-navy tabular-nums">14,820</p>
-          </a>
-          <a href="{% url 'core:coming_soon' %}?tab=doctors" class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 hover:border-brand-blue shadow-sm block">
-            <p class="font-label text-label-sm text-light-on-surface-variant">Total Doctors</p>
-            <p class="font-headline text-headline-md text-dark-navy tabular-nums">2,418</p>
-          </a>
-          <a href="{% url 'core:coming_soon' %}?tab=doctors" class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 hover:border-brand-blue shadow-sm block">
-            <p class="font-label text-label-sm text-light-on-surface-variant">Approved</p>
-            <p class="font-headline text-headline-md text-light-success tabular-nums">2,384</p>
-          </a>
-          <a href="{% url 'core:coming_soon' %}" class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 hover:border-brand-blue shadow-sm block">
-            <p class="font-label text-label-sm text-light-on-surface-variant">Pending Verify</p>
-            <p class="font-headline text-headline-md text-light-warning tabular-nums">34</p>
-          </a>
-          <a href="{% url 'core:coming_soon' %}?tab=appointments" class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 hover:border-brand-blue shadow-sm block">
-            <p class="font-label text-label-sm text-light-on-surface-variant">Appointments</p>
-            <p class="font-headline text-headline-md text-brand-blue tabular-nums">48,910</p>
-          </a>
-          <a href="{% url 'core:coming_soon' %}?tab=appointments" class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 hover:border-brand-blue shadow-sm block">
-            <p class="font-label text-label-sm text-light-on-surface-variant">Completed</p>
-            <p class="font-headline text-headline-md text-light-success tabular-nums">41,200</p>
-          </a>
-          <a href="{% url 'core:coming_soon' %}?tab=appointments" class="bg-light-surface-container-lowest rounded-md p-4 border border-light-outline-variant/60 hover:border-brand-blue shadow-sm block">
-            <p class="font-label text-label-sm text-light-on-surface-variant">Cancelled</p>
-            <p class="font-headline text-headline-md text-light-error tabular-nums">1,840</p>
-          </a>
-        </section>
-
-        <!-- Analytics Charts Grid (Line + Bar + Pie) -->
-        <section id="analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Monthly Appointments & Patient Growth Line Chart -->
-          <article class="lg:col-span-7 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="font-headline text-title-lg text-dark-navy">Monthly Appointments &amp; Patient Growth</h2>
-              <div class="flex items-center gap-4 font-label text-label-sm">
-                <span class="flex items-center gap-1.5 text-brand-blue"><span class="w-3 h-0.5 bg-brand-blue inline-block"></span>Appointments</span>
-                <span class="flex items-center gap-1.5 text-light-success"><span class="w-3 h-0.5 bg-light-success inline-block"></span>New Patients</span>
-              </div>
-            </div>
-            <svg viewBox="0 0 600 200" class="w-full h-auto" role="img" aria-label="Monthly appointments and patient registrations line chart">
-              <line x1="42" y1="20" x2="585" y2="20" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
-              <text x="34" y="24" text-anchor="end" font-size="10" fill="#434655">5k</text>
-              <line x1="42" y1="90" x2="585" y2="90" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
-              <text x="34" y="94" text-anchor="end" font-size="10" fill="#434655">2.5k</text>
-              <line x1="42" y1="165" x2="585" y2="165" stroke="#C3C6D7"></line>
-              <text x="34" y="169" text-anchor="end" font-size="10" fill="#434655">0</text>
-
-              <polyline fill="none" stroke="#2563EB" stroke-width="2.5" points="60,115 150,98 240,84 330,72 420,56 510,42 575,32"></polyline>
-              <polyline fill="none" stroke="#16A34A" stroke-width="2.5" points="60,140 150,132 240,122 330,114 420,104 510,95 575,86"></polyline>
-
-              <text x="60" y="185" text-anchor="middle" font-size="10" fill="#434655">Jun</text>
-              <text x="150" y="185" text-anchor="middle" font-size="10" fill="#434655">Jul</text>
-              <text x="240" y="185" text-anchor="middle" font-size="10" fill="#434655">Aug</text>
-              <text x="330" y="185" text-anchor="middle" font-size="10" fill="#434655">Sep</text>
-              <text x="420" y="185" text-anchor="middle" font-size="10" fill="#434655">Oct</text>
-              <text x="510" y="185" text-anchor="middle" font-size="10" fill="#434655">Nov</text>
-              <text x="575" y="185" text-anchor="middle" font-size="10" fill="#434655">Dec</text>
-            </svg>
-          </article>
-
-          <!-- Department-wise Appointments Bar Chart -->
-          <article id="departments" class="lg:col-span-5 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
-            <h2 class="font-headline text-title-lg text-dark-navy">Appointments by Department</h2>
-            <svg viewBox="0 0 420 200" class="w-full h-auto" role="img" aria-label="Department-wise appointments bar chart">
-              <line x1="100" y1="15" x2="400" y2="15" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
-              <line x1="100" y1="175" x2="400" y2="175" stroke="#C3C6D7"></line>
-
-              <text x="92" y="34" text-anchor="end" font-size="11" fill="#191B23">Cardiology</text>
-              <rect x="100" y="22" width="245" height="16" rx="3" fill="#2563EB"></rect>
-              <text x="352" y="34" font-size="10" fill="#163B65" font-weight="600">9,840</text>
-
-              <text x="92" y="64" text-anchor="end" font-size="11" fill="#191B23">Gen. Med</text>
-              <rect x="100" y="52" width="270" height="16" rx="3" fill="#163B65"></rect>
-              <text x="376" y="64" font-size="10" fill="#163B65" font-weight="600">11,200</text>
-
-              <text x="92" y="94" text-anchor="end" font-size="11" fill="#191B23">Pediatrics</text>
-              <rect x="100" y="82" width="210" height="16" rx="3" fill="#2563EB"></rect>
-              <text x="316" y="94" font-size="10" fill="#163B65" font-weight="600">8,410</text>
-
-              <text x="92" y="124" text-anchor="end" font-size="11" fill="#191B23">Orthopedics</text>
-              <rect x="100" y="112" width="175" height="16" rx="3" fill="#3F608C"></rect>
-              <text x="281" y="124" font-size="10" fill="#163B65" font-weight="600">7,120</text>
-
-              <text x="92" y="154" text-anchor="end" font-size="11" fill="#191B23">Neurology</text>
-              <rect x="100" y="142" width="140" height="16" rx="3" fill="#3F608C"></rect>
-              <text x="246" y="154" font-size="10" fill="#163B65" font-weight="600">5,680</text>
-            </svg>
-          </article>
-        </section>
-
-        <!-- Pending Doctor Verification Requests Table -->
-        <section id="verification" class="bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 class="font-headline text-title-lg text-dark-navy">Pending Doctor Verification Requests</h2>
-              <p class="font-body text-body-md text-light-on-surface-variant">Review NMC credentials and certificates before enabling patient booking</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-md">34 Pending Review</span>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-light-outline-variant/60 text-light-on-surface-variant font-label text-label-md">
-                  <th class="py-3 pr-4">Doctor Name</th>
-                  <th class="py-3 pr-4">Specialization</th>
-                  <th class="py-3 pr-4">NMC Reg. No.</th>
-                  <th class="py-3 pr-4">Experience</th>
-                  <th class="py-3 pr-4">Status</th>
-                  <th class="py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-light-outline-variant/40 font-body text-body-md">
-                <tr id="ver-row-1">
-                  <td class="py-3.5 pr-4 font-title text-title-md text-dark-navy">Dr. Siddharth Menon</td>
-                  <td class="py-3.5 pr-4">Dermatology • MD</td>
-                  <td class="py-3.5 pr-4 font-mono text-label-md">KMC-91042-IND</td>
-                  <td class="py-3.5 pr-4 tabular-nums">9 yrs</td>
-                  <td class="py-3.5 pr-4"><span id="ver-status-1" class="px-2.5 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Pending</span></td>
-                  <td class="py-3.5 text-right space-x-2">
-                    <button type="button" onclick="updateVerification(1, &#39;Approved&#39;, &#39;bg-light-success-container text-light-on-success-container&#39;)" class="px-3 py-1 rounded bg-light-success text-light-on-success font-label text-label-sm">Approve</button>
-                    <button type="button" onclick="updateVerification(1, &#39;Rejected&#39;, &#39;bg-light-error-container text-light-on-error-container&#39;)" class="px-3 py-1 rounded border border-light-outline-variant text-light-error font-label text-label-sm">Reject</button>
-                  </td>
-                </tr>
-                <tr id="ver-row-2">
-                  <td class="py-3.5 pr-4 font-title text-title-md text-dark-navy">Dr. Neha Kapoor</td>
-                  <td class="py-3.5 pr-4">Gynecology • MS</td>
-                  <td class="py-3.5 pr-4 font-mono text-label-md">DMC-84320-IND</td>
-                  <td class="py-3.5 pr-4 tabular-nums">11 yrs</td>
-                  <td class="py-3.5 pr-4"><span id="ver-status-2" class="px-2.5 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Pending</span></td>
-                  <td class="py-3.5 text-right space-x-2">
-                    <button type="button" onclick="updateVerification(2, &#39;Approved&#39;, &#39;bg-light-success-container text-light-on-success-container&#39;)" class="px-3 py-1 rounded bg-light-success text-light-on-success font-label text-label-sm">Approve</button>
-                    <button type="button" onclick="updateVerification(2, &#39;Rejected&#39;, &#39;bg-light-error-container text-light-on-error-container&#39;)" class="px-3 py-1 rounded border border-light-outline-variant text-light-error font-label text-label-sm">Reject</button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-      </main>
-    </div>
-  </div>
-
-  <script>
-    function updateVerification(id, label, cls) {
-      var badge = document.getElementById('ver-status-' + id);
-      badge.textContent = label;
-      badge.className = 'px-2.5 py-0.5 rounded-full font-label text-label-sm ' + cls;
-    }
-  </script>
-
-
-
+    <section id="verification" class="bg-white rounded-md p-5 md:p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><h2 class="font-headline text-title-lg text-dark-navy">Pending Doctor Verification Requests</h2><p class="font-body text-body-md text-light-on-surface-variant">Review the registration details before enabling patient booking.</p></div><span class="px-3 py-1 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-md">{{ pending_doctors }} Pending Review</span></div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+        <thead><tr class="border-b border-light-outline-variant/60 text-light-on-surface-variant font-label text-label-md"><th class="py-3 pr-4">Doctor</th><th class="py-3 pr-4">Email</th><th class="py-3 pr-4">Specialization</th><th class="py-3 pr-4">Qualification</th><th class="py-3 pr-4">NMC Reg. No.</th><th class="py-3 pr-4">Status</th><th class="py-3 text-right">Actions</th></tr></thead>
+        <tbody class="divide-y divide-light-outline-variant/40 font-body text-body-md">
+          {% for doctor in pending_doctor_list %}<tr>
+            <td class="py-3.5 pr-4 font-title text-title-md text-dark-navy">{{ doctor.user.get_full_name|default:doctor.user.email }}</td>
+            <td class="py-3.5 pr-4">{{ doctor.user.email }}</td><td class="py-3.5 pr-4">{{ doctor.department.name }}</td><td class="py-3.5 pr-4">{{ doctor.qualification }}</td><td class="py-3.5 pr-4 font-mono text-label-md">{{ doctor.license_number }}</td>
+            <td class="py-3.5 pr-4"><span class="px-2.5 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">{{ doctor.get_verification_status_display }}</span></td>
+            <td class="py-3.5 text-right"><div class="flex justify-end gap-2"><form method="post" action="{% url 'core:review_doctor' doctor.pk %}">{% csrf_token %}<button name="action" value="approve" class="px-3 py-1.5 rounded bg-light-success text-white font-label text-label-sm">Approve</button></form><form method="post" action="{% url 'core:review_doctor' doctor.pk %}">{% csrf_token %}<button name="action" value="reject" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-error font-label text-label-sm">Reject</button></form></div></td>
+          </tr>{% empty %}<tr><td colspan="7" class="py-10 text-center text-light-on-surface-variant">No pending doctor verification requests.</td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
 {% endblock %}

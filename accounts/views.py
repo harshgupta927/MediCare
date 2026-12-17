@@ -11,6 +11,7 @@ from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
 
+from core.models import AuditLog, record_audit_event
 from .models import Department, Doctor, Patient, User
 
 logger = logging.getLogger(__name__)
@@ -77,16 +78,27 @@ def login_view(request):
         selected_role = User.Role.PATIENT
 
     if request.method == "POST":
-        email = request.POST.get("email", "").strip().lower()
+        identifier = request.POST.get("email", "").strip()
         password = request.POST.get("password", "")
-        candidate = User.objects.filter(email__iexact=email).first()
+        candidate = User.objects.filter(email__iexact=identifier).first()
+        if candidate is None:
+            candidate = User.objects.filter(username__iexact=identifier).first()
         user = authenticate(request, username=candidate.get_username(), password=password) if candidate else None
         if user is None:
+            AuditLog.objects.create(
+                actor=candidate,
+                actor_email=candidate.email if candidate else identifier[:254],
+                actor_role=candidate.role if candidate else "",
+                action="LOGIN_FAILED",
+                target="Sign in",
+                outcome=AuditLog.Outcome.BLOCKED,
+            )
             messages.error(request, "Email or password was not recognized.")
         elif user.role != selected_role:
             messages.error(request, "Choose the role assigned to your account and try again.")
         else:
             login(request, user)
+            record_audit_event(actor=user, action="LOGIN_SUCCESS", target="Sign in")
             return redirect(dashboard_for(user))
 
     return render(request, "accounts/login.html", {"selected_role": selected_role})
@@ -149,10 +161,13 @@ def register_doctor(request):
         license_number = request.POST.get("license_number", "").strip()
         specialization = request.POST.get("department", "").strip()
         qualification = request.POST.get("qualification", "").strip()
+        license_document = request.FILES.get("license_document")
         password = request.POST.get("password", "")
 
         if not all((full_name, email, license_number, specialization, qualification, password)):
             messages.error(request, "Complete each required field to submit your registration.")
+        elif license_document and not license_document.name.lower().endswith((".pdf", ".jpg", ".jpeg", ".png")):
+            messages.error(request, "Upload the NMC certificate as a PDF, JPG, or PNG file.")
         elif User.objects.filter(email__iexact=email).exists():
             messages.error(request, "An account already exists for that email address.")
         elif Doctor.objects.filter(license_number__iexact=license_number).exists():
@@ -177,6 +192,7 @@ def register_doctor(request):
                         department=department,
                         qualification=qualification,
                         license_number=license_number,
+                        license_document=license_document,
                     )
             except ValidationError as exc:
                 messages.error(request, "; ".join(exc.messages))
@@ -191,6 +207,8 @@ def register_doctor(request):
 
 @require_POST
 def logout_view(request):
+    if request.user.is_authenticated:
+        record_audit_event(actor=request.user, action="LOGOUT", target="Sign out")
     logout(request)
     messages.info(request, "You have signed out.")
     return redirect("core:home")

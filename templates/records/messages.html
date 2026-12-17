@@ -1,0 +1,67 @@
+{% extends 'base_dashboard.html' %}
+{% load tz %}
+{% block title %}Messages &amp; Care Chat | MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3"><h1 class="font-headline text-title-lg text-dark-navy">Messages &amp; Care Chat</h1>{% if unread_count %}<span class="px-2.5 py-0.5 rounded-full bg-light-blue text-brand-blue font-label text-label-sm">{{ unread_count }} unread</span>{% endif %}</div>
+    <div class="flex items-center gap-2">
+      <a href="{% url 'records:notifications' %}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-blue font-label text-label-md"><span class="material-symbols-outlined text-brand-blue" aria-hidden="true">notifications</span>Notifications</a>
+      <a href="{% url 'appointments:book' %}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md shadow-sm"><span class="material-symbols-outlined" aria-hidden="true">calendar_add_on</span>Book Consultation</a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+    <section class="grid grid-cols-1 lg:grid-cols-12 bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 shadow-sm overflow-hidden min-h-[540px]">
+      <aside class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-light-outline-variant/60 p-4 flex flex-col gap-3">
+        <label class="flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/60"><span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">search</span><input id="thread-search" type="search" oninput="filterThreads()" placeholder="Search doctor or care desk" class="bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md w-full"></label>
+        <div class="flex flex-col gap-1.5" id="thread-list">
+          {% for thread in threads %}
+            <a href="{% url 'records:messages' %}?thread={{ thread.pk }}" data-name="{{ thread.contact|lower }} {{ thread.subject|lower }}" class="thread-link p-3 rounded {% if selected_conversation.pk == thread.pk %}bg-light-blue{% else %}hover:bg-light-surface-container-low{% endif %} flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-brand-blue text-light-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">{% if thread.doctor %}medical_services{% else %}support_agent{% endif %}</span></span>
+              <span class="min-w-0 flex-1"><span class="flex items-center justify-between gap-2"><span class="font-title text-title-md text-dark-navy truncate">{{ thread.contact }}</span>{% if thread.unread_count %}<span class="px-2 py-0.5 rounded-full bg-brand-blue text-light-on-primary font-label text-label-sm">{{ thread.unread_count }}</span>{% endif %}</span><span class="block font-body text-body-md text-light-on-surface-variant truncate">{% if thread.last_message %}{{ thread.last_message.body }}{% else %}{{ thread.subject }}{% endif %}</span></span>
+            </a>
+          {% empty %}<p class="p-4 text-center font-body text-body-md text-light-on-surface-variant">No conversations yet. Start a message below.</p>{% endfor %}
+        </div>
+        <form method="post" class="mt-auto border-t border-light-outline-variant/50 pt-4 flex flex-col gap-2">
+          {% csrf_token %}<label class="font-label text-label-sm text-light-on-surface-variant" for="new-message-doctor">Start a new conversation</label>
+          <select name="doctor" id="new-message-doctor" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md"><option value="">MediCare Care Desk</option>{% for doctor in doctors %}<option value="{{ doctor.pk }}">Dr. {{ doctor.user.get_full_name|default:doctor.user.email }} · {{ doctor.department.name }}</option>{% endfor %}</select>
+          <textarea name="body" required maxlength="4000" rows="2" placeholder="Write your message..." class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md"></textarea>
+          <button type="submit" class="px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md">Send New Message</button>
+        </form>
+      </aside>
+
+      <div class="lg:col-span-8 flex flex-col justify-between p-5 gap-4 min-h-[540px]">
+        {% if selected_conversation %}
+          <div class="border-b border-light-outline-variant/50 pb-3 flex flex-wrap items-center justify-between gap-3">
+            <div><h2 class="font-headline text-title-lg text-dark-navy">{{ selected_conversation.contact_name }}</h2><p class="font-body text-body-md text-light-on-surface-variant">{{ provider_info }} · {{ selected_conversation.subject }}</p></div>
+            {% if selected_doctor_profile %}<a href="{% url 'appointments:book' %}?doctor={{ selected_doctor_profile.pk }}" class="px-3.5 py-1.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md">Book Follow-up</a>{% endif %}
+          </div>
+          <div class="flex-1 flex flex-col gap-3 py-2 overflow-y-auto max-h-[60vh]">
+            {% for message in messages_for_thread %}
+              <div class="max-w-lg {% if message.sender_id == user.id %}self-end bg-brand-blue text-light-on-primary{% else %}self-start bg-light-surface-container-low text-dark-navy border border-light-outline-variant/50{% endif %} p-3.5 rounded-md">
+                {% if message.sender_id != user.id %}<p class="mb-1 font-label text-label-sm opacity-75">{{ message.sender.get_full_name|default:'MediCare Care Desk' }}</p>{% endif %}
+                <p class="font-body text-body-md whitespace-pre-wrap break-words">{{ message.body }}</p>
+                <span class="block mt-1 font-label text-label-sm opacity-75">{{ message.created_at|localtime|date:'d M Y · g:i A' }}</span>
+              </div>
+            {% empty %}<p class="m-auto text-light-on-surface-variant">No messages in this conversation yet.</p>{% endfor %}
+          </div>
+          <form method="post" class="pt-3 border-t border-light-outline-variant/50 flex items-center gap-3">
+            {% csrf_token %}<input type="hidden" name="conversation_id" value="{{ selected_conversation.pk }}">
+            <input name="body" type="text" maxlength="4000" required placeholder="Type a message to your doctor or care desk..." class="flex-1 px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+            <button type="submit" class="px-5 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md">Send</button>
+          </form>
+        {% else %}
+          <div class="m-auto max-w-md text-center"><span class="material-symbols-outlined text-5xl text-brand-blue" aria-hidden="true">forum</span><h2 class="mt-3 font-headline text-title-lg text-dark-navy">Contact your care team</h2><p class="mt-2 font-body text-body-md text-light-on-surface-variant">Choose the care desk or an approved doctor to send your first message.</p></div>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  function filterThreads() {
+    const query = document.getElementById('thread-search').value.trim().toLowerCase();
+    document.querySelectorAll('.thread-link').forEach(thread => thread.classList.toggle('hidden', query && !thread.dataset.name.includes(query)));
+  }
+</script>
+{% endblock %}

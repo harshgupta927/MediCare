@@ -1,0 +1,62 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Doctor Availability · MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-4 flex items-center justify-between gap-4">
+    <div><h1 class="font-headline text-title-lg text-dark-navy">Availability &amp; Schedule Calendar</h1><p class="font-body text-body-md text-light-on-surface-variant">Set your consultation hours and manage open appointment slots.</p></div>
+    <a href="{% url 'doctors:appointments' %}" class="px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md">View Requests</a>
+  </header>
+  <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 content-start">
+    <section class="lg:col-span-4 bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4 self-start">
+      <div><h2 class="font-headline text-title-lg text-dark-navy">Configure Availability</h2><p class="font-body text-body-md text-light-on-surface-variant">Create slots or block a date.</p></div>
+      {% if doctor.verification_status != 'APPROVED' %}
+        <p class="rounded p-3 bg-light-warning-container text-light-on-warning-container">Availability changes are disabled until your doctor credentials are approved.</p>
+      {% endif %}
+      <form method="post" class="flex flex-col gap-4">{% csrf_token %}
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md text-dark-navy">Select Date</span><input name="date" type="date" min="{{ minimum_date }}" value="{{ minimum_date }}" required class="px-3 py-2 rounded border border-light-outline-variant"></label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1"><span class="font-label text-label-md text-dark-navy">Start Time</span><input name="start_time" type="time" value="09:00" required class="px-3 py-2 rounded border border-light-outline-variant"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-md text-dark-navy">End Time</span><input name="end_time" type="time" value="13:00" required class="px-3 py-2 rounded border border-light-outline-variant"></label>
+        </div>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md text-dark-navy">Appointment Duration</span><select name="duration" class="px-3 py-2 rounded border border-light-outline-variant"><option value="30">30 Minutes</option><option value="20">20 Minutes</option><option value="15">15 Minutes</option></select></label>
+        <label class="inline-flex items-center gap-2"><input name="repeat_weekly" type="checkbox" checked class="w-4 h-4 rounded border-light-outline-variant text-brand-blue"><span class="font-body text-body-md text-dark-navy">Repeat weekdays for the next 4 weeks</span></label>
+        <button type="submit" name="action" value="generate" {% if doctor.verification_status != 'APPROVED' %}disabled{% endif %} class="w-full py-2.5 rounded bg-brand-blue text-light-on-primary disabled:opacity-50 font-label text-label-md">Generate Appointment Slots</button>
+        <button type="submit" name="action" value="block" {% if doctor.verification_status != 'APPROVED' %}disabled{% endif %} class="w-full py-2.5 rounded border border-light-outline-variant text-light-error disabled:opacity-50 font-label text-label-md">Block Date as Holiday</button>
+      </form>
+      <div class="text-label-sm text-light-on-surface-variant">Slots with existing appointments are preserved and cannot be overwritten.</div>
+    </section>
+
+    <section class="lg:col-span-8 bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-headline text-title-lg text-dark-navy">{{ month_label }} Schedule</h2>
+        <div class="flex items-center gap-2"><a class="px-3 py-1.5 rounded border border-light-outline-variant" href="?month={{ previous_month }}" aria-label="Previous month">‹</a><a class="px-3 py-1.5 rounded border border-light-outline-variant" href="?month={{ next_month }}" aria-label="Next month">›</a></div>
+      </div>
+      <div class="flex flex-wrap gap-3 text-label-sm text-light-on-surface-variant"><span>Available</span><span>Booked or completed</span><span>Blocked date</span></div>
+      <div class="overflow-x-auto"><div class="min-w-[640px] grid grid-cols-7 border-t border-l border-light-outline-variant/50">
+        <div class="p-2 bg-light-surface-container-low border-r border-b text-center font-label text-label-sm">Sun</div><div class="p-2 bg-light-surface-container-low border-r border-b text-center font-label text-label-sm">Mon</div><div class="p-2 bg-light-surface-container-low border-r border-b text-center font-label text-label-sm">Tue</div><div class="p-2 bg-light-surface-container-low border-r border-b text-center font-label text-label-sm">Wed</div><div class="p-2 bg-light-surface-container-low border-r border-b text-center font-label text-label-sm">Thu</div><div class="p-2 bg-light-surface-container-low border-r border-b text-center font-label text-label-sm">Fri</div><div class="p-2 bg-light-surface-container-low border-r border-b text-center font-label text-label-sm">Sat</div>
+        {% for week in weeks %}{% for day in week %}
+          <div class="min-h-28 p-1.5 border-r border-b border-light-outline-variant/50 {% if not day.in_month %}bg-light-surface-container-low text-light-on-surface-variant{% elif day.is_blocked %}bg-light-surface-container-high{% elif day.is_today %}bg-light-blue/40{% endif %}">
+            <div class="font-label text-label-sm {% if day.is_today %}text-brand-blue{% endif %}">{{ day.date.day }}</div>
+            {% if day.is_blocked %}<span class="mt-1 block rounded px-1 py-0.5 bg-light-surface-container-highest text-label-sm">Blocked</span>{% endif %}
+            {% for item in day.slots|slice:':3' %}
+              <div class="mt-1 rounded px-1 py-0.5 text-label-sm {% if item.appointment %}bg-light-blue text-brand-blue{% elif day.is_blocked %}bg-light-surface-container-highest{% elif item.is_past %}bg-light-surface-container-low text-light-on-surface-variant{% else %}bg-light-success-container text-light-on-success-container{% endif %}">
+                {{ item.slot.starts_at|date:'g:i A' }}{% if item.appointment %} · {{ item.appointment.get_status_display }}{% elif day.is_blocked %} · Blocked{% elif item.is_past %} · Past{% else %} · Open{% endif %}
+              </div>
+            {% endfor %}
+            {% if day.slots|length > 3 %}<span class="text-label-sm text-light-on-surface-variant">+ more slots</span>{% endif %}
+          </div>
+        {% endfor %}{% endfor %}
+      </div></div>
+      <div class="border-t border-light-outline-variant/50 pt-4">
+        <h3 class="font-title text-title-md text-dark-navy mb-3">Slots for {{ month_label }}</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {% for week in weeks %}{% for day in week %}{% for item in day.slots %}
+            <div class="p-3 rounded border border-light-outline-variant/50 flex justify-between gap-3"><span>{{ item.slot.starts_at|date:'D, d M · g:i A' }}</span><span class="font-label text-label-sm">{% if item.appointment %}{{ item.appointment.get_status_display }}{% elif day.is_blocked %}Blocked{% else %}Open{% endif %}</span></div>
+          {% endfor %}{% endfor %}{% endfor %}
+          {% if not slots_by_date %}<p class="text-light-on-surface-variant">No availability has been created for this month.</p>{% endif %}
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}

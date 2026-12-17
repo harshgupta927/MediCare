@@ -12,9 +12,15 @@
       <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <h1 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Doctor Workspace</h1>
-          <span class="px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">NMC Verified</span>
+          {% if doctor and doctor.verification_status == 'APPROVED' %}
+            <span class="px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Verified</span>
+          {% elif doctor and doctor.verification_status == 'REJECTED' %}
+            <span class="px-2.5 py-0.5 rounded-full bg-light-error-container text-light-error font-label text-label-sm">Verification rejected</span>
+          {% else %}
+            <span class="px-2.5 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Pending verification</span>
+          {% endif %}
         </div>
-        <a href="{% url 'core:coming_soon' %}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md shadow-sm">
+        <a href="{% url 'doctors:availability' %}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md shadow-sm">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
           Add Availability
         </a>
@@ -57,39 +63,21 @@
           <article class="lg:col-span-8 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
             <div class="flex items-center justify-between">
               <div>
-                <h2 class="font-headline text-title-lg text-dark-navy">Monthly Consultations (2026)</h2>
+                <h2 class="font-headline text-title-lg text-dark-navy">Monthly Consultations ({{ chart_year }})</h2>
                 <p class="font-body text-body-md text-light-on-surface-variant">Patient visits completed per month</p>
               </div>
-              <span class="font-label text-label-md text-brand-blue">Avg 107 / month</span>
+              <span class="font-label text-label-md text-brand-blue">Avg {{ avg_monthly_count }} / month</span>
             </div>
             <div class="w-full overflow-x-auto">
-              <svg viewBox="0 0 680 220" class="w-full min-w-[500px] h-auto" role="img" aria-label="Doctor monthly consultations line chart">
-                <line x1="48" y1="20" x2="660" y2="20" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
-                <text x="36" y="24" text-anchor="end" font-size="11" fill="#434655">150</text>
-                <line x1="48" y1="80" x2="660" y2="80" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
-                <text x="36" y="84" text-anchor="end" font-size="11" fill="#434655">100</text>
-                <line x1="48" y1="140" x2="660" y2="140" stroke="#E1E2ED" stroke-dasharray="3 3"></line>
-                <text x="36" y="144" text-anchor="end" font-size="11" fill="#434655">50</text>
-                <line x1="48" y1="185" x2="660" y2="185" stroke="#C3C6D7"></line>
-                <text x="36" y="189" text-anchor="end" font-size="11" fill="#434655">0</text>
-
-                <polygon points="65,98 118,86 171,74 224,90 277,62 330,50 383,68 436,54 489,44 542,60 595,38 648,46 648,185 65,185" fill="#EFF6FF"></polygon>
-                <polyline fill="none" stroke="#2563EB" stroke-width="2.5" points="65,98 118,86 171,74 224,90 277,62 330,50 383,68 436,54 489,44 542,60 595,38 648,46"></polyline>
-                <circle cx="65" cy="98" r="4" fill="#2563EB"></circle><circle cx="171" cy="74" r="4" fill="#2563EB"></circle><circle cx="330" cy="50" r="4" fill="#2563EB"></circle><circle cx="489" cy="44" r="4" fill="#2563EB"></circle><circle cx="595" cy="38" r="4" fill="#2563EB"></circle><circle cx="648" cy="46" r="4" fill="#2563EB"></circle>
-
-                <text x="65" y="205" text-anchor="middle" font-size="11" fill="#434655">Jan</text>
-                <text x="118" y="205" text-anchor="middle" font-size="11" fill="#434655">Feb</text>
-                <text x="171" y="205" text-anchor="middle" font-size="11" fill="#434655">Mar</text>
-                <text x="224" y="205" text-anchor="middle" font-size="11" fill="#434655">Apr</text>
-                <text x="277" y="205" text-anchor="middle" font-size="11" fill="#434655">May</text>
-                <text x="330" y="205" text-anchor="middle" font-size="11" fill="#434655">Jun</text>
-                <text x="383" y="205" text-anchor="middle" font-size="11" fill="#434655">Jul</text>
-                <text x="436" y="205" text-anchor="middle" font-size="11" fill="#434655">Aug</text>
-                <text x="489" y="205" text-anchor="middle" font-size="11" fill="#434655">Sep</text>
-                <text x="542" y="205" text-anchor="middle" font-size="11" fill="#434655">Oct</text>
-                <text x="595" y="205" text-anchor="middle" font-size="11" fill="#434655">Nov</text>
-                <text x="648" y="205" text-anchor="middle" font-size="11" fill="#434655">Dec</text>
-              </svg>
+              <div class="grid grid-cols-12 gap-2 items-end h-48 border-b border-light-outline-variant" role="img" aria-label="Completed consultations by month">
+                {% for month in chart_months %}
+                  <div class="h-full flex flex-col justify-end items-center gap-2">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">{{ month.count }}</span>
+                    <div class="w-full rounded-t bg-brand-blue" style="height: {% if month.height %}{{ month.height }}{% else %}1{% endif %}%"></div>
+                    <span class="font-body text-label-sm text-light-on-surface-variant">{{ month.label }}</span>
+                  </div>
+                {% endfor %}
+              </div>
             </div>
           </article>
 
@@ -97,19 +85,18 @@
           <article class="lg:col-span-4 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col justify-between gap-4">
             <h2 class="font-headline text-title-lg text-dark-navy">Status Breakdown</h2>
             <div class="flex items-center justify-center">
-              <svg viewBox="0 0 160 160" class="w-36 h-36" role="img" aria-label="Doctor appointment status donut chart">
-                <circle cx="80" cy="80" r="54" fill="none" stroke="#EDEDF9" stroke-width="18"></circle>
-                <circle cx="80" cy="80" r="54" fill="none" stroke="#16A34A" stroke-width="18" stroke-dasharray="270 339.3" transform="rotate(-90 80 80)"></circle>
-                <circle cx="80" cy="80" r="54" fill="none" stroke="#2563EB" stroke-width="18" stroke-dasharray="45 339.3" stroke-dashoffset="-270" transform="rotate(-90 80 80)"></circle>
-                <circle cx="80" cy="80" r="54" fill="none" stroke="#F59E0B" stroke-width="18" stroke-dasharray="24.3 339.3" stroke-dashoffset="-315" transform="rotate(-90 80 80)"></circle>
-                <text x="80" y="76" text-anchor="middle" font-size="20" font-weight="700" fill="#163B65">80%</text>
-                <text x="80" y="94" text-anchor="middle" font-size="11" fill="#434655">Completed</text>
-              </svg>
+              <div class="w-36 h-36 rounded-full flex items-center justify-center" role="img" aria-label="Appointment status: {{ completed_percent }} percent completed" style="background: conic-gradient(#16a34a 0% {{ completed_percent }}%, #2563eb {{ completed_percent }}% {{ confirmed_end }}%, #f59e0b {{ confirmed_end }}% {{ pending_end }}%, #ef4444 {{ pending_end }}% 100%)">
+                <div class="w-24 h-24 rounded-full bg-white flex flex-col items-center justify-center">
+                  <span class="font-headline text-title-lg text-dark-navy">{{ completed_percent }}%</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Completed</span>
+                </div>
+              </div>
             </div>
             <div class="flex flex-col gap-1.5 text-body-md">
               <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-success"></span>Completed</span><span class="tabular-nums font-label">{{ completed_count }}</span></div>
-              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>Confirmed</span><span class="tabular-nums font-label">{{ upcoming_count }}</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>Confirmed</span><span class="tabular-nums font-label">{{ confirmed_count }}</span></div>
               <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-warning"></span>Pending</span><span class="tabular-nums font-label">{{ pending_count }}</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-error"></span>Cancelled</span><span class="tabular-nums font-label">{{ cancelled_count }}</span></div>
             </div>
           </article>
         </section>
@@ -131,37 +118,12 @@
             </div>
           </article>
 
-          <!-- Availability & Slot Generator -->
+          <!-- Availability shortcuts -->
           <article id="availability" class="lg:col-span-5 bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
             <h2 class="font-headline text-title-lg text-dark-navy">Quick Availability &amp; Slots</h2>
-            <form action="{% url 'doctors:dashboard' %}" method="post" class="flex flex-col gap-3">{% csrf_token %}
-              <div class="grid grid-cols-2 gap-3">
-                <label class="flex flex-col gap-1">
-                  <span class="font-label text-label-sm text-light-on-surface-variant">Date</span>
-                  <input type="date" value="2026-12-15" class="px-3 py-2 rounded border border-light-outline-variant font-body text-body-md">
-                </label>
-                <label class="flex flex-col gap-1">
-                  <span class="font-label text-label-sm text-light-on-surface-variant">Slot Duration</span>
-                  <select class="px-3 py-2 rounded border border-light-outline-variant font-body text-body-md">
-                    <option>30 Minutes</option>
-                    <option>15 Minutes</option>
-                    <option>45 Minutes</option>
-                  </select>
-                </label>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <label class="flex flex-col gap-1">
-                  <span class="font-label text-label-sm text-light-on-surface-variant">Start Time</span>
-                  <input type="time" value="09:00" class="px-3 py-2 rounded border border-light-outline-variant font-body text-body-md">
-                </label>
-                <label class="flex flex-col gap-1">
-                  <span class="font-label text-label-sm text-light-on-surface-variant">End Time</span>
-                  <input type="time" value="13:00" class="px-3 py-2 rounded border border-light-outline-variant font-body text-body-md">
-                </label>
-              </div>
-              <button type="submit" class="w-full py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md">Generate 8 Time Slots</button>
-              <p id="slot-msg" class="hidden font-body text-body-md text-light-success">8 consultation slots generated for 15 Dec 2026.</p>
-            </form>
+            <p class="font-body text-body-md text-light-on-surface-variant">Create appointment hours, set slot duration, and block holidays. Patients can request only the times you open.</p>
+            <a href="{% url 'doctors:availability' %}" class="inline-flex justify-center px-4 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary font-label text-label-md">Manage Availability</a>
+            <a href="{% url 'doctors:appointments' %}" class="inline-flex justify-center px-4 py-2.5 rounded border border-light-outline-variant text-dark-navy font-label text-label-md">Review Requests{% if pending_count %} ({{ pending_count }} pending){% endif %}</a>
           </article>
         </section>
 

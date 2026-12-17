@@ -15,30 +15,30 @@
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
             <span>Dashboard</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/80 hover:bg-light-on-primary/10 font-label text-label-md">
+          <a href="{% url 'core:admin_directory' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if request.resolver_match.url_name == 'admin_directory' %}bg-brand-blue text-white{% else %}text-light-on-primary/80 hover:bg-light-on-primary/10{% endif %} font-label text-label-md">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
             <span>Directory &amp; Visits</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-on-primary/80 hover:bg-light-on-primary/10 font-label text-label-md">
+          <a href="{% url 'core:admin_doctor_verification' %}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded {% if request.resolver_match.url_name == 'admin_doctor_verification' %}bg-brand-blue text-white{% else %}text-light-on-primary/80 hover:bg-light-on-primary/10{% endif %} font-label text-label-md">
             <span class="flex items-center gap-3">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
               <span>Doctor Verification</span>
             </span>
-            <span class="px-2 py-0.5 rounded-full bg-brand-warning text-light-on-warning-container font-label text-label-sm tabular-nums">34</span>
+            <span class="px-2 py-0.5 rounded-full bg-brand-warning text-light-on-warning-container font-label text-label-sm tabular-nums">{{ pending_doctors }}</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/80 hover:bg-light-on-primary/10 font-label text-label-md">
+          <a href="{% url 'core:admin_reports' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if request.resolver_match.url_name == 'admin_reports' %}bg-brand-blue text-white{% else %}text-light-on-primary/80 hover:bg-light-on-primary/10{% endif %} font-label text-label-md">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
             <span>Reports &amp; Analytics</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/80 hover:bg-light-on-primary/10 font-label text-label-md">
+          <a href="{% url 'core:admin_departments' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if request.resolver_match.url_name == 'admin_departments' %}bg-brand-blue text-white{% else %}text-light-on-primary/80 hover:bg-light-on-primary/10{% endif %} font-label text-label-md">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
             <span>Departments</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/80 hover:bg-light-on-primary/10 font-label text-label-md">
+          <a href="{% url 'core:admin_audit_logs' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if request.resolver_match.url_name == 'admin_audit_logs' %}bg-brand-blue text-white{% else %}text-light-on-primary/80 hover:bg-light-on-primary/10{% endif %} font-label text-label-md">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
             <span>Audit Logs</span>
           </a>
-          <a href="{% url 'core:coming_soon' %}" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/80 hover:bg-light-on-primary/10 font-label text-label-md">
+          <a href="{% url 'core:admin_settings' %}" class="flex items-center gap-3 px-3 py-2.5 rounded {% if request.resolver_match.url_name == 'admin_settings' %}bg-brand-blue text-white{% else %}text-light-on-primary/80 hover:bg-light-on-primary/10{% endif %} font-label text-label-md">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
             <span>Settings</span>
           </a>
@@ -46,9 +46,6 @@
       </div>
 
       <div class="pt-4 border-t border-light-on-primary/15">
-        <a href="{% url 'core:home' %}" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-primary/80 hover:bg-light-on-primary/10 font-label text-label-md">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
-          <span>Logout</span>
-        </a>
+        <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button type="submit" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-primary/80 hover:bg-light-on-primary/10 font-label text-label-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span><span>Logout</span></button></form>
       </div>
     </aside>

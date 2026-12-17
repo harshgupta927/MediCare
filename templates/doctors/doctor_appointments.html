@@ -1,0 +1,56 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Appointment Requests · MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-4 flex items-center justify-between gap-4">
+    <div>
+      <h1 class="font-headline text-title-lg text-dark-navy">Appointment Requests &amp; Queue</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant">Review and update appointments requested with you.</p>
+    </div>
+    <a href="{% url 'doctors:dashboard' %}" class="px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md">Dashboard</a>
+  </header>
+  <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+    <section class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <a href="{% url 'doctors:appointments' %}" class="px-3.5 py-1.5 rounded {% if status_filter == 'ALL' %}bg-brand-blue text-light-on-primary{% else %}bg-light-surface-container-low text-light-on-surface-variant{% endif %} font-label text-label-md">All</a>
+          {% for value, label in status_choices %}
+            <a href="?status={{ value }}" class="px-3.5 py-1.5 rounded {% if status_filter == value %}bg-brand-blue text-light-on-primary{% else %}bg-light-surface-container-low text-light-on-surface-variant{% endif %} font-label text-label-md">{{ label }}</a>
+          {% endfor %}
+        </div>
+        <span class="font-label text-label-md text-light-on-surface-variant">{{ appointment_count }} appointment{{ appointment_count|pluralize }}</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead><tr class="border-b border-light-outline-variant/60 text-light-on-surface-variant font-label text-label-md">
+            <th class="py-3 pr-4">Patient</th><th class="py-3 pr-4">Date &amp; Time</th><th class="py-3 pr-4">Reason</th><th class="py-3 pr-4">Status</th><th class="py-3 text-right">Actions</th>
+          </tr></thead>
+          <tbody class="divide-y divide-light-outline-variant/40 font-body text-body-md">
+            {% for appointment in appointments %}
+              <tr>
+                <td class="py-4 pr-4"><span class="block font-title text-title-md text-dark-navy">{{ appointment.patient.get_full_name|default:appointment.patient.email }}</span><span class="text-label-sm text-light-on-surface-variant">{{ appointment.patient.email }}</span></td>
+                <td class="py-4 pr-4 whitespace-nowrap">{{ appointment.scheduled_at|date:'D, d M Y' }}<br><span class="text-light-on-surface-variant">{{ appointment.scheduled_at|date:'g:i A' }}</span></td>
+                <td class="py-4 pr-4">{{ appointment.reason|default:'No reason provided' }}</td>
+                <td class="py-4 pr-4"><span class="px-2.5 py-1 rounded bg-light-surface-container-low text-dark-navy">{{ appointment.get_status_display }}</span></td>
+                <td class="py-4 text-right"><div class="flex justify-end flex-wrap gap-2">
+                  {% if appointment.status == 'PENDING' %}
+                    <form method="post" action="{% url 'doctors:update_appointment' appointment.pk 'confirm' %}">{% csrf_token %}<button class="px-3 py-1.5 rounded bg-brand-blue text-white font-label text-label-sm">Confirm</button></form>
+                    <form method="post" action="{% url 'doctors:update_appointment' appointment.pk 'cancel' %}">{% csrf_token %}<button class="px-3 py-1.5 rounded border border-light-outline-variant text-light-error font-label text-label-sm">Decline</button></form>
+                  {% elif appointment.status == 'CONFIRMED' %}
+                    <a href="{% url 'doctors:consultation' %}?appointment={{ appointment.pk }}" class="px-3 py-1.5 rounded bg-brand-blue text-white font-label text-label-sm">Start Consultation</a>
+                    <form method="post" action="{% url 'doctors:update_appointment' appointment.pk 'no-show' %}">{% csrf_token %}<button class="px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">No-show</button></form>
+                    <form method="post" action="{% url 'doctors:update_appointment' appointment.pk 'cancel' %}">{% csrf_token %}<button class="px-3 py-1.5 rounded border border-light-outline-variant text-light-error font-label text-label-sm">Cancel</button></form>
+                  {% elif appointment.status == 'COMPLETED' %}<a href="{% url 'doctors:consultation' %}?appointment={{ appointment.pk }}" class="px-3 py-1.5 rounded border border-light-outline-variant text-brand-blue font-label text-label-sm">View Consultation</a>
+                  {% else %}<span class="text-light-on-surface-variant">No actions</span>{% endif %}
+                </div></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="py-12 text-center text-light-on-surface-variant">No appointments match this filter.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}

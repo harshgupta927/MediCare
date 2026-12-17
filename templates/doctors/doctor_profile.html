@@ -1,0 +1,22 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}My Profile · MediCare{% endblock %}
+{% block dashboard_content %}
+<main class="max-w-3xl mx-auto p-4 md:p-8 flex flex-col gap-5">
+  <header><h1 class="font-headline text-title-lg text-dark-navy">Doctor Profile</h1><p class="mt-1 text-sm text-light-on-surface-variant">Add or update the photo shown in your workspace.</p></header>
+  {% if messages %}<div aria-live="polite" class="flex flex-col gap-2">{% for message in messages %}<p class="rounded border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-300 bg-red-50 text-red-800{% else %}border-green-300 bg-green-50 text-green-800{% endif %}">{{ message }}</p>{% endfor %}</div>{% endif %}
+  <section class="bg-white rounded-md border border-light-outline-variant/60 shadow-sm p-5 md:p-7">
+    <div class="flex items-center gap-4 pb-5 border-b border-light-outline-variant/50">
+      {% if doctor.profile_photo %}<img src="{{ doctor.profile_photo.url }}" alt="Your profile photo" class="w-20 h-20 rounded-full object-cover border border-light-outline-variant">{% else %}<span class="w-20 h-20 rounded-full bg-brand-blue text-white flex items-center justify-center text-2xl font-semibold">{{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}</span>{% endif %}
+      <div><h2 class="font-semibold text-dark-navy">{{ request.user.get_full_name|default:request.user.email }}</h2><p class="text-sm text-light-on-surface-variant">{{ doctor.department.name }} · {{ doctor.get_verification_status_display }}</p></div>
+    </div>
+    <form method="post" enctype="multipart/form-data" class="pt-5 flex flex-col gap-4">{% csrf_token %}
+      <label for="profile-photo" class="text-sm font-semibold text-dark-navy">Profile photo</label>
+      <input id="profile-photo" type="file" name="profile_photo" accept="image/*" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-sm">
+      <p class="text-xs text-light-on-surface-variant">Use a JPG, PNG, or WebP image up to 5 MB. It will appear in your doctor sidebar.</p>
+      {% if form.profile_photo.errors %}<ul class="text-sm text-red-700">{% for error in form.profile_photo.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+      {% if doctor.profile_photo %}<label class="flex items-center gap-2 text-sm text-light-on-surface-variant"><input type="checkbox" name="clear_photo" value="on" class="rounded border-light-outline-variant text-brand-blue">Remove my current photo</label>{% endif %}
+      <div class="flex justify-end gap-2"><a href="{% url 'doctors:dashboard' %}" class="px-4 py-2 rounded border border-light-outline-variant text-sm text-dark-navy">Back</a><button type="submit" class="px-4 py-2 rounded bg-brand-blue text-white text-sm font-semibold">Save Photo</button></div>
+    </form>
+  </section>
+</main>
+{% endblock %}

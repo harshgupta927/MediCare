@@ -1,0 +1,91 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Doctor Schedule Calendar · MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="font-headline text-title-lg text-dark-navy">Doctor Schedule Calendar</h1>
+    <div class="flex items-center gap-3"><a href="{% url 'doctors:dashboard' %}" class="font-label text-label-md text-brand-blue">Back to Dashboard</a><a href="{% url 'doctors:availability' %}" class="px-4 py-2 rounded bg-brand-blue text-light-on-primary font-label text-label-md">Edit Availability</a></div>
+  </header>
+  <main class="flex-1 bg-light-surface-container-low p-4 md:p-6">
+    <div class="max-w-7xl mx-auto flex flex-col gap-5">
+      <p class="font-body text-body-md text-light-on-surface-variant"><a href="{% url 'doctors:dashboard' %}" class="text-brand-blue">Doctor Workspace</a> <span class="px-1">/</span> Calendar</p>
+      <section class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            {% if calendar_view == 'month' %}
+              <a href="?view=month&amp;month={{ previous_month }}" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center" aria-label="Previous month">‹</a>
+              <a href="?view=month&amp;month={{ today_date|slice:':7' }}" class="px-4 py-2 rounded border border-light-outline-variant font-label text-label-md">Today</a>
+              <a href="?view=month&amp;month={{ next_month }}" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center" aria-label="Next month">›</a>
+            {% else %}
+              <a href="?view={{ calendar_view }}&amp;date={{ previous_date }}" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center" aria-label="Previous period">‹</a>
+              <a href="?view={{ calendar_view }}&amp;date={{ today_date }}" class="px-4 py-2 rounded border border-light-outline-variant font-label text-label-md">Today</a>
+              <a href="?view={{ calendar_view }}&amp;date={{ next_date }}" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center" aria-label="Next period">›</a>
+            {% endif %}
+            <h2 class="ml-2 font-headline text-title-lg text-dark-navy">{{ calendar_title }}</h2>
+          </div>
+          <div class="flex gap-1 p-1 rounded-md bg-light-surface-container border border-light-outline-variant/50">
+            <a href="?view=month&amp;month={{ focus_month }}" class="px-3 py-1.5 rounded {% if calendar_view == 'month' %}bg-white text-brand-blue shadow-sm{% else %}text-light-on-surface-variant{% endif %} font-label text-label-md">Month</a>
+            <a href="?view=week&amp;date={{ focus_date|date:'Y-m-d' }}" class="px-3 py-1.5 rounded {% if calendar_view == 'week' %}bg-white text-brand-blue shadow-sm{% else %}text-light-on-surface-variant{% endif %} font-label text-label-md">Week</a>
+            <a href="?view=day&amp;date={{ focus_date|date:'Y-m-d' }}" class="px-3 py-1.5 rounded {% if calendar_view == 'day' %}bg-white text-brand-blue shadow-sm{% else %}text-light-on-surface-variant{% endif %} font-label text-label-md">Day</a>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-4 text-body-md">
+          <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-brand-blue"></span>Booked Appointment</span>
+          <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-light-success"></span>Available Slot</span>
+          <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-light-error"></span>Unavailable / Leave</span>
+        </div>
+
+        {% if calendar_view == 'month' %}
+          <div class="grid grid-cols-7 min-w-[660px] text-center font-label text-label-sm text-light-on-surface-variant">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="overflow-x-auto"><div class="min-w-[660px] grid grid-cols-7 gap-1.5">
+            {% for week in weeks %}{% for day in week %}
+              <a href="?view=day&amp;date={{ day.date|date:'Y-m-d' }}" class="min-h-24 rounded-md border p-2 flex flex-col gap-1 {% if day.is_blocked %}border-red-200 bg-red-50{% elif day.is_today %}border-brand-blue bg-light-blue/30{% elif not day.in_month %}border-light-outline-variant/40 bg-light-surface-container-low text-light-on-surface-variant{% else %}border-light-outline-variant/60 bg-white{% endif %}">
+                <span class="font-label text-label-sm {% if day.is_today %}text-brand-blue{% endif %}">{{ day.date.day }}</span>
+                {% if day.weekly_off %}<span class="text-label-sm text-light-on-surface-variant">Weekly Off</span>
+                {% elif day.is_blocked %}<span class="px-1.5 py-1 rounded bg-light-error-container text-light-error text-label-sm">Unavailable</span>
+                {% else %}
+                  {% for appointment in day.appointments|slice:':1' %}<span class="px-1.5 py-1 rounded bg-brand-blue text-white text-label-sm truncate">{{ appointment.scheduled_at|date:'g:i A' }} {{ appointment.get_status_display }}</span>{% endfor %}
+                  {% if day.appointments|length > 1 %}<span class="text-label-sm text-brand-blue">+{{ day.appointments|length|add:'-1' }} more</span>{% endif %}
+                  {% if day.open_slots %}<span class="px-1.5 py-1 rounded bg-light-success-container text-light-on-success-container text-label-sm">{{ day.open_slots|length }} Open Slot{{ day.open_slots|length|pluralize }}</span>{% endif %}
+                  {% if not day.appointments and not day.open_slots %}<span class="text-label-sm text-light-on-surface-variant">No schedule</span>{% endif %}
+                {% endif %}
+              </a>
+            {% endfor %}{% endfor %}
+          </div></div>
+        {% elif calendar_view == 'week' %}
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {% for day in calendar_days %}
+              <div class="min-h-40 rounded-md border p-3 {% if day.is_blocked %}border-red-200 bg-red-50{% elif day.is_today %}border-brand-blue bg-light-blue/30{% else %}border-light-outline-variant/60 bg-white{% endif %}">
+                <h3 class="font-title text-title-md text-dark-navy">{{ day.date|date:'D, d M' }}</h3>
+                {% if day.weekly_off %}<p class="mt-2 text-body-md text-light-on-surface-variant">Weekly Off</p>{% endif %}
+                {% if day.is_blocked %}<p class="mt-2 text-light-error">Unavailable / Leave</p>{% endif %}
+                {% for appointment in day.appointments %}<div class="mt-2 p-2 rounded bg-light-blue text-dark-navy"><strong>{{ appointment.scheduled_at|date:'g:i A' }} · {{ appointment.get_status_display }}</strong><p class="text-label-sm">{{ appointment.patient.get_full_name|default:appointment.patient.email }}</p></div>{% endfor %}
+                {% for slot in day.open_slots %}<p class="mt-2 p-2 rounded bg-light-success-container text-light-on-success-container">{{ slot.starts_at|date:'g:i A' }} · Available</p>{% endfor %}
+                {% if not day.appointments and not day.open_slots and not day.is_blocked and not day.weekly_off %}<p class="mt-2 text-light-on-surface-variant">No schedule</p>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          {% for day in calendar_days %}
+            {% if day.is_blocked %}<p class="p-4 rounded bg-light-error-container text-light-error">This date is marked unavailable.</p>{% endif %}
+            {% if day.weekly_off %}<p class="p-4 rounded bg-light-surface-container-low text-light-on-surface-variant">Weekly off day.</p>{% endif %}
+            <div class="flex flex-col gap-3">
+              {% for appointment in day.appointments %}
+                <article class="p-4 rounded-md border border-brand-blue/30 bg-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div><span class="inline-block px-2.5 py-1 rounded bg-light-blue text-brand-blue font-label text-label-sm">{{ appointment.get_status_display }}</span><h3 class="mt-2 font-title text-title-lg text-dark-navy">{{ appointment.scheduled_at|date:'d M Y · g:i A' }}</h3><p class="text-body-md text-light-on-surface-variant">{{ appointment.patient.get_full_name|default:appointment.patient.email }}{% if appointment.reason %} · {{ appointment.reason }}{% endif %}</p></div>
+                  {% if appointment.status == 'CONFIRMED' %}<a href="{% url 'doctors:consultation' %}?appointment={{ appointment.pk }}" class="px-4 py-2 rounded bg-brand-blue text-white font-label text-label-md">Start Consultation</a>{% else %}<a href="{% url 'doctors:appointments' %}" class="px-4 py-2 rounded border border-light-outline-variant text-dark-navy font-label text-label-md">Appointment Details</a>{% endif %}
+                </article>
+              {% endfor %}
+              {% for slot in day.open_slots %}<div class="p-4 rounded-md border border-light-success/30 bg-light-success-container text-light-on-success-container flex justify-between"><span>{{ slot.starts_at|date:'g:i A' }} – {{ slot.ends_at|date:'g:i A' }}</span><span>Available Slot</span></div>{% endfor %}
+              {% if not day.appointments and not day.open_slots and not day.is_blocked and not day.weekly_off %}<p class="p-6 rounded bg-white border border-light-outline-variant/60 text-light-on-surface-variant">No appointments or available slots on this date.</p>{% endif %}
+            </div>
+          {% endfor %}
+        {% endif %}
+      </section>
+    </div>
+  </main>
+</div>
+{% endblock %}

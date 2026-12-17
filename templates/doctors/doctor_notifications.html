@@ -1,0 +1,27 @@
+{% extends 'base_dashboard.html' %}
+{% load tz %}
+{% block title %}Doctor Notifications · MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3"><h1 class="font-headline text-title-lg text-dark-navy">Notification Center</h1><span class="px-2.5 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">{{ unread_count }} unread</span></div>
+    <div class="flex items-center gap-2">{% if unread_count %}<form method="post" action="{% url 'doctors:mark_all_notifications_read' %}">{% csrf_token %}<button class="px-3.5 py-2 rounded border border-light-outline-variant text-dark-navy font-label text-label-md">Mark All Read</button></form>{% endif %}<a href="{% url 'doctors:messages' %}" class="px-4 py-2 rounded bg-brand-blue text-white font-label text-label-md">Open Messages</a></div>
+  </header>
+  <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-5">
+    <nav class="bg-white rounded-md p-4 border border-light-outline-variant/60 shadow-sm flex flex-wrap gap-2">
+      <a href="?category=all" class="px-3.5 py-2 rounded {% if selected_category == 'all' %}bg-brand-blue text-white{% else %}bg-light-surface-container-low text-light-on-surface-variant{% endif %} font-label text-label-md">All ({{ total_count }})</a>
+      <a href="?category=unread" class="px-3.5 py-2 rounded {% if selected_category == 'unread' %}bg-brand-blue text-white{% else %}bg-light-surface-container-low text-light-on-surface-variant{% endif %} font-label text-label-md">Unread ({{ unread_count }})</a>
+      <a href="?category=appointments" class="px-3.5 py-2 rounded {% if selected_category == 'appointments' %}bg-brand-blue text-white{% else %}bg-light-surface-container-low text-light-on-surface-variant{% endif %} font-label text-label-md">Appointments</a>
+      <a href="?category=messages" class="px-3.5 py-2 rounded {% if selected_category == 'messages' %}bg-brand-blue text-white{% else %}bg-light-surface-container-low text-light-on-surface-variant{% endif %} font-label text-label-md">Messages</a>
+    </nav>
+    <section class="flex flex-col gap-3">
+      {% for notification in notifications %}
+        <article class="p-5 rounded-md bg-white {% if notification.read_at %}border border-light-outline-variant/60{% else %}border border-brand-blue/40{% endif %} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5"><span class="w-10 h-10 rounded-full {% if notification.category == 'APPOINTMENT' %}bg-light-success-container text-light-on-success-container{% elif notification.category == 'MESSAGE' %}bg-light-blue text-brand-blue{% else %}bg-light-surface-container-high text-light-on-surface-variant{% endif %} flex items-center justify-center shrink-0"><span class="material-symbols-outlined">{% if notification.category == 'APPOINTMENT' %}event_available{% elif notification.category == 'MESSAGE' %}chat{% else %}notifications{% endif %}</span></span><div><div class="flex flex-wrap items-center gap-2"><h2 class="font-title text-title-md text-dark-navy">{{ notification.title }}</h2>{% if not notification.read_at %}<span class="px-2 py-0.5 rounded-full bg-brand-blue text-white font-label text-label-sm">New</span>{% endif %}</div><p class="mt-1 font-body text-body-md text-light-on-surface-variant">{{ notification.body }}</p><p class="mt-1 font-label text-label-sm text-light-on-surface-variant">{{ notification.get_category_display }} · {{ notification.created_at|localtime|date:'d M Y, g:i A' }}</p></div></div>
+          <div class="flex items-center gap-3 shrink-0">{% if notification.appointment %}<a href="{% url 'doctors:appointments' %}" class="font-label text-label-md text-brand-blue">View Request</a>{% elif notification.conversation %}<a href="{% url 'doctors:messages' %}?thread={{ notification.conversation_id }}" class="font-label text-label-md text-brand-blue">Open Message</a>{% endif %}{% if not notification.read_at %}<form method="post" action="{% url 'doctors:mark_notification_read' notification.pk %}">{% csrf_token %}<button class="px-3 py-1.5 rounded border border-light-outline-variant text-dark-navy font-label text-label-sm">Mark Read</button></form>{% endif %}</div>
+        </article>
+      {% empty %}<div class="bg-white rounded-md p-10 border border-light-outline-variant/60 text-center"><span class="material-symbols-outlined text-5xl text-light-on-surface-variant">notifications_none</span><h2 class="mt-3 font-headline text-title-lg text-dark-navy">No notifications</h2><p class="mt-2 font-body text-body-md text-light-on-surface-variant">New appointment requests and patient messages will appear here.</p></div>{% endfor %}
+    </section>
+  </main>
+</div>
+{% endblock %}

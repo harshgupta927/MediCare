@@ -1,0 +1,34 @@
+{% extends 'base_dashboard.html' %}
+{% block title %}Doctor Verification · MediCare{% endblock %}
+{% block dashboard_content %}
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 md:px-6 py-4 flex items-center justify-between gap-3"><h1 class="font-headline text-title-lg text-dark-navy">Doctor Verification Management</h1><a href="{% url 'core:admin_dashboard' %}" class="font-label text-label-md text-brand-blue">Back to Dashboard</a></header>
+  <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-5">
+    <p class="font-body text-body-md text-light-on-surface-variant"><a href="{% url 'core:admin_dashboard' %}" class="text-brand-blue">Admin Console</a> <span class="px-1">/</span> Doctor Verification</p>
+    <section class="bg-white rounded-md p-5 md:p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="font-headline text-title-lg text-dark-navy">Doctor Verification Requests</h2><p class="mt-1 font-body text-body-md text-light-on-surface-variant">Review the doctor’s registration details and uploaded council certificate.</p></div><span class="px-3 py-1 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-md">{{ pending_doctors }} Pending Review</span></div>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <nav class="inline-flex flex-wrap gap-1 p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/50">
+          <a href="?status=all" class="px-3.5 py-2 rounded {% if selected_status == 'all' %}bg-brand-blue text-white{% else %}text-light-on-surface-variant{% endif %} font-label text-label-md">All ({{ all_count }})</a>
+          <a href="?status=pending" class="px-3.5 py-2 rounded {% if selected_status == 'pending' %}bg-brand-blue text-white{% else %}text-light-on-surface-variant{% endif %} font-label text-label-md">Pending ({{ pending_doctors }})</a>
+          <a href="?status=approved" class="px-3.5 py-2 rounded {% if selected_status == 'approved' %}bg-brand-blue text-white{% else %}text-light-on-surface-variant{% endif %} font-label text-label-md">Approved ({{ approved_count }})</a>
+          <a href="?status=rejected" class="px-3.5 py-2 rounded {% if selected_status == 'rejected' %}bg-brand-blue text-white{% else %}text-light-on-surface-variant{% endif %} font-label text-label-md">Rejected ({{ rejected_count }})</a>
+        </nav>
+        <form method="get" class="flex items-center gap-2"><input type="hidden" name="status" value="{{ selected_status }}"><input type="search" name="q" value="{{ query }}" placeholder="Search doctor or NMC ID" class="px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-md"><button class="px-3.5 py-2 rounded bg-light-blue text-brand-blue font-label text-label-md">Search</button></form>
+      </div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+        <thead><tr class="border-b border-light-outline-variant/60 text-light-on-surface-variant font-label text-label-md"><th class="py-3 pr-4">Doctor</th><th class="py-3 pr-4">Specialization</th><th class="py-3 pr-4">Qualification</th><th class="py-3 pr-4">NMC Reg. No.</th><th class="py-3 pr-4">Submitted</th><th class="py-3 pr-4">Certificate</th><th class="py-3 pr-4">Status</th><th class="py-3 text-right">Actions</th></tr></thead>
+        <tbody class="divide-y divide-light-outline-variant/40 font-body text-body-md">
+          {% for doctor in page_obj %}<tr>
+            <td class="py-3.5 pr-4"><span class="block font-title text-title-md text-dark-navy">{{ doctor.user.get_full_name|default:doctor.user.email }}</span><span class="text-label-sm text-light-on-surface-variant">{{ doctor.user.email }}</span></td><td class="py-3.5 pr-4">{{ doctor.department.name }}</td><td class="py-3.5 pr-4">{{ doctor.qualification }}</td><td class="py-3.5 pr-4 font-mono text-label-sm">{{ doctor.license_number }}</td><td class="py-3.5 pr-4 whitespace-nowrap">{{ doctor.user.date_joined|date:'d M Y' }}</td>
+            <td class="py-3.5 pr-4">{% if doctor.license_document %}<a href="{% url 'core:doctor_credential_document' doctor.pk %}" class="font-label text-label-sm text-brand-blue underline">Download</a>{% else %}<span class="text-light-on-surface-variant">Not uploaded</span>{% endif %}</td>
+            <td class="py-3.5 pr-4"><span class="px-2.5 py-1 rounded-full {% if doctor.verification_status == 'APPROVED' %}bg-light-success-container text-light-on-success-container{% elif doctor.verification_status == 'REJECTED' %}bg-light-error-container text-light-on-error-container{% else %}bg-light-warning-container text-light-on-warning-container{% endif %} font-label text-label-sm">{{ doctor.get_verification_status_display }}</span></td>
+            <td class="py-3.5 text-right">{% if doctor.verification_status == 'PENDING' %}<div class="flex justify-end gap-2"><form method="post" action="{% url 'core:review_doctor' doctor.pk %}">{% csrf_token %}<button name="action" value="approve" class="px-3 py-1.5 rounded bg-light-success text-white font-label text-label-sm">Approve</button></form><form method="post" action="{% url 'core:review_doctor' doctor.pk %}">{% csrf_token %}<button name="action" value="reject" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-error font-label text-label-sm">Reject</button></form></div>{% else %}<span class="text-light-on-surface-variant">Reviewed</span>{% endif %}</td>
+          </tr>{% empty %}<tr><td colspan="8" class="py-10 text-center text-light-on-surface-variant">No doctor records match this filter.</td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+      {% if page_obj.has_other_pages %}<nav class="flex items-center justify-between border-t border-light-outline-variant/50 pt-4"><span class="font-body text-body-sm text-light-on-surface-variant">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span><div class="flex gap-2">{% if page_obj.has_previous %}<a class="px-3 py-1.5 rounded border border-light-outline-variant" href="?status={{ selected_status }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}{% if page_obj.has_next %}<a class="px-3 py-1.5 rounded border border-light-outline-variant" href="?status={{ selected_status }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}">Next</a>{% endif %}</div></nav>{% endif %}
+    </section>
+  </main>
+</div>
+{% endblock %}
