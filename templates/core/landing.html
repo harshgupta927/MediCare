@@ -1,17 +1,231 @@
-{% extends 'base.html' %}
-{% block title %}MediCare — Your Most Trusted Health Partner · MediCare{% endblock %}
-{% block body_class %}bg-light-surface text-light-on-surface font-body antialiased{% endblock %}
-{% block content %}
-
+﻿<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare â€” Your Most Trusted Health Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#2563EB',
+        'dark-navy': '#163B65',
+        'light-blue': '#EFF6FF',
+        'brand-success': '#16A34A',
+        'brand-warning': '#F59E0B',
+        'brand-error': '#DC2626',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#3F608C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AACBFD',
+        'light-on-secondary-container': '#345581',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#7FFC97',
+        'light-on-success-container': '#002109',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB8',
+        'light-on-warning-container': '#2A1700',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#A8C8FA',
+        'dark-on-secondary': '#07315B',
+        'dark-secondary-container': '#284A75',
+        'dark-on-secondary-container': '#9ABAEC',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+        'dark-warning': '#FFB95F',
+        'dark-on-warning': '#472A00',
+        'dark-warning-container': '#653E00',
+        'dark-on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Top Navigation Bar -->
-    
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant/60 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 md:px-6 h-18 py-3.5 flex items-center justify-between gap-4">
+        <!-- Left: MediCare Logo -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-10 h-10 rounded bg-brand-blue text-light-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_hospital</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-dark-navy leading-none" data-design-text-token="title-lg">MediCare</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Your Health, Our Priority</span>
+          </div>
+        </a>
+
+        <!-- Center: Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+          <a href="#top" class="font-label text-label-lg text-brand-blue hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="#departments" class="font-label text-label-lg text-light-on-surface-variant hover:text-brand-blue transition-colors duration-state-change" data-design-text-token="label-lg">Departments</a>
+          <a href="#why-medicare" class="font-label text-label-lg text-light-on-surface-variant hover:text-brand-blue transition-colors duration-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-brand-blue transition-colors duration-state-change" data-design-text-token="label-lg">Contact Us</a>
+        </nav>
+
+        <!-- Right: Auth Actions & Primary CTA -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          {% if user.is_authenticated %}
+            {% if user.role == 'DOCTOR' %}<a href="{% url 'doctors:dashboard' %}" class="hidden sm:inline-flex items-center rounded border border-light-outline-variant px-4 py-2 font-label text-label-lg text-dark-navy">Dashboard</a>
+            {% elif user.role == 'ADMIN' %}<a href="{% url 'core:admin_dashboard' %}" class="hidden sm:inline-flex items-center rounded border border-light-outline-variant px-4 py-2 font-label text-label-lg text-dark-navy">Dashboard</a>
+            {% else %}<a href="{% url 'appointments:patient_dashboard' %}" class="hidden sm:inline-flex items-center rounded border border-light-outline-variant px-4 py-2 font-label text-label-lg text-dark-navy">Dashboard</a>{% endif %}
+            <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="rounded border border-light-outline-variant px-4 py-2 font-label text-label-lg text-dark-navy">Sign out</button></form>
+          {% else %}
+            <a href="{% url 'accounts:login' %}" class="hidden sm:inline-flex items-center justify-center rounded border border-light-outline-variant px-4 py-2 font-label text-label-lg text-light-on-surface hover:bg-light-blue">Login</a>
+            <a href="{% url 'accounts:register_patient' %}" class="hidden sm:inline-flex items-center justify-center rounded bg-light-blue px-4 py-2 font-label text-label-lg text-brand-blue">Sign Up</a>
+          {% endif %}
+          <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'appointments:book' %}{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" class="inline-flex items-center justify-center gap-1.5 rounded bg-light-primary-container px-4 py-2 font-label text-label-lg text-white shadow-sm hover:bg-light-primary">Book Appointment</a>
+        </div>
+      </div>
+    </header>
 
     <main id="top" class="flex-1">
       <!-- Hero Section with Hospital Photography & Dark Blue Scrim -->
       <section class="relative bg-dark-navy overflow-hidden">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCj2DO2ed-yd4JnZBgRgt12oT1YCw4tN5y5ZSjWntB0P5e51ZJhLhxUsFuzycfCurS7upc1v8quBJnJQcHznfvsEeDywhkL9vE3PxdPrSnirUExkw2BC31IM-BoWrRLXKlaCjRe4znV3CEL-Wp6RuiVWyWOFctnQ7-MQFNOSYGTZxejUIzPmdr78yFymD6n40W0ACZKcydZrvbg1tWOJ2K7TekMI0zxfXgI_OP5GDsJxLTN4dKH2efNbVTPf0OZIo" alt="Physicians walking through a modern MediCare hospital corridor" class="absolute inset-0 w-full h-full object-cover">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmNwNY4FOYrtQwWhBNVRWDe3Jcx5FpKen7X-QYfoNr4i0m6pGbr1kp7QuVPWznlVbQyAuRwo-IcMPidO_smDHDClmNJuU1lJiKOhq9oIM8sjGcX1bOyztH9Z2sxG1oc5mOWZVnjqBHdZyJICm-ibKTRJe_eytDxIx9xmBfoRuza4qejw8TrZ3ASC18rfIdJHRMhrcCkHuA1EMdvoqhGpIYRzEq2uHNyXEVf6O5TLQfbTtpboqLc-QhwRr6XlvS0xs" alt="Physicians walking through a modern MediCare hospital corridor" class="absolute inset-0 w-full h-full object-cover">
         <div class="absolute inset-0 bg-dark-navy/80"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-6 pt-16 pb-28 md:pt-20 md:pb-36">
@@ -31,11 +245,11 @@
 
             <!-- Hero Action Buttons -->
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="{% url 'core:coming_soon' %}" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-surface-container-lowest text-dark-navy hover:bg-light-blue transition-colors duration-state-change shadow-sm">
+              <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'doctors:find' %}{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-surface-container-lowest text-dark-navy hover:bg-light-blue transition-colors duration-state-change shadow-sm">
                 <span class="material-symbols-outlined text-title-md text-brand-blue" aria-hidden="true">stethoscope</span>
                 <span class="font-label text-label-lg" data-design-text-token="label-lg">Find a Doctor</span>
               </a>
-              <a href="{% url 'accounts:login' %}" data-book-target="{% url 'core:coming_soon' %}" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change shadow-md">
+              <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'appointments:book' %}{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change shadow-md">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
                 <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Appointment</span>
               </a>
@@ -47,15 +261,15 @@
           </div>
 
           <!-- Hero Search Bar -->
-          <form action="{% url 'core:coming_soon' %}" method="post" id="hero-search" class="mt-10 bg-light-surface-container-lowest rounded-md p-3 shadow-lg border border-light-outline-variant/40 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">{% csrf_token %}
+          <form method="get" action="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'doctors:find' %}{% else %}{% url 'accounts:login' %}{% endif %}" id="hero-search"  class="mt-10 bg-light-surface-container-lowest rounded-md p-3 shadow-lg border border-light-outline-variant/40 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
             <div class="md:col-span-5 flex items-center gap-2.5 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50">
               <span class="material-symbols-outlined text-title-lg text-brand-blue shrink-0" aria-hidden="true">search</span>
-              <input id="hero-search-query" type="text" aria-label="Search by doctor name or specialization" placeholder="Search doctor name or specialization..." class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
+              <input id="hero-search-query" name="q" type="text" aria-label="Search by doctor name or specialization" placeholder="Search doctor name or specialization..." class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
             </div>
 
             <div class="md:col-span-3 flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50">
               <span class="material-symbols-outlined text-title-lg text-brand-blue shrink-0" aria-hidden="true">medical_services</span>
-              <select id="hero-search-dept" aria-label="Select department" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-light-on-surface">
+              <select id="hero-search-dept" name="department" aria-label="Select department" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-light-on-surface">
                 <option value>All Departments</option>
                 <option value="Cardiology">Cardiology</option>
                 <option value="Neurology">Neurology</option>
@@ -109,7 +323,7 @@
               </p>
             </div>
             <div>
-              <a href="{% url 'accounts:login' %}" data-book-target="{% url 'core:coming_soon' %}" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-lg">
+              <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'appointments:book' %}{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-lg">
                 <span data-design-text-token="label-lg">Book Appointment</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </a>
@@ -130,16 +344,16 @@
               </div>
               <dl class="flex flex-col gap-2.5 pt-1">
                 <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant/40">
-                  <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Monday–Wednesday</dt>
-                  <dd class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">8:30 AM–7:00 PM</dd>
+                  <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Mondayâ€“Wednesday</dt>
+                  <dd class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">8:30 AMâ€“7:00 PM</dd>
                 </div>
                 <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant/40">
-                  <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Thursday–Friday</dt>
-                  <dd class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">8:30 AM–6:30 PM</dd>
+                  <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Thursdayâ€“Friday</dt>
+                  <dd class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">8:30 AMâ€“6:30 PM</dd>
                 </div>
                 <div class="flex items-center justify-between gap-2">
-                  <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Saturday–Sunday</dt>
-                  <dd class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">9:00 AM–2:00 PM</dd>
+                  <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Saturdayâ€“Sunday</dt>
+                  <dd class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">9:00 AMâ€“2:00 PM</dd>
                 </div>
               </dl>
             </div>
@@ -195,169 +409,189 @@
       </section>
 
       <!-- Featured Doctors Section -->
-      <section id="featured-doctors" class="max-w-7xl mx-auto px-4 md:px-6 py-12">
+      <section id="featured-doctors" class="max-w-7xl mx-auto px-4 md:px-6 py-14">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div class="flex flex-col gap-2">
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-navy text-balance" data-design-text-token="headline-lg">
               Featured Specialists
             </h2>
             <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-lg">
-              Consult experienced, administrator-verified physicians with transparent fees and real-time slot availability.
+              Consult experienced, administrator-verified physicians with real-time slot availability.
             </p>
           </div>
-          <a href="{% url 'core:coming_soon' %}" class="inline-flex items-center gap-1.5 font-label text-label-lg text-brand-blue hover:text-light-primary transition-colors duration-state-change shrink-0">
-            <span data-design-text-token="label-lg">Explore All 2,400+ Doctors</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-          </a>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-sm font-label text-label-md text-dark-navy shrink-0" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md text-brand-success" aria-hidden="true">verified_user</span>
+            <span>Administrator-Verified â€¢ Real-Time Slots</span>
+          </span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           <!-- Doctor 1 -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-4">
-            <div class="flex flex-col gap-4">
-              <div class="flex items-start gap-3.5">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJO33wyRrk7fyVr9a4LzMrXGXLiCcM7YWUw_Ly57WxQOJnwmtsAYX9oETJWb2IbkAL2axXwvD6U3h2BrFP6_vquSbjBotbVTSHNn-ledPy7i0dU0JflWP2QlDYa8wERgVNXruEZWQ18x3cFXy3RM02o17lsqWlE7m4cov9_JxLG92sBpsAX6QN4yPj1OljZmnGKCQKxSOVut4u4vUPFQAx56GOTltbBOUrnzZqWh9utyY4pXgicuxh" alt="Dr. Ananya Sharma" class="w-16 h-16 rounded-md object-cover shrink-0 bg-light-surface-container-low">
-                <div class="flex flex-col gap-1 min-w-0">
-                  <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
-                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
-                    Verified
-                  </span>
-                  <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Dr. Ananya Sharma</h3>
-                  <p class="font-body text-body-md text-brand-blue" data-design-text-token="body-md">Cardiology</p>
-                </div>
-              </div>
-              <div class="flex flex-col gap-1.5 text-light-on-surface-variant">
-                <p class="font-body text-body-md" data-design-text-token="body-md">MD, DM (Cardiology) • 14 yrs exp</p>
-                <p class="font-body text-body-md" data-design-text-token="body-md">Bengaluru • Mon–Sat</p>
-              </div>
-              <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant/40">
-                <div class="flex items-center gap-1">
-                  <span class="material-symbols-outlined text-title-md text-brand-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
-                  <span class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">4.9</span>
-                  <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">(312)</span>
-                </div>
-                <span class="font-title text-title-md text-dark-navy tabular-nums" data-design-text-token="title-md">₹900</span>
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full bg-light-surface-container-lowest rounded-lg overflow-hidden border border-light-outline-variant/60 shadow-sm hover:shadow-lg hover:border-brand-blue/40 transition-shadow duration-state-change flex flex-col">
+            <div class="relative h-52 w-full bg-light-surface-container-low overflow-hidden shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXXWAU80FA0hXI_V5ELfrBl1_giZA-d2nFy9SffBWDHM-NKKBkfTA6r4OP6J5AZDDEHQHTj03dyrYOTekY4ntUj2seE0U1FD_RxVwxG73Ycp_DLmwZwMISAUcLZp3kuc-UThpyeI8Gn2NpSYTi_QJDNYotzAFiXVvkGmVYjxuN-v5HaLzeia_ft8pRiD_2ChtR34V5nLdqpW2eCZqGApHJqqXyNRNFdP2OKSp1Emk5B17hI13bw39K" alt="Dr. Ananya Sharma" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-state-change">
+              <div class="absolute inset-x-0 top-0 p-3 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container shadow-sm font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                  Verified
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-dark-navy shadow-sm font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md text-brand-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  4.9 <span class="text-light-on-surface-variant font-body">(312)</span>
+                </span>
               </div>
             </div>
-            <footer class="flex items-center gap-2 pt-1">
-              <a href="{% url 'accounts:login' %}" data-book-target="{% url 'core:coming_soon' %}" class="flex-1 text-center px-3 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md">
-                <span data-design-text-token="label-md">Book Appointment</span>
-              </a>
-              <a href="{% url 'core:coming_soon' %}?doctor=ananya" class="px-3 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-blue transition-colors duration-state-change font-label text-label-md">
-                <span data-design-text-token="label-md">View Profile</span>
-              </a>
-            </footer>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                  <span class="self-start px-2.5 py-0.5 rounded-full bg-light-blue text-brand-blue font-label text-label-sm" data-design-text-token="label-sm">Cardiology</span>
+                  <h3 class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Dr. Ananya Sharma</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">MD, DM (Cardiology)</p>
+                </div>
+                <div class="flex flex-col gap-1.5 bg-light-surface-container-low rounded-md p-3 text-light-on-surface-variant">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-md text-brand-blue shrink-0" aria-hidden="true">workspace_premium</span>
+                    <span class="font-body text-body-md text-dark-navy" data-design-text-token="body-md">14 yrs experience</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-md text-brand-blue shrink-0" aria-hidden="true">location_on</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Bengaluru â€¢ Monâ€“Sat</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="pt-1">
+                <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'appointments:book' %}{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md shadow-sm">
+                  <span data-design-text-token="label-md">Book Appointment</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </div>
           </article>
 
           <!-- Doctor 2 -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-4">
-            <div class="flex flex-col gap-4">
-              <div class="flex items-start gap-3.5">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAK8DVxD-YuQzX3I38Kz3tb0fNT-5C_GeaT-7YHil-c2Fppd5VVeIcEjNsEYi5ithZHPJ1KB7B2zYPoloMys8NN4FkG22E_TqbVKqIsWltVj8VkEI1hjRG3DBevG2jCc00ZG_FlNlFyKe3YS_plQAlMDTNz-7oLzPGMiMjsM5i_5jhVIXQvo2sp-SZKvTxKJ01_m96YIgdQKmiP_K-rIjCy8L3gXhRs4NgUblkUmGhYQRPvlLGf-gRA" alt="Dr. Rajesh Kulkarni" class="w-16 h-16 rounded-md object-cover shrink-0 bg-light-surface-container-low">
-                <div class="flex flex-col gap-1 min-w-0">
-                  <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
-                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
-                    Verified
-                  </span>
-                  <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Dr. Rajesh Kulkarni</h3>
-                  <p class="font-body text-body-md text-brand-blue" data-design-text-token="body-md">Neurology</p>
-                </div>
-              </div>
-              <div class="flex flex-col gap-1.5 text-light-on-surface-variant">
-                <p class="font-body text-body-md" data-design-text-token="body-md">MD, DM (Neurology) • 18 yrs exp</p>
-                <p class="font-body text-body-md" data-design-text-token="body-md">Mumbai • Mon–Fri</p>
-              </div>
-              <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant/40">
-                <div class="flex items-center gap-1">
-                  <span class="material-symbols-outlined text-title-md text-brand-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
-                  <span class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">4.8</span>
-                  <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">(248)</span>
-                </div>
-                <span class="font-title text-title-md text-dark-navy tabular-nums" data-design-text-token="title-md">₹1,200</span>
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full bg-light-surface-container-lowest rounded-lg overflow-hidden border border-light-outline-variant/60 shadow-sm hover:shadow-lg hover:border-brand-blue/40 transition-shadow duration-state-change flex flex-col">
+            <div class="relative h-52 w-full bg-light-surface-container-low overflow-hidden shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAib9N1tDt5-8g3VieTqR0bFfiSgpCnsbwvO30KMFKGosnYN2S7YM-K1L1gEnVwgIC0wMnp2YsOTI7OwcZvz3pg7kDKm5SnXu7A-SLUojvpAib68Sf73t0Lw957n1jnLJnbuCo5ffEf_MkTSmX8QWUssABSYTqJCLjbqT-xR5lFkuTbnsDFtHuyBApqrJAH23Jv4xKZ5t8HXRYxAb3_nzPnQsW1xKMAGzHreliQGsArXnfw59N-qaco" alt="Dr. Rajesh Kulkarni" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-state-change">
+              <div class="absolute inset-x-0 top-0 p-3 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container shadow-sm font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                  Verified
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-dark-navy shadow-sm font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md text-brand-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  4.8 <span class="text-light-on-surface-variant font-body">(248)</span>
+                </span>
               </div>
             </div>
-            <footer class="flex items-center gap-2 pt-1">
-              <a href="{% url 'accounts:login' %}" data-book-target="{% url 'core:coming_soon' %}" class="flex-1 text-center px-3 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md">
-                <span data-design-text-token="label-md">Book Appointment</span>
-              </a>
-              <a href="{% url 'core:coming_soon' %}?doctor=rajesh" class="px-3 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-blue transition-colors duration-state-change font-label text-label-md">
-                <span data-design-text-token="label-md">View Profile</span>
-              </a>
-            </footer>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                  <span class="self-start px-2.5 py-0.5 rounded-full bg-light-blue text-brand-blue font-label text-label-sm" data-design-text-token="label-sm">Neurology</span>
+                  <h3 class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Dr. Rajesh Kulkarni</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">MD, DM (Neurology)</p>
+                </div>
+                <div class="flex flex-col gap-1.5 bg-light-surface-container-low rounded-md p-3 text-light-on-surface-variant">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-md text-brand-blue shrink-0" aria-hidden="true">workspace_premium</span>
+                    <span class="font-body text-body-md text-dark-navy" data-design-text-token="body-md">18 yrs experience</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-md text-brand-blue shrink-0" aria-hidden="true">location_on</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Mumbai â€¢ Monâ€“Fri</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="pt-1">
+                <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'appointments:book' %}{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md shadow-sm">
+                  <span data-design-text-token="label-md">Book Appointment</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </div>
           </article>
 
           <!-- Doctor 3 -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-4">
-            <div class="flex flex-col gap-4">
-              <div class="flex items-start gap-3.5">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdeZcljo53LzMuHpoM9R2lsX-z3StCMJDFvyJ7xNP6AstiReGIY1qarmliMV0ZYbGyyOdOPATwI2HksAHsxht4ixMquVZ-syChBbpMIPjJN5nGkRKnbnwn7DIMVnmJuEWyNbFsO-rZFv-gPPsgAkdeeSt4rsJeoavKQMsBmJoQ_cYMEcc1BMFubMGqiqUiNUFpI-8Z076xwRLrUn3oPf482bg88wyinJWo2DInxAJ3SRpFjFoJOQ" alt="Dr. Priya Nair" class="w-16 h-16 rounded-md object-cover shrink-0 bg-light-surface-container-low">
-                <div class="flex flex-col gap-1 min-w-0">
-                  <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
-                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
-                    Verified
-                  </span>
-                  <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Dr. Priya Nair</h3>
-                  <p class="font-body text-body-md text-brand-blue" data-design-text-token="body-md">Pediatrics</p>
-                </div>
-              </div>
-              <div class="flex flex-col gap-1.5 text-light-on-surface-variant">
-                <p class="font-body text-body-md" data-design-text-token="body-md">MBBS, MD (Pediatrics) • 11 yrs exp</p>
-                <p class="font-body text-body-md" data-design-text-token="body-md">New Delhi • Tue–Sun</p>
-              </div>
-              <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant/40">
-                <div class="flex items-center gap-1">
-                  <span class="material-symbols-outlined text-title-md text-brand-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
-                  <span class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">4.9</span>
-                  <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">(405)</span>
-                </div>
-                <span class="font-title text-title-md text-dark-navy tabular-nums" data-design-text-token="title-md">₹700</span>
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full bg-light-surface-container-lowest rounded-lg overflow-hidden border border-light-outline-variant/60 shadow-sm hover:shadow-lg hover:border-brand-blue/40 transition-shadow duration-state-change flex flex-col">
+            <div class="relative h-52 w-full bg-light-surface-container-low overflow-hidden shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7OiHDZTFkzqW7wjkT-gHV5uEfUpQOAe8leVDdAqX_QP3fNGoy4CU9vOHnoyl9owKxWir79G01yHo4Wk4e0dz4oIKaeignEcOY9-esPnZdCEBe94bHy1gKr3OytMbfFGVJY3Bv5yefB4i_d2I4zPYn1T8YwY9fmM-TBBricqz-1yKNLyw6W2T-gYlpSubBDga_Dzyi24nriFptUyPEVVjkb0HdlRhwtnJj-u_T9zdRodrRlrKM_g" alt="Dr. Priya Nair" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-state-change">
+              <div class="absolute inset-x-0 top-0 p-3 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container shadow-sm font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                  Verified
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-dark-navy shadow-sm font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md text-brand-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  4.9 <span class="text-light-on-surface-variant font-body">(405)</span>
+                </span>
               </div>
             </div>
-            <footer class="flex items-center gap-2 pt-1">
-              <a href="{% url 'accounts:login' %}" data-book-target="{% url 'core:coming_soon' %}" class="flex-1 text-center px-3 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md">
-                <span data-design-text-token="label-md">Book Appointment</span>
-              </a>
-              <a href="{% url 'core:coming_soon' %}?doctor=priya" class="px-3 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-blue transition-colors duration-state-change font-label text-label-md">
-                <span data-design-text-token="label-md">View Profile</span>
-              </a>
-            </footer>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                  <span class="self-start px-2.5 py-0.5 rounded-full bg-light-blue text-brand-blue font-label text-label-sm" data-design-text-token="label-sm">Pediatrics</span>
+                  <h3 class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Dr. Priya Nair</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">MBBS, MD (Pediatrics)</p>
+                </div>
+                <div class="flex flex-col gap-1.5 bg-light-surface-container-low rounded-md p-3 text-light-on-surface-variant">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-md text-brand-blue shrink-0" aria-hidden="true">workspace_premium</span>
+                    <span class="font-body text-body-md text-dark-navy" data-design-text-token="body-md">11 yrs experience</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-md text-brand-blue shrink-0" aria-hidden="true">location_on</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">New Delhi â€¢ Tueâ€“Sun</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="pt-1">
+                <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'appointments:book' %}{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md shadow-sm">
+                  <span data-design-text-token="label-md">Book Appointment</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </div>
           </article>
 
           <!-- Doctor 4 -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-4">
-            <div class="flex flex-col gap-4">
-              <div class="flex items-start gap-3.5">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDl631zDcIEf8324IqKrW2zWmKeay6XRQRr8GCQ39Q8xJnY1QDXFz1O5rfZKN7U16LWG4m_ghYmy6yy07qK-TGfvqWmARuAi8oMM98OoKRh0T5BdsP9xzpM0rUeUBdH2YfPR3NpuEKLpQgRn049vWkXwDv_dN_aLwtBzBSLZyd1GSeUgnWQhJRPC2lV0QF2Vhv1FVGsXh0rVqxvchsYqT5uehGEoRHMECT5f3Lyo51lLzIXHy2wT_w" alt="Dr. Vikram Reddy" class="w-16 h-16 rounded-md object-cover shrink-0 bg-light-surface-container-low">
-                <div class="flex flex-col gap-1 min-w-0">
-                  <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
-                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
-                    Verified
-                  </span>
-                  <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Dr. Vikram Reddy</h3>
-                  <p class="font-body text-body-md text-brand-blue" data-design-text-token="body-md">Orthopedics</p>
-                </div>
-              </div>
-              <div class="flex flex-col gap-1.5 text-light-on-surface-variant">
-                <p class="font-body text-body-md" data-design-text-token="body-md">MS (Ortho), DNB • 12 yrs exp</p>
-                <p class="font-body text-body-md" data-design-text-token="body-md">Hyderabad • Mon–Sat</p>
-              </div>
-              <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant/40">
-                <div class="flex items-center gap-1">
-                  <span class="material-symbols-outlined text-title-md text-brand-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
-                  <span class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">4.7</span>
-                  <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">(189)</span>
-                </div>
-                <span class="font-title text-title-md text-dark-navy tabular-nums" data-design-text-token="title-md">₹850</span>
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full bg-light-surface-container-lowest rounded-lg overflow-hidden border border-light-outline-variant/60 shadow-sm hover:shadow-lg hover:border-brand-blue/40 transition-shadow duration-state-change flex flex-col">
+            <div class="relative h-52 w-full bg-light-surface-container-low overflow-hidden shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDaRC8-jl0L-5E1uaSyrHZxLBKfFNufQeArdU2sOia7waDrRk-jEZA1UMfsJmvYsNRN-9h5nr9XI5Q-N0Pym6oiYvcAEhl5scdBZZ-XsKv8ztba-1Qi6vvRJ1HiPATyQMQccEmU1I_v_zKwkGUC6OwQOEoPC4dlEK38AmDxGS9aBHSGwA7huTluY4EqoE9o95HQWRiA150YLEdB_2pw5QExtDQ-D2GZsvFgyAhD3xJjI5JaFVEgTY" alt="Dr. Vikram Reddy" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-state-change">
+              <div class="absolute inset-x-0 top-0 p-3 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container shadow-sm font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                  Verified
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-dark-navy shadow-sm font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-md text-brand-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  4.7 <span class="text-light-on-surface-variant font-body">(189)</span>
+                </span>
               </div>
             </div>
-            <footer class="flex items-center gap-2 pt-1">
-              <a href="{% url 'accounts:login' %}" data-book-target="{% url 'core:coming_soon' %}" class="flex-1 text-center px-3 py-2 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md">
-                <span data-design-text-token="label-md">Book Appointment</span>
-              </a>
-              <a href="{% url 'core:coming_soon' %}?doctor=vikram" class="px-3 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-blue transition-colors duration-state-change font-label text-label-md">
-                <span data-design-text-token="label-md">View Profile</span>
-              </a>
-            </footer>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                  <span class="self-start px-2.5 py-0.5 rounded-full bg-light-blue text-brand-blue font-label text-label-sm" data-design-text-token="label-sm">Orthopedics</span>
+                  <h3 class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Dr. Vikram Reddy</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">MS (Ortho), DNB</p>
+                </div>
+                <div class="flex flex-col gap-1.5 bg-light-surface-container-low rounded-md p-3 text-light-on-surface-variant">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-md text-brand-blue shrink-0" aria-hidden="true">workspace_premium</span>
+                    <span class="font-body text-body-md text-dark-navy" data-design-text-token="body-md">12 yrs experience</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-md text-brand-blue shrink-0" aria-hidden="true">location_on</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Hyderabad â€¢ Monâ€“Sat</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="pt-1">
+                <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'appointments:book' %}{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-md shadow-sm">
+                  <span data-design-text-token="label-md">Book Appointment</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </div>
           </article>
         </div>
       </section>
@@ -375,83 +609,83 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <a href="{% url 'core:coming_soon' %}?dept=Cardiology" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
+            <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'doctors:find' %}?q=Cardiology{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
               <div class="w-11 h-11 rounded bg-light-blue text-brand-blue flex items-center justify-center">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cardiology</span>
               </div>
               <div>
                 <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Cardiology</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">38 Specialists • Heart &amp; Vascular</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">38 Specialists â€¢ Heart &amp; Vascular</p>
               </div>
             </a>
 
-            <a href="{% url 'core:coming_soon' %}?dept=Neurology" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
+            <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'doctors:find' %}?q=Neurology{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
               <div class="w-11 h-11 rounded bg-light-blue text-brand-blue flex items-center justify-center">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">neurology</span>
               </div>
               <div>
                 <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Neurology</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">24 Specialists • Brain &amp; Spine</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">24 Specialists â€¢ Brain &amp; Spine</p>
               </div>
             </a>
 
-            <a href="{% url 'core:coming_soon' %}?dept=Orthopedics" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
+            <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'doctors:find' %}?q=Orthopedics{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
               <div class="w-11 h-11 rounded bg-light-blue text-brand-blue flex items-center justify-center">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">orthopedics</span>
               </div>
               <div>
                 <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Orthopedics</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">31 Specialists • Joint &amp; Trauma</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">31 Specialists â€¢ Joint &amp; Trauma</p>
               </div>
             </a>
 
-            <a href="{% url 'core:coming_soon' %}?dept=Pediatrics" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
+            <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'doctors:find' %}?q=Pediatrics{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
               <div class="w-11 h-11 rounded bg-light-blue text-brand-blue flex items-center justify-center">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">child_care</span>
               </div>
               <div>
                 <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Pediatrics</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">42 Specialists • Child Health</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">42 Specialists â€¢ Child Health</p>
               </div>
             </a>
 
-            <a href="{% url 'core:coming_soon' %}?dept=Dermatology" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
+            <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'doctors:find' %}?q=Dermatology{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
               <div class="w-11 h-11 rounded bg-light-blue text-brand-blue flex items-center justify-center">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dermatology</span>
               </div>
               <div>
                 <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Dermatology</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">29 Specialists • Skin &amp; Hair</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">29 Specialists â€¢ Skin &amp; Hair</p>
               </div>
             </a>
 
-            <a href="{% url 'core:coming_soon' %}?dept=General+Medicine" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
+            <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'doctors:find' %}?q=General+Medicine{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
               <div class="w-11 h-11 rounded bg-light-blue text-brand-blue flex items-center justify-center">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">stethoscope</span>
               </div>
               <div>
                 <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">General Medicine</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">64 Specialists • Primary Care</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">64 Specialists â€¢ Primary Care</p>
               </div>
             </a>
 
-            <a href="{% url 'core:coming_soon' %}?dept=Gynecology" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
+            <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'doctors:find' %}?q=Gynecology{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
               <div class="w-11 h-11 rounded bg-light-blue text-brand-blue flex items-center justify-center">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">pregnant_woman</span>
               </div>
               <div>
                 <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Gynecology</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">35 Specialists • Women&#39;s Care</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">35 Specialists â€¢ Women&#39;s Care</p>
               </div>
             </a>
 
-            <a href="{% url 'core:coming_soon' %}?dept=Ophthalmology" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
+            <a href="{% if user.is_authenticated and user.role == 'PATIENT' %}{% url 'doctors:find' %}?q=Ophthalmology{% else %}{% url 'accounts:login' %}?role=PATIENT{% endif %}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 hover:border-brand-blue hover:shadow-md transition-all duration-state-change flex flex-col gap-3">
               <div class="w-11 h-11 rounded bg-light-blue text-brand-blue flex items-center justify-center">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
               </div>
               <div>
                 <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Ophthalmology</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">22 Specialists • Eye Care</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">22 Specialists â€¢ Eye Care</p>
               </div>
             </a>
           </div>
@@ -488,9 +722,9 @@
               <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Lab reports, scan PDFs, allergies, and visit timelines organized in one secure vault.</p>
             </div>
             <div class="bg-light-surface-container-lowest rounded-md p-5 border border-light-outline-variant/60 flex flex-col gap-2">
-              <span class="material-symbols-outlined text-headline-md text-brand-blue" aria-hidden="true">currency_rupee</span>
-              <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Transparent INR Fees</h3>
-              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Upfront consultation fees with zero hidden hospital surcharges or booking surprises.</p>
+              <span class="material-symbols-outlined text-headline-md text-brand-blue" aria-hidden="true">event_available</span>
+              <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Instant Slot Confirmation</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Book verified specialist slots in real time with immediate calendar updates and reminders.</p>
             </div>
           </div>
         </div>
@@ -507,7 +741,7 @@
               <span class="w-8 h-8 rounded-full bg-brand-blue text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0 tabular-nums">1</span>
               <div>
                 <h3 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Search &amp; Filter Verified Doctors</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Filter by specialization, city, experience, and consultation fee in INR.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Filter by specialization, city, experience, and live slot availability.</p>
               </div>
             </li>
             <li class="flex items-start gap-4">
@@ -553,10 +787,10 @@
                 &#34;Booking my father&#39;s cardiology follow-up in Bengaluru took under two minutes. Having his ECG reports and digital prescription in one dashboard saved us so much paperwork.&#34;
               </p>
               <div class="flex items-center gap-3 pt-3 border-t border-light-outline-variant/40">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQdMru8YsH2dvMgIp8lv9SJmQpLQL0MUbi3sl2dGD3ysJmMrO5J_ANDxOvz_ItfgyzYtkFRstqxaVQjIhKm0W4_vlMAInut4K8NTv-EAjwKRd_EuPBckeOTclHqXtxY24u-gEhJ3pX1CrSsnFod7RYYRJKOfsoCiav-WLtjjH646Y3fQdBxJhL6F4A6DLENE3T8g32DNYbBcpZCEeVuBoudt2gYqbGQhIT9ufq8VNZSkknbQ_9yRfj2po60ZKOJ0A" alt="Meera Krishnan" class="w-11 h-11 rounded-full object-cover shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHCmtK-uZp0t8KJ76pn6eF649bEt8duwOp9igYlo4V0mc5X6uMIgc0ei4KMloimTcsjY6eq50OtcvtRYrRIj_NlX51TeyOqeMO5mXlDTAu5526o32pKJIV7XGyUXZdfOcV-u8i3K_UJtdxc2TQToV3ElBOwmmFDjodZl5bLJzIhfFqINWrOqHzxH-pdj0ifoc9p9eiuN779ZFDDHlzR26mxIksVPiqvcQEOWKtLHoWUDFLJQekOHjTArzLu80WQoQ" alt="Meera Krishnan" class="w-11 h-11 rounded-full object-cover shrink-0">
                 <div>
                   <p class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Meera Krishnan</p>
-                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Bengaluru • Cardiology Patient</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Bengaluru â€¢ Cardiology Patient</p>
                 </div>
               </div>
             </article>
@@ -566,10 +800,10 @@
                 &#34;I needed an urgent orthopedic consultation after a sports injury. The live slot calendar showed exact availability, and rescheduling my follow-up was effortless.&#34;
               </p>
               <div class="flex items-center gap-3 pt-3 border-t border-light-outline-variant/40">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWhB0JfnylIh3lXubsc2IhJ5xgdzB2N6YAdfxEiNXiMQwLRHWUYQ_dugxIMNBBb4TFqxq9KRLCFgrPWvLTmprpoV-7uYttFsLu3U8CA7ghFdjmO6yIAKwYZfbvDig3YB6gmcFbyWqbgpk0puJvfJ6shRjjyrbSFaJWu5X4Dnv5aX58aqrHfSOZCySxz6MYo4A3SS0Cko4VCzGUpDi1ps49ggKVU1-MNstBf7h9NbfAWmaAcaBkaINuesfW94FlAnM" alt="Rohan Deshmukh" class="w-11 h-11 rounded-full object-cover shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAr0vTB9gCG2PYQvVtLgR7nYncxDtodRVLdCzRv7pBRp8zWcPV-VJ3EjzEbu5yRBGp68nSBL6YVJO7BZKt2A8e3X2tcavrC3BGDzkXBh7YvlsVVOlB7HXN34dpBz4IB1-nj-h8MN_BI3yV0bdT6PuS4D_EFvQtfabOmofLyWy4f_mARU2McExo_Yh3YsfR1AvxhSR_6phXUOje6DV7etuVGbC-NXchRBjxtnvj5dl4Kd4Hh8B-LkZH4ILN8F-uI0po" alt="Rohan Deshmukh" class="w-11 h-11 rounded-full object-cover shrink-0">
                 <div>
                   <p class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Rohan Deshmukh</p>
-                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pune • Orthopedics Patient</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pune â€¢ Orthopedics Patient</p>
                 </div>
               </div>
             </article>
@@ -579,10 +813,10 @@
                 &#34;Knowing every specialist on MediCare is verified gives our family real peace of mind. The prescription printouts are clear, structured, and easy for our local pharmacy.&#34;
               </p>
               <div class="flex items-center gap-3 pt-3 border-t border-light-outline-variant/40">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvFr9gQQz7iPt2tC4hJTE2FddL-kDbSJRQq7Z-dhDgQFARurSg5KyKF0XeR2QX4Ed-eHDfyJBmUaVC2zgi6s2L82ZR6Fvas3jARHunqOfWMyrEf2O0UO_YtxfdZrRjwCwmFHJoSXWXwIwOhm0p5yGM_O9nFN7UAydg9Zr21v6QTmOpyHl71w4oJeULpapBXYChOP5w4XPgh_mpDf3ScclsquBciRih1V9gJ6-ab7oHZckcfF6yDnFeYx_yo-DTIA" alt="Suresh Agarwal" class="w-11 h-11 rounded-full object-cover shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWZVknL5CwVN7GjoJRUYYF3FM2WzDPQJOx1Auf1Cg580KT2ykasgUvanCX1jeNOaFPiVZKFbC9t4T1iA4hVltH8vWKKmi7PeYu66py0AFksNpRE_DDTSs5IccVLFwKrOFaYPFt0uGN4VMqn3I5v24B2XzIqez57BmlZDyJi5xmd0_9oAOb2EXvQwalN5fyfiQHckpzKsH1e5aV7OJoFIWGIGyj0MTVQw6rgqxtNnioSsvwIkw0HtrApXjpB0QaAQ" alt="Suresh Agarwal" class="w-11 h-11 rounded-full object-cover shrink-0">
                 <div>
                   <p class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Suresh Agarwal</p>
-                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">New Delhi • General Medicine</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">New Delhi â€¢ General Medicine</p>
                 </div>
               </div>
             </article>
@@ -590,11 +824,11 @@
         </div>
       </section>
 
-      <!-- FAQ & Contact Section -->
-      <section id="contact" class="max-w-7xl mx-auto px-4 md:px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- FAQ Section -->
+      <section id="contact" class="max-w-4xl mx-auto px-4 md:px-6 py-16">
         <!-- FAQ Accordion -->
-        <div class="lg:col-span-6 flex flex-col gap-6">
-          <div class="flex flex-col gap-1.5">
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-col gap-1.5 text-center">
             <h2 class="font-headline text-headline-md text-dark-navy" data-design-text-token="headline-md">Frequently Asked Questions</h2>
             <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Quick answers about appointments, doctor verification, and medical records.</p>
           </div>
@@ -631,34 +865,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Contact Form -->
-        <div class="lg:col-span-6 bg-light-surface-container-lowest rounded-lg p-6 md:p-8 border border-light-outline-variant/60 shadow-sm flex flex-col gap-5">
-          <div class="flex flex-col gap-1">
-            <h2 class="font-headline text-headline-md text-dark-navy" data-design-text-token="headline-md">Contact Healthcare Support</h2>
-            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Need help finding a specialist or managing clinic partnerships? Send us a message.</p>
-          </div>
-          <form action="{% url 'core:coming_soon' %}" method="post" class="flex flex-col gap-4">{% csrf_token %}
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</span>
-                <input type="text" required placeholder="e.g. Aarav Mehta" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
-              </label>
-              <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone or Email</span>
-                <input type="text" required placeholder="+91 98765 43210" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
-              </label>
-            </div>
-            <label class="flex flex-col gap-1.5">
-              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Message</span>
-              <textarea rows="3" required placeholder="How can our care team assist you?" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"></textarea>
-            </label>
-            <button type="submit" class="self-start px-6 py-2.5 rounded bg-brand-blue text-light-on-primary hover:bg-light-primary transition-colors duration-state-change font-label text-label-lg">
-              <span data-design-text-token="label-lg">Send Support Request</span>
-            </button>
-            <p id="contact-success" class="hidden font-body text-body-md text-brand-success">Thank you. Our patient care desk will respond within 15 minutes.</p>
-          </form>
-        </div>
       </section>
     </main>
 
@@ -680,7 +886,6 @@
         <div class="flex flex-col gap-2.5">
           <h3 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Quick Links</h3>
           <a href="#top" class="font-body text-body-md text-light-on-primary/80 hover:text-light-on-primary">Home</a>
-          <a href="{% url 'core:coming_soon' %}" class="font-body text-body-md text-light-on-primary/80 hover:text-light-on-primary">Find Doctors</a>
           <a href="#departments" class="font-body text-body-md text-light-on-primary/80 hover:text-light-on-primary">Departments</a>
           <a href="#contact" class="font-body text-body-md text-light-on-primary/80 hover:text-light-on-primary">Contact Us</a>
         </div>
@@ -702,103 +907,15 @@
       </div>
       <div class="border-t border-light-on-primary/15 py-4 px-4 md:px-6">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span class="font-body text-body-md text-light-on-primary/70" data-design-text-token="body-md">© 2026 MediCare Health Technologies Pvt. Ltd. All rights reserved.</span>
+          <span class="font-body text-body-md text-light-on-primary/70" data-design-text-token="body-md">Â© 2026 MediCare Health Technologies Pvt. Ltd. All rights reserved.</span>
           <span class="font-body text-body-md text-light-on-primary/70" data-design-text-token="body-md">ABDM &amp; HIPAA-aligned Security</span>
         </div>
       </div>
     </footer>
 
-    <!-- Floating Live Chat Widget -->
-    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
-      <div id="chat-drawer" class="hidden w-80 bg-light-surface-container-lowest rounded-lg shadow-xl border border-light-outline-variant overflow-hidden">
-        <div class="bg-dark-navy text-light-on-primary px-4 py-3 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-brand-success" aria-hidden="true"></span>
-            <span class="font-title text-title-md" data-design-text-token="title-md">MediCare Care Desk</span>
-          </div>
-          <button type="button" onclick="toggleChatDrawer()" aria-label="Close chat" class="text-light-on-primary/80 hover:text-light-on-primary">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-          </button>
-        </div>
-        <div class="p-4 flex flex-col gap-3 bg-light-surface-container-low min-h-[160px]">
-          <div class="bg-light-surface-container-lowest rounded-md p-3 border border-light-outline-variant/50 self-start max-w-[85%]">
-            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Hello! Need help finding a specialist or booking an appointment?</p>
-          </div>
-        </div>
-        <form action="{% url 'core:coming_soon' %}" method="post" class="p-2.5 bg-light-surface-container-lowest border-t border-light-outline-variant/60 flex items-center gap-2">{% csrf_token %}
-          <input type="text" placeholder="Type your message..." class="flex-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-md focus:outline-none focus:border-brand-blue focus-visible:ring-2 focus-visible:ring-light-primary">
-          <button type="submit" aria-label="Send message" class="w-9 h-9 rounded bg-brand-blue text-light-on-primary flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-          </button>
-        </form>
-      </div>
-
-      <button type="button" onclick="toggleChatDrawer()" aria-label="Open MediCare Support Chat" class="w-13 h-13 px-4 py-3 rounded-full bg-brand-blue text-light-on-primary shadow-lg hover:bg-light-primary transition-colors duration-state-change flex items-center gap-2">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
-        <span class="font-label text-label-lg hidden sm:inline" data-design-text-token="label-lg">Care Chat</span>
-      </button>
-    </div>
-
   </div>
 
   <script>
-    function isUserLoggedIn() {
-      var logged = document.getElementById('logged-in-menu');
-      if (logged && !logged.classList.contains('hidden')) return true;
-      try {
-        return localStorage.getItem('medicare_logged_in') === 'true';
-      } catch (err) {
-        return false;
-      }
-    }
-
-    function syncBookAppointmentLinks() {
-      var authed = isUserLoggedIn();
-      var links = document.querySelectorAll('a[data-book-target]');
-      for (var i = 0; i < links.length; i++) {
-        links[i].setAttribute('href', authed ? links[i].getAttribute('data-book-target') : "{% url 'accounts:login' %}");
-      }
-    }
-
-    function toggleAuthPreview(isLoggedIn) {
-      var pub = document.getElementById('public-auth-actions');
-      var logged = document.getElementById('logged-in-menu');
-      var dropdown = document.getElementById('profile-dropdown');
-      try {
-        if (isLoggedIn) localStorage.setItem('medicare_logged_in', 'true');
-        else localStorage.removeItem('medicare_logged_in');
-      } catch (err) {}
-      if (isLoggedIn) {
-        pub.classList.add('hidden');
-        logged.classList.remove('hidden');
-      } else {
-        logged.classList.add('hidden');
-        dropdown.classList.add('hidden');
-        pub.classList.remove('hidden');
-      }
-      syncBookAppointmentLinks();
-    }
-
-    syncBookAppointmentLinks();
-
-    function toggleProfileDropdown() {
-      var dropdown = document.getElementById('profile-dropdown');
-      dropdown.classList.toggle('hidden');
-    }
-
-    function handleHeroSearch(e) {
-      e.preventDefault();
-      var q = document.getElementById('hero-search-query').value.trim();
-      var dept = document.getElementById('hero-search-dept').value;
-      var city = document.getElementById('hero-search-city').value;
-      var params = new URLSearchParams();
-      if (q) params.set('q', q);
-      if (dept) params.set('dept', dept);
-      if (city) params.set('city', city);
-      var qs = params.toString();
-      window.location.href = "{% url 'core:coming_soon' %}" + (qs ? '?' + qs : '');
-    }
-
     function toggleFaq(index) {
       var body = document.getElementById('faq-body-' + index);
       var icon = document.getElementById('faq-icon-' + index);
@@ -819,5 +936,4 @@
   </script>
 
 
-
-{% endblock %}
+</body></html>

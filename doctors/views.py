@@ -158,6 +158,8 @@ def find_doctors(request):
         )
     if department_id.isdigit():
         doctors = doctors.filter(department_id=int(department_id))
+    elif department_id:
+        doctors = doctors.filter(department__name__iexact=department_id)
 
     return render(request, "doctors/find_doctors.html", {
         "doctors": doctors,
