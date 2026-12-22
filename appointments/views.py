@@ -12,7 +12,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from accounts.models import Department, Doctor, Patient, User
 from accounts.views import role_required
 from core.models import record_audit_event
-from records.models import DoctorNotification, Notification
+from records.models import DoctorNotification, MedicalRecord, Notification, Prescription
 from .models import Appointment, DoctorAvailability, DoctorBlockedDate
 
 
@@ -367,6 +367,9 @@ def patient_dashboard(request):
         summary_parts.append(location)
     patient_summary = " • ".join(summary_parts) or "Your patient profile is ready"
 
+    medical_records = MedicalRecord.objects.filter(patient=request.user).order_by("-recorded_at", "-pk")
+    prescriptions = Prescription.objects.filter(patient=request.user).select_related("doctor").order_by("-prescribed_at", "-pk")
+
     return render(request, "appointments/patient_dashboard.html", {
         "sidebar_template": "components/patient_sidebar.html",
         "page_key": "dashboard",
@@ -387,4 +390,8 @@ def patient_dashboard(request):
         "status_segments": status_segments,
         "chart_circumference": circumference,
         "dashboard_year": now.year,
+        "medical_records": medical_records[:3],
+        "medical_record_count": medical_records.count(),
+        "recent_prescriptions": prescriptions[:3],
+        "prescription_count": prescriptions.count(),
     })

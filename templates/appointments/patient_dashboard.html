@@ -224,12 +224,46 @@
         <!-- Personal health records (empty until records are uploaded) -->
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <article id="medical-records" class="bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-3">
-            <h2 class="font-headline text-title-lg text-dark-navy">Medical Records</h2>
-            <p class="font-body text-body-md text-light-on-surface-variant">No medical records have been added to your account yet.</p>
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="font-headline text-title-lg text-dark-navy">Medical Records</h2>
+              <a href="{% url 'records:index' %}" class="font-label text-label-md text-brand-blue hover:underline">View all ({{ medical_record_count }})</a>
+            </div>
+            {% if medical_records %}
+              <ul class="divide-y divide-light-outline-variant/50">
+                {% for record in medical_records %}
+                  <li class="py-3 flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-dark-navy">{{ record.title }}</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">{{ record.get_category_display }} · {{ record.recorded_at|date:"d M Y" }}</p>
+                    </div>
+                    {% if record.document %}<a href="{% url 'records:document' record.pk %}" class="shrink-0 font-label text-label-sm text-brand-blue hover:underline">Open</a>{% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p class="font-body text-body-md text-light-on-surface-variant">No medical records have been added to your account yet.</p>
+            {% endif %}
           </article>
           <article id="recent-prescriptions" class="bg-light-surface-container-lowest rounded-md p-6 border border-light-outline-variant/60 shadow-sm flex flex-col gap-3">
-            <h2 class="font-headline text-title-lg text-dark-navy">Prescriptions</h2>
-            <p class="font-body text-body-md text-light-on-surface-variant">Prescriptions from your appointments will appear here.</p>
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="font-headline text-title-lg text-dark-navy">Prescriptions</h2>
+              <a href="{% url 'records:prescriptions' %}" class="font-label text-label-md text-brand-blue hover:underline">View all ({{ prescription_count }})</a>
+            </div>
+            {% if recent_prescriptions %}
+              <ul class="divide-y divide-light-outline-variant/50">
+                {% for prescription in recent_prescriptions %}
+                  <li class="py-3 flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-dark-navy">{{ prescription.diagnosis }}</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">Dr. {{ prescription.doctor.get_full_name|default:prescription.doctor.email }} · {{ prescription.prescribed_at|date:"d M Y" }}</p>
+                    </div>
+                    <span class="shrink-0 rounded-full px-2.5 py-1 font-label text-label-sm {% if prescription.status == 'ACTIVE' %}bg-light-success-container text-light-on-success-container{% else %}bg-light-blue text-brand-blue{% endif %}">{{ prescription.get_status_display }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p class="font-body text-body-md text-light-on-surface-variant">Prescriptions from your appointments will appear here.</p>
+            {% endif %}
           </article>
         </section>
 
